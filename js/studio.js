@@ -1,14 +1,17 @@
 // The workshop: every category of the library as rows of pictures and swatches, and the sender's own words.
 import {LIB,fonts,inkOf} from './parts.js';
-import {HOLIDAYS,LIMIT,templates,say,word} from './holidays.js';
+import {HOLIDAYS,LIMIT,OFFER,templates,say,word} from './holidays.js';
 import {compose,vars,needFonts,setZoom} from './scene.js';
 import {S,show,share,draft,stock} from './main.js';
+import {minis} from './minis.js';
+import {MAX,addMini,act,openSandbox,closeSandbox} from './sandbox.js';
+import {chirp} from './sound.js';
 
-const $=i=>document.getElementById(i),TABS={ready:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
-const hasBeard=S=>S.mascot==='santa',needs={beard:hasBeard,skin:S=>/santa|vampire|witch/.test(S.mascot),eye:S=>/santa|bear|vampire|witch|cat|skeleton/.test(S.mascot)};
+const $=i=>document.getElementById(i),TABS={...(OFFER&&{ready:[]}),minis:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
+const hasBeard=S=>/santa|cupid|queen|elf/.test(S.mascot),needs={beard:hasBeard,skin:S=>/santa|vampire|witch|cupid|queen|elf/.test(S.mascot),eye:S=>S.mascot!=='snowman'};
 // what a hero wears by nature, put on when that hero is chosen
-const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},bear:{eye:'brown'}};
-let tab='ready',from=null;
+const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},bear:{eye:'brown'},elf:{skin:'fair',beard:'ginger',eye:'green'},deer:{eye:'brown'},cupid:{skin:'rosy',beard:'gold',eye:'blue'},queen:{skin:'fair',beard:'chestnut',eye:'green'},frog:{eye:'amber'},unicorn:{eye:'violet'},dragon:{eye:'yellow'},ghost:{eye:'violet'},pumpkin:{eye:'green'}};
+let tab='minis',from=null;
 
 /* ---- one small picture per choice ---- */
 const ol='stroke="#2a1c2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',svg=(box,s,a=ol)=>`<svg viewBox="${box}" aria-hidden="true"><g ${a}>${s}</g></svg>`;
@@ -30,12 +33,12 @@ const thumb=(k,id,v)=>{
     case'place':return svg('-115 -345 230 350',v.a||`<svg x="-115" y="-300" width="230" height="300" viewBox="700 220 260 300">${v.wide}</svg>`,'stroke="#2a1c2c" stroke-width="2" stroke-linejoin="round"');
     case'flyer':return svg(id==='sleigh'?'310 -10 260 110':'210 -30 340 160',v);
     case'disc':return svg('-275 -275 550 550',v.join(''));
-    case'mascot':{const o=SUIT[id]||{};return`<div style="${[['k1','k2'],['b1','b2','b3']].map((n,i)=>{const c=i?LIB.beard[o.beard||'snow']:LIB.skin[o.skin||'rosy'];return n.map((x,j)=>`--${x}:${c[j]}`).join(';')}).join(';')};--eye:${LIB.eye[o.eye||'blue']}">${svg('396 140 208 250',v.replaceAll('url(#skin)','var(--k1)').replaceAll('url(#beard)','var(--b1)'))}</div>`}
-    case'hat':return svg(/^(en|kk|de|es|fr)$/.test(id)?'410 90 200 160':id==='pl'?'410 60 180 180':'386 66 228 190',v);
+    case'mascot':{const o=SUIT[id]||{};return`<div style="${[['k1','k2'],['b1','b2','b3']].map((n,i)=>{const c=i?LIB.beard[o.beard||'snow']:LIB.skin[o.skin||'rosy'];return n.map((x,j)=>`--${x}:${c[j]}`).join(';')}).join(';')};--eye:${LIB.eye[o.eye||'blue']}">${svg('396 140 208 250',v)}</div>`}
+    case'hat':return svg(/^(en|kk|de|es|fr)$/.test(id)?'410 90 200 160':id==='pl'?'410 60 180 180':/bats|flowers|horns|wreath/.test(id)?'400 126 200 130':'386 66 228 190',v);
     case'held':return svg(id==='dombra'?'540 90 170 300':id==='grapes'||id==='pail'?'560 170 160 180':id==='crozier'||id==='broom'?'540 30 170 260':'550 36 146 220',v.p+v.h);
     case'motif':return`<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M0 0h68v68H0z" fill="var(--rb)"/>${[[0,0],[34,0],[0,34],[34,34]].map(([x,y])=>`<g transform="translate(${x} ${y})">${v}</g>`).join('')}</svg>`;
-    case'left':return svg(/knight/.test(id)?'196 486 220 216':'204 540 156 160',v);
-    case'right':return svg(id==='hare'?'600 496 170 204':'642 540 156 160',v);
+    case'left':return svg(/knight/.test(id)?'196 486 220 216':'196 530 172 172',v);
+    case'right':return svg(id==='hare'?'600 496 170 204':'634 530 172 172',v);
     case'border':return svg('0 0 100 100',v,'')}
   return''};
 
@@ -43,30 +46,39 @@ const thumb=(k,id,v)=>{
 const row=k=>`<section data-k="${k}"><h3 id="h-${k}">${word(k,S.l)}</h3><div class="grid g-${k}" role="group" aria-labelledby="h-${k}">${Object.entries(LIB[k]).map(([id,v],i)=>`<button type="button" data-k="${k}" data-id="${id}" aria-pressed="${S[k]===id}" aria-label="${word(k,S.l)} ${i+1}">${thumb(k,id,v)}</button>`).join('')}</div></section>`;
 let cards=[],round=0;const urls=[];
 const ready=()=>{cards=[];const mine=from;const group=(name,list)=>`<section><h3>${name}</h3><div class="cards">${list.map(c=>{cards.push(c);return`<button type="button" data-card="${cards.length-1}" aria-label="${name} ${list.indexOf(c)+1}"><img alt="" width="540" height="900"></button>`}).join('')}</div></section>`;
-  return(mine?group(word('mine',S.l),[mine]):'')+Object.keys(HOLIDAYS).sort((a,b)=>(b===S.h)-(a===S.h)).map(h=>group(HOLIDAYS[h].name[S.l],templates(h,S.l))).join('')};
+  return(mine?group(word('mine',S.l),[mine]):'')+Object.keys(HOLIDAYS).filter(h=>h!=='own').sort((a,b)=>(b===S.h)-(a===S.h)).map(h=>group(HOLIDAYS[h].name[S.l],templates(h,S.l))).join('')};
 const paintCards=async()=>{const me=++round;urls.splice(0).forEach(URL.revokeObjectURL);
   for(const b of $('tray').querySelectorAll('[data-card]')){const c={...cards[b.dataset.card]};const{svg}=await compose(c);if(me!==round)return;const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));urls.push(u);b.firstChild.src=u;await b.firstChild.decode().catch(()=>{});await new Promise(r=>setTimeout(r))}};
 const field=k=>`<label for="f-${k}"><span>${word(k,S.l)}</span><output id="n-${k}"></output></label>${k==='m'?`<textarea id="f-m" rows="4" maxlength="${LIMIT.m}"></textarea>`:`<input id="f-${k}" maxlength="${LIMIT[k]}" autocomplete="off">`}`;
+const GROUPS={people:'king',beasts:'cat',air:'bat',things:'gifts'};
+const play=()=>{const ids=Object.keys(minis),from=Object.values(GROUPS).map(i=>ids.indexOf(i));
+  return`<div class="kit"><p id="tip">${word('minisHint',S.l)}</p><div class="tools" role="toolbar" aria-label="${word('minis',S.l)}">${Object.entries(TOOLS).map(([k,d])=>`<button type="button" data-act="${k}" aria-label="${word(k,S.l)}" title="${word(k,S.l)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join('')}<output id="crowd"></output></div></div>`
+  +Object.keys(GROUPS).map((g,n)=>`<section><h3>${word(g,S.l)}</h3><div class="grid g-mini">${ids.slice(from[n],from[n+1]).map((id,i)=>`<button type="button" data-mini="${id}" aria-label="${word(g,S.l)} ${i+1}">${svg('-82 -152 164 160',minis[id][1],ol.replace('"3"','"2.2"'))}</button>`).join('')}</div></section>`).join('')};
+const TOOLS={bigger:'M12 5v14M5 12h14',smaller:'M5 12h14',turn:'M10 5 4 12l6 7zM14 5l6 7-6 7z',twin:'M4 8h12v12H4zM8 8V4h12v12h-4',remove:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5',clear:'M5 5l14 14M19 5 5 19'};
+const watch=(z,all,n)=>{if(z!==null){const c={...S,z};change(c)}
+  if(!$('crowd'))return;$('crowd').textContent=all.length+'/'+MAX;for(const b of document.querySelectorAll('[data-act]'))b.disabled=b.dataset.act==='clear'?!all.length:n<0||b.dataset.act==='twin'&&all.length>=MAX;for(const b of document.querySelectorAll('[data-mini]'))b.disabled=all.length>=MAX};
 const count=k=>$('n-'+k).textContent=$('f-'+k).value.length+'/'+LIMIT[k];
 const fill=()=>{round++;const t=$('tray');
   $('tabs').innerHTML=Object.keys(TABS).map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-selected="${k===tab}" aria-controls="tray" tabindex="${k===tab?0:-1}">${word(k,S.l)}</button>`).join('');
   t.setAttribute('aria-labelledby','t-'+tab);
-  t.innerHTML=tab==='ready'?ready():(tab==='words'?`<section class="fields">${['w','m','t'].map(field).join('')}</section>`:'')+TABS[tab].filter(k=>!needs[k]||needs[k](S)).map(row).join('');
+  closeSandbox();t.innerHTML=tab==='ready'?ready():tab==='minis'?play():(tab==='words'?`<section class="fields">${['t','w','m'].map(field).join('')}</section>`:'')+TABS[tab].filter(k=>!needs[k]||needs[k](S)).map(row).join('');
   if(tab==='ready')paintCards();
   if(tab==='words'){needFonts(Object.keys(fonts));for(const k in LIMIT){const f=$('f-'+k);f.value=say(S,k);count(k);f.addEventListener('input',()=>{count(k);const v=f.value;const c={...S,[k]:v};if(v===say({...S,[k]:undefined},k))delete c[k];change(c)})}}
-  t.scrollTop=0;setZoom(tab==='who');$('t-'+tab).scrollIntoView({block:'nearest',inline:'center'})};
+  if(tab==='minis')openSandbox(watch);t.scrollTop=0;setZoom(tab==='who');$('t-'+tab).scrollIntoView({block:'nearest',inline:'center'})};
 let later=0;const change=c=>{show(c,{live:false,url:false});clearTimeout(later);later=setTimeout(()=>{show(S,{live:false});if(!stock(S))draft.set(S)},400)};
 const texts=c=>{const o={};for(const k in LIMIT)if(c[k]!==undefined)o[k]=c[k];return o};
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mini){chirp(b.dataset.mini);return addMini(b.dataset.mini)}if(b.dataset.act)return act[b.dataset.act]();
   if(b.dataset.card){const c=cards[b.dataset.card];change(c===from?{...c}:{...c,l:S.l,...texts(S)});for(const x of $('tray').querySelectorAll('[data-card]'))x.setAttribute('aria-pressed',x===b);return}
   const{k,id}=b.dataset;change({...S,[k]:id,...(k==='mascot'?SUIT[id]:{})});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
+  if(k==='left'||k==='right'||k==='mascot')chirp({knight:'guard',jackknight:'jacks',hare:'bunny'}[id]||id);
   if(k==='mascot'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y;$('tray').querySelector(`[data-k=mascot][data-id=${id}]`).focus({preventScroll:true})}});
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(t){tab=t;fill()}});
 $('tabs').addEventListener('keydown',e=>{const k=Object.keys(TABS),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();tab=k[(k.indexOf(tab)+d+k.length)%k.length];fill();$('t-'+tab).focus()});
-$('dice').addEventListener('click',()=>{const c={h:S.h,l:S.l,...texts(S)};for(const k in LIB){const ids=Object.keys(LIB[k]).filter(i=>i!=='none'||Math.random()<.4);c[k]=ids[Math.random()*ids.length|0]}change(c);if(tab!=='ready'&&tab!=='words'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y}});
-const close=()=>{clearTimeout(later);if(!stock(S))draft.set(S);show(S,{live:false});round++;document.body.classList.remove('studio');$('scene').classList.remove('posed');$('studio').hidden=true;setZoom(false);$('make').focus()};
+$('dice').addEventListener('click',()=>{const c={h:S.h,l:S.l,...texts(S),z:S.z};for(const k in LIB){const ids=Object.keys(LIB[k]).filter(i=>i!=='none'||Math.random()<.4);c[k]=ids[Math.random()*ids.length|0]}change(c);if(tab!=='ready'&&tab!=='words'&&tab!=='minis'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y}});
+const close=()=>{closeSandbox();clearTimeout(later);if(!stock(S))draft.set(S);show(S,{live:false});round++;document.body.classList.remove('studio');$('scene').classList.remove('posed');$('studio').hidden=true;setZoom(false);$('make').focus()};
 $('done').addEventListener('click',close);$('give').addEventListener('click',()=>share());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('studio').hidden&&!$('post').open)close()});
-export const openStudio=()=>{const l=S.l;from=stock(S)?draft.get():{...S};if(from&&stock(from))from=null;
+export const openStudio=(t=OFFER?'ready':'minis')=>{const l=S.l;from=stock(S)?draft.get():{...S};if(from&&stock(from))from=null;
   $('studio').setAttribute('aria-label',word('workshop',l));$('tabs').setAttribute('aria-label',word('workshop',l));$('done').textContent=word('done',l);$('dice').lastChild.textContent=word('random',l);$('give').textContent=word('send',l);
-  $('studio').hidden=false;document.body.classList.add('studio');$('scene').classList.add('posed');tab='ready';fill();$('done').focus({preventScroll:true})};
+  $('studio').hidden=false;document.body.classList.add('studio');$('scene').classList.add('posed');tab=t;fill();t==='words'?$('f-t').select():$('done').focus({preventScroll:true})};

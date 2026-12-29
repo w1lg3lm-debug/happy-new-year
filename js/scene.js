@@ -1,6 +1,8 @@
 // Turns a card (plain data) into pictures: apply() paints the live page, compose() writes one still SVG for the postcard.
 import {F,rep,n,OL} from './draw.js';
-import {defs,figure} from './art.js';
+import {defs} from './art.js';
+import {figure} from './heroes.js';
+import {paintMinis,stillMinis} from './sandbox.js';
 import {LIB,fonts,inkOf,cloud} from './parts.js';
 import {preset,say} from './holidays.js';
 
@@ -55,7 +57,7 @@ export const paint=()=>{if(!now)return;
   const o=view.getBoundingClientRect(),r=scene.getBoundingClientRect(),b=parseFloat(getComputedStyle(view.querySelector('.page')).paddingLeft);
   $('border').innerHTML=borderSVG(now,view.clientWidth,view.clientHeight,b,r.top-o.top+r.height*.22,r.bottom-o.top-4);
   const m=placeSVG(now,W,H,K);if(m!==was.marks){$('marks').innerHTML=was.marks=m;if(was.live&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('marks').animate([{translate:'0 26%',opacity:0},{translate:'0 0',opacity:1}],{duration:900,easing:'cubic-bezier(.2,1.2,.4,1)'})}
-  fitTitle();size.changed?.()};
+  fitTitle();paintMinis(now.z,W/K/2-36);size.changed?.()};
 const fitTitle=()=>{const h=$('title'),t=say(now,'t'),id=titleFace(now);h.style.font='';const base=parseFloat(getComputedStyle(h).fontSize),room=Math.min($('view').clientWidth-($('view').clientWidth>600?130:74),600);
   h.style.fontFamily=`"${fonts[id][0]}",Kurale,serif`;h.style.fontWeight=fonts[id][3]||400;h.style.fontSize=Math.min(base,base*room/(width(css(id,base),t)||1))+'px'};
 const letters=()=>{$('title').textContent=say(now,'t');const m=$('sub'),t=say(now,'m');m.textContent=t;m.style.fontFamily=`"${bodyFace(t)}",Kurale,Georgia,serif`;m.classList.toggle('long',t.length>90);$('banner').innerHTML=bannerSVG(now);fitTitle()};
@@ -90,7 +92,7 @@ export const compose=async(S,W=540,H=900)=>{
   const v=Object.entries(vars(S)).map(([k,x])=>k+':'+x).join(';');
   return{svg:strict(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="${v}"><style>${type.replace(/</g,'')}.sn{display:var(--sn)}</style><defs>${defs}<pattern id="robe" width="34" height="34" patternUnits="userSpaceOnUse">${motifSVG(S)}</pattern><linearGradient id="skyfill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset=".52" stop-color="var(--sky2)"/><stop offset=".82" stop-color="var(--sky3)"/></linearGradient><clipPath id="window"><path d="${arch(0)}"/></clipPath></defs>
 <path fill="var(--page)" d="M0 0h${W}v${H}H0z"/>${borderSVG(S,W,H,b,sy+sh*.22,sy+sh-4)}
-<g clip-path="url(#window)"><path fill="url(#skyfill)" d="${arch(0)}"/>${stage(F.sky)}${disc(LIB.disc[S.disc][0])}${disc(LIB.disc[S.disc][1])}${disc(LIB.disc[S.disc][2])}${stage(placeSVG(S,sw,sh,K,.2)+F.back+F.air+heroSVG(S)+F.castle.replace('id="gate"','transform="translate(0 -112)"')+F.front+F.folk+`<g transform="translate(${W<600&&/knight/.test(S.left)?26:0})">${LIB.left[S.left]}</g>`+LIB.right[S.right]+bannerSVG(S))}</g>
+<g clip-path="url(#window)"><path fill="url(#skyfill)" d="${arch(0)}"/>${stage(F.sky)}${disc(LIB.disc[S.disc][0])}${disc(LIB.disc[S.disc][1])}${disc(LIB.disc[S.disc][2])}${stage(placeSVG(S,sw,sh,K,.2)+F.back+F.air+heroSVG(S)+F.castle.replace('id="gate"','transform="translate(0 -112)"')+F.front+F.folk+`<g transform="translate(${W<600&&/knight/.test(S.left)?26:0})">${LIB.left[S.left]}</g>`+LIB.right[S.right]+stillMinis(S.z,sw/K/2-30)+bannerSVG(S))}</g>
 <g fill="none"><path d="${arch(3.5)}" stroke="var(--gold)" stroke-width="7"/><path d="${arch(8)}" stroke="var(--ol)" stroke-width="2"/><path d="${arch(11)}" stroke="var(--panel)" stroke-width="4"/><path d="${arch(14)}" stroke="var(--ol)" stroke-width="2"/></g>
 <rect x="${hx-3}" y="${hy-3}" width="${hw+6}" height="${hh+6}" rx="6" fill="var(--ol)"/><rect x="${hx+1.5}" y="${hy+1.5}" width="${hw-3}" height="${hh-3}" rx="3" fill="var(--panel)" stroke="var(--gold)" stroke-width="3"/><rect x="${hx+6.5}" y="${hy+6.5}" width="${hw-13}" height="${hh-13}" fill="none" stroke="var(--gold)"/>
 <g fill="#fff" text-anchor="middle"><text x="${W/2}" y="${hy+8+ts*.86}" font-family="'${fonts[a][0]}',Kurale,serif" font-weight="${fonts[a][3]||400}" font-size="${ts}">${esc(t)}</text>${lines.map((l,i)=>`<text x="${W/2}" y="${hy+ts+12+(i+.85)*ms*1.3}" font-family="'${bf}',Kurale,serif" font-size="${ms}">${esc(l)}</text>`).join('')}</g></svg>`),window:arch(15),box:[sx,sy,sw,sh]}};

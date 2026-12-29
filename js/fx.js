@@ -14,11 +14,11 @@ hearts:[['#ff5b8a','#ff9ab8','#e0263d'],2.8,.6,2,(c,r)=>{c.beginPath();c.moveTo(
 petals:[['#ffc4d8','#ff9ab8','#fff0f4'],2.6,.6,3,(c,r)=>{c.beginPath();c.ellipse(0,0,r,r*.55,0,0,7);c.fill()}],
 bats:[['#1c1430','#2e2050'],5,.18,5,(c,r)=>{c.beginPath();c.moveTo(0,r*.3);for(const s of[-1,1]){c.moveTo(0,r*.4);c.quadraticCurveTo(s*r*.6,-r*.7,s*r*1.7,-r*.4);c.quadraticCurveTo(s*r,0,s*r*.8,r*.5);c.quadraticCurveTo(s*r*.4,r*.1,0,r*.4)}c.fill()}]};
 export const makeFx=()=>{
-  let bits=[],rockets=[],cols=['#ffe38a'],kind='snow',gust=0;
+  let bits=[],rockets=[],cols=['#ffe38a'],kind='snow',gust=0,love=false;
   const flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(1,3.6),p:rnd(0,7),c:Math.random()}));
   const fx={
-    use(S){cols=LIB.fw[S.fw];kind=S.fall},clear(){bits=[];rockets=[]},blow(){gust=5},
-    burst(x,y,W,m=96){const c=pick(cols),c2=pick(cols),v=rnd(4.2,7)*Math.max(.6,Math.min(1.2,W/800));for(let i=0;i<m;i++){const a=i/m*6.283,s=i%3?v*rnd(.85,1):v*.5;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:rnd(.009,.017),c:i%3?c:c2,s:rnd(3,5.5)})}},
+    use(S){cols=LIB.fw[S.fw];love=S.fw==='love';kind=S.fall},clear(){bits=[];rockets=[]},blow(){gust=5},
+    burst(x,y,W,m=96){const c=pick(cols),c2=pick(cols),v=rnd(4.2,7)*Math.max(.6,Math.min(1.2,W/800));for(let i=0;i<m;i++){const a=i/m*6.283,s=i%3?v*rnd(.85,1):v*.5,hx=love?Math.sin(a)**3:Math.cos(a),hy=love?-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/15:Math.sin(a);bits.push({x,y,vx:hx*s,vy:hy*s,l:1,d:rnd(.009,.017),c:i%3?c:c2,s:rnd(3,5.5)})}},
     rocket(x,y,W,H){rockets.push({x:W/2+(x-W/2)*.7,y:H*.8,tx:x,ty:y,t:0})},
     step(k,t,W,H){gust*=.985**k;const q=kinds[kind];
       if(q)for(const f of flakes){f.y+=f.r*.0011*k*q[2]*(1+gust);f.x+=(Math.sin(t/900+f.p)*.0007*q[3]+gust*.004)*k;if(f.y>1.02){f.y=-.02;f.x=Math.random()}else if(f.y<-.03){f.y=1.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02}

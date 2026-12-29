@@ -1,5 +1,6 @@
-// Shared gradients and margin motifs, and the parts of the figure every mascot has.
-export const defs=`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#edba3f"/><stop offset="1" stop-color="#b87a16"/></linearGradient>
+// Shared gradients and margin motifs.
+import {brushDefs} from './brush.js';
+export const defs=brushDefs+`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#edba3f"/><stop offset="1" stop-color="#b87a16"/></linearGradient>
 <linearGradient id="cyl"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c1f58" stop-opacity=".55"/></linearGradient>
 <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--h1)"/><stop offset="1" stop-color="var(--h2)"/></linearGradient>
 <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--h3)"/><stop offset="1" stop-color="var(--h4)"/></linearGradient>
@@ -38,18 +39,3 @@ export const defs=`<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop s
 <radialGradient id="pump" cx=".4" cy=".3" r=".8"><stop stop-color="#ffb347"/><stop offset=".6" stop-color="#ee7a1c"/><stop offset="1" stop-color="#a8400c"/></radialGradient>
 <radialGradient id="moonlit" cx=".4" cy=".35" r=".75"><stop stop-color="#fffbe0"/><stop offset=".7" stop-color="#f3dc94"/><stop offset="1" stop-color="#c99b4a"/></radialGradient>
 <radialGradient id="bloody" cx=".4" cy=".35" r=".75"><stop stop-color="#ffc49a"/><stop offset=".6" stop-color="#e0532f"/><stop offset="1" stop-color="#7d1616"/></radialGradient>`;
-export const figure=(prop,held,head,hat)=>`<g id="sbody" stroke="#3d0a18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<g class="arm" style="--o:430px 370px;--r:-11deg"><path fill="url(#robe)" d="M418 402Q376 350 358 258l44-10q16 60 58 96z"/><path d="M380 306q14 0 28-10M394 338q12-2 22-12" fill="none" stroke="#0006"/><path fill="url(#ermine)" d="M346 246q27-18 62-9l3 26q-30-5-57 12z"/><path fill="var(--gl)" d="M352 243q-14-30-10-62 6-24 27-23 22 2 23 26l1 14q10-14 19-7 6 7-3 20-9 14-13 28z"/><path d="M351 190q2-20 16-22M362 230q12-6 24-3" fill="none" stroke="#fff8"/></g>
-<g class="arm" style="--o:570px 370px;--r:11deg"><path fill="url(#robe)" d="M582 402q42-52 60-144l-44-10q-16 60-58 96z"/><path d="M620 306q-14 0-28-10M606 338q-12-2-22-12" fill="none" stroke="#0006"/><g class="prop">${prop}</g><path fill="url(#ermine)" d="M654 246q-27-18-62-9l-3 26q30-5 57 12z"/><path fill="var(--gl)" d="M598 241q-6-30 4-42 21-8 42 0 10 18 5 46-26-10-51-4z"/><path d="M612 202v14M623 200v15M634 202v14" stroke="#0005"/><g class="held">${held}</g></g>
-<path fill="url(#robe)" d="M404 760V392q8-60 66-68h60q58 8 66 68v368z"/><path fill="#1a0820" fill-opacity=".4" stroke="none" d="M556 334q36 14 40 58v368h-42z"/>
-<path fill="url(#ermine)" d="M424 356q10-30 52-34h48q42 4 52 34-20 34-76 36-56-2-76-36z"/><path fill="url(#ermine)" d="M480 386h40v374h-40z"/><g class="head">${head}</g><g class="hat">${hat}</g></g>`;
-export const santaHead=`<path fill="url(#skin)" d="M446 232q0-54 54-54t54 54z"/><path fill="url(#skin)" d="M446 226h108v50q-8 50-54 50t-54-50z"/>
-<path fill="url(#beard)" d="M443 246q-10 14-8 32-12 14-2 32-6 18 10 30 0 18 18 24 8 18 24 18 8 14 15 22 7-8 15-22 16 0 24-18 18-6 18-24 16-12 10-30 10-18-2-32 2-18-8-32-4 22-26 24-14-12-31-3-17-9-31 3-22-2-26-24z"/>
-<path d="M452 290q-2 26 14 40M468 300q-2 30 14 46M548 290q2 26-14 40M532 300q2 30-14 46M500 320q-6 30 0 58M486 322q-4 24 4 40M514 322q4 24-4 40M446 318q4 12 12 16M554 318q-4 12-12 16" fill="none" stroke="var(--b3)" stroke-width="2.4"/>
-<ellipse class="mouth" cx="500" cy="291" rx="19" ry="16" fill="#5a0d18"/><path fill="#ee7f78" stroke="none" d="M489 299q11-9 22 0-11 8-22 0z"/>
-<path fill="url(#beard)" d="M500 267q-22-12-46 6-8 8-16 5 6 16 26 13 22 0 36-14 14 14 36 14 20 3 26-13-8 3-16-5-24-18-46-6z"/><path d="M490 273q-14-2-28 9M510 273q14-2 28 9" fill="none" stroke="var(--b3)" stroke-width="2"/>
-<circle cx="500" cy="257" r="13" fill="#e2705c"/><circle cx="496" cy="253" r="4" fill="#ffd0bd" stroke="none"/>
-<g stroke="none"><ellipse cx="460" cy="258" rx="12" ry="9" fill="#e8705f" opacity=".75"/><ellipse cx="540" cy="258" rx="12" ry="9" fill="#e8705f" opacity=".75"/></g>
-<g stroke-width="2.4" fill="#fff"><ellipse cx="477" cy="240" rx="10" ry="9"/><ellipse cx="523" cy="240" rx="10" ry="9"/></g><g stroke="none"><circle cx="478" cy="241" r="5.5" fill="var(--eye)"/><circle cx="522" cy="241" r="5.5" fill="var(--eye)"/><circle cx="478" cy="241" r="2.8" fill="#111"/><circle cx="522" cy="241" r="2.8" fill="#111"/><circle cx="480" cy="239" r="1.8" fill="#fff"/><circle cx="524" cy="239" r="1.8" fill="#fff"/></g>
-<path d="M463 251q6 5 12 4M537 251q-6 5-12 4" fill="none" stroke="#b56a4e" stroke-width="2"/>
-<path fill="var(--b1)" stroke-width="2" d="M460 230q8-13 28-7l2 6q-16-3-28 7zM540 230q-8-13-28-7l-2 6q16-3 28 7z"/>`;

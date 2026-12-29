@@ -1,36 +1,37 @@
 // The page itself: which card is showing, the big moment, the address bar, sending.
 import {LIB} from './parts.js';
-import {HOLIDAYS,LANGS,LIMIT,preset,say,word} from './holidays.js';
+import {HOLIDAYS,LANGS,LIMIT,OFFER,preset,say,word} from './holidays.js';
 import {apply,size,compose,vars} from './scene.js';
 import {makeFx} from './fx.js';
-import {play,voice} from './sound.js';
+import {play,voice,chirp,startMusic,isQuiet,setQuiet} from './sound.js';
 import {openStudio} from './studio.js';
+import {readMinis,writeMinis} from './sandbox.js';
 
 const $=i=>document.getElementById(i),scene=$('scene'),root=document.documentElement;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,photo=new URLSearchParams(location.search).has('card');
-export let S=preset('ny','en');
+export let S=preset('own','en');
 
 /* ---- cards in links: only what differs from the ready-made card is written down ---- */
-const same=(a,b)=>Object.keys({...a,...b}).every(k=>a[k]===b[k]);
+const same=(a,b)=>Object.keys({...a,...b}).every(k=>a[k]===b[k]||k==='z'&&!a[k]&&!b[k]);
 export const stock=c=>same(c,preset(c.h,c.l));
 export const encode=c=>{const p=preset(c.h,c.l),d={h:c.h,l:c.l};for(const k in c)if(c[k]!==p[k]&&c[k]!==undefined)d[k]=c[k];return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 export const decode=s=>{try{const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
   if(!Object.hasOwn(HOLIDAYS,d.h)||!Object.hasOwn(LANGS,d.l))return null;const c=preset(d.h,d.l);
-  for(const k in LIB)if(typeof d[k]==='string'&&Object.hasOwn(LIB[k],d[k]))c[k]=d[k];for(const k in LIMIT)if(typeof d[k]==='string')c[k]=d[k].slice(0,LIMIT[k]);return c}catch{return null}};
+  for(const k in LIB)if(typeof d[k]==='string'&&Object.hasOwn(LIB[k],d[k]))c[k]=d[k];for(const k in LIMIT)if(typeof d[k]==='string')c[k]=d[k].slice(0,LIMIT[k]);if(typeof d.z==='string')c.z=writeMinis(readMinis(d.z));return c}catch{return null}};
 const hash=c=>stock(c)?(HOLIDAYS[c.h].link?HOLIDAYS[c.h].link+'-':'')+c.l:'c='+encode(c);
 const read=()=>{const q=location.hash.slice(1);if(q.startsWith('c='))return decode(q.slice(2));const[a,b]=q.split('-');
   if(LANGS[a])return preset('ny',a);const h=Object.keys(HOLIDAYS).find(h=>HOLIDAYS[h].link&&HOLIDAYS[h].link===a);return h?preset(h,LANGS[b]?b:'en'):null};
 
 /* ---- showing a card ---- */
 const fx=makeFx(),emblem={};
-for(const h in HOLIDAYS)emblem[h]=`<svg style="${Object.entries(vars(preset(h,'en'))).map(x=>x.join(':')).join(';')}" viewBox="404 96 192 250" aria-hidden="true"><g stroke="#3d0a18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${LIB.mascot[HOLIDAYS[h].icon]}${LIB.hat[HOLIDAYS[h].base.hat]}</g></svg>`.replaceAll('url(#skin)','var(--k1)').replaceAll('url(#beard)','var(--b1)').replaceAll('url(#robe)','var(--rb)');
+for(const h in HOLIDAYS)emblem[h]=`<svg style="${Object.entries(vars(preset(h,'en'))).map(x=>x.join(':')).join(';')}" viewBox="400 86 200 258" aria-hidden="true"><g stroke="#3d0a18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${LIB.mascot[HOLIDAYS[h].icon]}${LIB.hat[HOLIDAYS[h].base.hat]}</g></svg>`.replaceAll('url(#skin)','var(--k1)').replaceAll('url(#beard)','var(--b1)').replaceAll('url(#robe)','var(--rb)');
 $('langs').innerHTML=Object.entries(LANGS).map(([k,t])=>`<button type="button" data-l="${k}" lang="${k}">${t}</button>`).join('');
-$('days').innerHTML=Object.keys(HOLIDAYS).map(h=>`<button type="button" data-h="${h}">${emblem[h]}<span></span></button>`).join('');
+$('days').hidden=!OFFER;if(OFFER)$('days').innerHTML=Object.keys(HOLIDAYS).map(h=>`<button type="button" data-h="${h}">${emblem[h]}<span></span></button>`).join('');
 const callWord=()=>S.h==='ny'&&S.mascot!=='santa'?word('open',S.l):HOLIDAYS[S.h].call[S.l];
 export const show=(c,{live=true,url=true}={})=>{S=c;const l=S.l;root.lang=l;fx.use(S);apply(S,live&&!still);
-  document.title=S.h==='ny'&&l==='en'&&stock(S)?'Medieval New Year':say(S,'w');if(!scene.classList.contains('up'))$('call').textContent=callWord();
+  document.title=say(S,'w')||say(S,'t')||'Medieval Cards';if(!scene.classList.contains('up'))$('call').textContent=callWord();
   $('share').lastElementChild.textContent=word('postcard',l);$('make').lastElementChild.textContent=word('make',l);
-  $('langs').setAttribute('aria-label',word('language',l));$('days').setAttribute('aria-label',word('holiday',l));
+  $('langs').setAttribute('aria-label',word('language',l));$('sound').setAttribute('aria-label',word('sound',l));$('sound').title=word('sound',l);$('days').setAttribute('aria-label',word('holiday',l));
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.l===l);
   for(const b of $('days').children){b.setAttribute('aria-pressed',b.dataset.h===S.h);b.lastElementChild.textContent=HOLIDAYS[b.dataset.h].name[l]}
   if(HOLIDAYS[S.h].voice)voice(l);if(url)try{history.replaceState(null,'','#'+hash(S))}catch{}};
@@ -42,6 +43,7 @@ export const calm=()=>{timers.forEach(clearTimeout);timers=[];scene.classList.re
 const summon=()=>{
   calm();void scene.offsetWidth;scene.classList.add('up');const{W,H,K}=size,h=HOLIDAYS[S.h],l=S.l,at=(ms,f)=>timers.push(setTimeout(f,ms));
   $('say').textContent='';$('call').textContent=S.h==='ny'&&S.mascot!=='santa'?word('open',l):h.again[l];fx.blow();play(h.tune,h.voice&&S.w===undefined?l:null,()=>S.l===l&&S.h===h.id);
+  at(h.tune==='feast'?2300:3300,()=>{if(!h.voice||S.w!==undefined||S.mascot!=='santa')chirp(S.mascot,1.3)});
   at(400,()=>$('say').textContent=say(S,'w'));
   if(!still){for(const[id,turn]of[['ring',2],['moons',-3]])$(id).animate([{rotate:'0turn'},{rotate:turn+'turn'}],{duration:3800,easing:'cubic-bezier(.15,.7,.2,1)'});
     at(420,()=>{for(let i=0;i<3;i++)fx.burst(W/2+(i-1)*150*K,H-30-(330+i%2*60)*K,W,46)});
@@ -52,6 +54,8 @@ $('call').addEventListener('click',summon);
 $('langs').addEventListener('click',e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;calm();show(stock(S)?preset(S.h,l):{...S,l});summon()});
 $('days').addEventListener('click',e=>{const h=e.target.closest('button')?.dataset.h;if(!h)return;calm();show(preset(h,S.l));summon()});
 $('make').addEventListener('click',()=>{calm();openStudio()});
+document.querySelector('.page header').addEventListener('click',()=>{calm();openStudio('words')});
+const ear=()=>$('sound').setAttribute('aria-pressed',!isQuiet());ear();$('sound').addEventListener('click',()=>{setQuiet(!isQuiet());ear()});
 addEventListener('hashchange',()=>{const c=read();if(c&&encode(c)!==encode(S)){calm();show(c,{url:false})}});
 
 /* ---- particles ---- */
@@ -81,7 +85,7 @@ export const picture=async c=>{
    send: phones hand the file to the system share menu; copy: computers put it on the clipboard and open the messenger;
    link: browsers that can do neither (some in-app ones) send a link instead */
 const site='https://w1lg3lm-debug.github.io/happy-new-year/',paste=/Mac/.test(navigator.platform)?'⌘V':'Ctrl+V',phone=matchMedia('(pointer:coarse)').matches;
-const address=c=>stock(c)?site+(HOLIDAYS[c.h].link?HOLIDAYS[c.h].link+'/':'')+c.l+'/':site+'#c='+encode(c);
+const address=c=>c.h==='own'&&stock(c)?site+'#'+hash(c):stock(c)?site+(HOLIDAYS[c.h].link?HOLIDAYS[c.h].link+'/':'')+c.l+'/':site+'#c='+encode(c);
 const way=()=>{try{if(phone&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))return'send'}catch{}return!phone&&window.ClipboardItem&&navigator.clipboard?.write?'copy':'link'};
 let made=null,mode='link',turn=0,shown='';
 const note=t=>{$('hint').textContent=t;$('hint').hidden=!t};
@@ -95,7 +99,7 @@ export const share=async()=>{const c=S,l=c.l,me=++turn,url=address(c),hi=say(c,'
   // made ahead of the tap: browsers only allow sharing and copying straight after one
   let p=null;try{p=await picture(c)}catch{}if(me!==turn)return;$('post').classList.remove('painting');
   if(!p){note(word('failed',l));return}
-  made={...p,name:(c.h==='ny'?'happy-new-year':c.h)+'-'+l+'.jpg'};URL.revokeObjectURL(shown);$('card').src=shown=URL.createObjectURL(p.jpg);$('pic').disabled=false;note(mode==='copy'?word('paste',l)+' '+paste:'')};
+  made={...p,name:(c.h==='ny'?'happy-new-year':c.h==='own'?'card':c.h)+'-'+l+'.jpg'};URL.revokeObjectURL(shown);$('card').src=shown=URL.createObjectURL(p.jpg);$('pic').disabled=false;note(mode==='copy'?word('paste',l)+' '+paste:'')};
 const save=()=>{if(!made)return;const a=document.createElement('a');a.href=shown;a.download=made.name;a.click()};
 $('share').addEventListener('click',share);
 for(const id of['tg','wa'])$(id).addEventListener('click',async e=>{if(mode!=='copy')return;e.preventDefault();if(!made)return;
@@ -108,7 +112,7 @@ $('shut').addEventListener('click',()=>$('post').close());$('post').addEventList
 $('post').addEventListener('click',e=>{if(e.target===$('post'))$('post').close()});
 
 /* ---- start ---- */
-const first=read();show(first||S,{live:false,url:!!first});
+const first=read();show(first||!photo&&draft.get()||S,{live:false,url:!!first});if(!photo){startMusic();if(!first)openStudio()}
 import('./scene.js').then(m=>new ResizeObserver(m.paint).observe(scene));
 if(photo){ // ?card: a frozen frame of the page, photographed for link previews
   root.classList.add('card');scene.classList.add('posed');const pic=new Image;pic.className='fxpic';scene.append(pic);
