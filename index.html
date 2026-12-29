@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <title>Medieval New Year</title>
-<meta name="claude:search" content="An animated New Year greeting card drawn like a page from a medieval book of hours: a turning astronomical clock, a snowy castle town, a knight on a snail and a trumpeting hare inside a border of painted vines. Switch between English, Kazakh, German, Spanish, French and Polish: each has its own costumed Santa (Ayaz Ata, Weihnachtsmann, Papá Noel, Père Noël, Święty Mikołaj) who bursts from the tower and shouts the greeting with fireworks.">
+<meta name="claude:search" content="An animated New Year greeting card drawn like a page from a medieval book of hours: a turning astronomical clock, a snowy castle town, a knight on a snail and a trumpeting hare inside a border of painted vines. Switch between English, Kazakh, German, Spanish, French and Polish: each has its own costumed Santa (Ayaz Ata, Weihnachtsmann, Papá Noel, Père Noël, Święty Mikołaj) who bursts from the tower and shouts the greeting with fireworks. The sky, margins and landmarks change with the language.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Summon Santa Claus from a medieval castle. Happy New Year 2027!">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700&family=IM+Fell+English&family=Kurale&family=UnifrakturCook:wght@700&display=swap">
 <style>
 :root{--page:#132a80;--v1:#e8b53a;--v1b:#fff0b0;--v2:#c4283a;--v2b:#ff9c8c;--v3:#6fa3f0;--vine:#e8b53a;--panel:#a81c2f;--sky1:#28104e;--sky2:#8a3a7c;--sky3:#ffc9a0;--ol:#2a1c2c;--gold:#e8b53a}
+@property --sky1{syntax:"<color>";inherits:true;initial-value:#28104e}
+@property --sky2{syntax:"<color>";inherits:true;initial-value:#8a3a7c}
+@property --sky3{syntax:"<color>";inherits:true;initial-value:#ffc9a0}
+@property --page{syntax:"<color>";inherits:true;initial-value:#132a80}
+:root.live{transition:--sky1 .9s,--sky2 .9s,--sky3 .9s,--page .9s}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;color-scheme:light;background:var(--page);color:#fff;font:18px/1.35 "IM Fell English",Georgia,serif;overflow:hidden;position:relative;height:100dvh;--b:clamp(26px,8.5vw,104px)}
@@ -123,6 +128,12 @@ button:focus-visible{outline:4px solid #fff}
 <path d="M25 86h.1M30 84h.1M27 92h.1M77 82h.1M83 81h.1M79 88h.1" stroke="var(--gold)" stroke-width="2.4"/>
 <g fill="var(--gold)" stroke="var(--ol)" stroke-width=".8"><circle cx="24" cy="16" r="4.4"/><circle cx="30" cy="42" r="3"/><circle cx="56" cy="80" r="4"/><circle cx="96" cy="94" r="3"/><circle cx="96" cy="16" r="2.6"/></g>
 </g>
+<!-- one local margin motif per language -->
+<g id="m-kk" fill="none" stroke-linecap="round" stroke-linejoin="round"><path fill="var(--v3)" fill-opacity=".28" stroke="var(--v3)" stroke-width="1.6" d="M50 4 96 50 50 96 4 50z"/><g stroke="var(--v1)" stroke-width="5"><path id="kh" d="M50 50V22M50 34C34 14 18 24 24 36c5 8 15 3 12-5M50 34C66 14 82 24 76 36c-5 8-15 3-12-5"/><use href="#kh" transform="rotate(180 50 50)"/><path d="M50 50H24M50 50h26"/></g><path fill="var(--v2)" stroke="var(--ol)" d="M50 41l9 9-9 9-9-9z"/><g fill="var(--gold)" stroke="var(--ol)" stroke-width=".8"><circle cx="8" cy="8" r="4"/><circle cx="92" cy="8" r="4"/><circle cx="8" cy="92" r="4"/><circle cx="92" cy="92" r="4"/></g></g>
+<g id="m-de" stroke="var(--ol)" stroke-linejoin="round" stroke-linecap="round"><path d="M50 98C46 70 54 40 50 10M50 74Q30 72 18 56M50 58q22-2 34-18M50 40Q34 38 26 24" fill="none" stroke="var(--vine)" stroke-width="2.4"/><path fill="var(--v3)" d="M18 56q-16-2-14-18 16 2 14 18zM84 40q-2-16 14-20 2 16-14 20zM26 24Q12 22 14 6q14 4 12 18zM50 86q14 8 26 0-10-14-26 0z"/><g fill="#fff" stroke-width="1"><path d="M50 2l5 12 12-6-4 13 14 3-12 7 8 11-14-3-1 14-8-11-8 11-1-14-14 3 8-11-12-7 14-3-4-13 12 6z"/></g><circle cx="50" cy="26" r="7" fill="var(--gold)"/><g fill="var(--v2)"><circle cx="24" cy="78" r="6"/><circle cx="34" cy="84" r="6"/><circle cx="80" cy="62" r="6"/></g></g>
+<g id="m-es" stroke="var(--ol)" stroke-width="1" stroke-linejoin="round"><path fill="#fff6dc" d="M3 3h94v94H3z"/><path fill="var(--v2)" d="M3 3h28Q31 31 3 31zM97 3H69q0 28 28 28zM3 97h28Q31 69 3 69zM97 97H69q0-28 28-28z"/><path fill="var(--v3)" d="M50 6q16 22 0 38-16-16 0-38zM50 94q16-22 0-38-16 16 0 38zM6 50q22-16 38 0-16 16-38 0zM94 50Q72 34 56 50q16 16 38 0z"/><path fill="var(--gold)" d="M50 34l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="M24 24l14 14M76 24 62 38M24 76l14-14M76 76 62 62" stroke="var(--v3)" stroke-width="4"/></g>
+<g id="m-fr" stroke="var(--ol)" stroke-width="1.4" stroke-linejoin="round"><path fill="none" stroke="var(--vine)" stroke-width="2" d="M50 2 98 50 50 98 2 50z"/><path fill="var(--gold)" d="M50 12q14 18 9 36 22-20 30-2 3 20-19 18 0-8 8-9-10-3-18 9h8v7h-8q2 10 8 15H32q6-5 8-15h-8v-7h8q-8-12-18-9 8 1 8 9-22 2-19-18 8-18 30 2-5-18 9-36z"/><g fill="var(--v2)"><circle cx="6" cy="6" r="4"/><circle cx="94" cy="6" r="4"/><circle cx="6" cy="94" r="4"/><circle cx="94" cy="94" r="4"/></g></g>
+<g id="m-pl" stroke="var(--ol)" stroke-width="1" stroke-linejoin="round"><path fill="var(--v3)" d="M50 60Q20 60 10 90q30 4 40-30zM50 60q30 0 40 30-30 4-40-30zM50 60V98M20 50Q2 44 4 24q18 6 16 26zM80 50q18-6 16-26-18 6-16 26z"/><path d="M50 60v38" stroke="var(--v3)" stroke-width="3"/><g fill="var(--v2)"><circle cx="50" cy="16" r="13"/><circle cx="70" cy="28" r="13"/><circle cx="68" cy="50" r="13"/><circle cx="50" cy="60" r="13"/><circle cx="32" cy="50" r="13"/><circle cx="30" cy="28" r="13"/></g><circle cx="50" cy="38" r="19" fill="#fff"/><circle cx="50" cy="38" r="13" fill="var(--gold)"/><circle cx="50" cy="38" r="6" fill="#2f6fe0"/><g fill="#ff9ec0"><circle cx="16" cy="70" r="6"/><circle cx="84" cy="70" r="6"/><circle cx="12" cy="10" r="5"/><circle cx="88" cy="10" r="5"/></g></g>
 </defs></svg>
 
 <svg id="border" aria-hidden="true"></svg>
@@ -138,6 +149,7 @@ button:focus-visible{outline:4px solid #fff}
 <path d="M0 26Q-14 4 6 0q8 10 22 10h18q8 0 8-14 12 4 8 20-4 14-18 14H16Q4 30 0 26z"/><path d="M-6 42h62q12 0 12-10M10 31v10M42 31v10M62 14 210 4" fill="none"/>
 <path fill="#c4283a" d="M18 10q0-18 14-20l12 8 4 12z"/><circle cx="30" cy="-14" r="7" fill="#f0b795"/><path fill="#c4283a" d="M23-17q6-14 20-6l-6 6z"/>
 <g id="deer"><path d="M96 6q14-8 34-3l10-16 12 2 2 7-9 2-6 16-6 6 10 14-4 2-13-14-20-1-14 14-4-3 9-14zM150-12q-4-12 4-20M148-22l-8-5M151-26l8-2"/></g><use href="#deer" x="66" y="-5"/></g></svg>
+<svg id="marks" class="still" viewBox="215 -60 570 760" data-d="3"></svg>
 <svg id="back" class="still" viewBox="215 -60 570 760" data-d="6"></svg><svg id="air" viewBox="215 -60 570 760" data-d="6"></svg>
 <svg id="santa" viewBox="215 -60 570 760"><g id="sbody" stroke="#3d0a18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
 <g class="arm" style="--o:430px 370px;--r:-11deg"><path class="robe" d="M418 402Q376 350 358 258l44-10q16 60 58 96z"/><path d="M380 306q14 0 28-10M394 338q12-2 22-12" fill="none" stroke="#0006"/><path fill="url(#ermine)" d="M346 246q27-18 62-9l3 26q-30-5-57 12z"/><path class="glove" d="M352 243q-14-30-10-62 6-24 27-23 22 2 23 26l1 14q10-14 19-7 6 7-3 20-9 14-13 28z"/><path d="M351 190q2-20 16-22M362 230q12-6 24-3" fill="none" stroke="#fff8"/></g>
@@ -290,7 +302,7 @@ const setLang=k=>{
   santa.querySelectorAll('.robe').forEach(e=>e.setAttribute('fill',`url(#rb-${k})`));santa.querySelectorAll('.glove').forEach(e=>e.setAttribute('fill',l.glove));
   document.querySelectorAll('.cloth').forEach((e,i)=>e.setAttribute('fill',l.cloth[i]));
   for(const b of $('langs').children)b.setAttribute('aria-pressed',b.dataset.l===k);
-  fit();document.fonts?.load(`700 60px ${l.font||'UnifrakturCook'}`,l.wish).then(fit).catch(()=>{});voice(k);
+  setLook(k);fit();document.fonts?.load(`700 60px ${l.font||'UnifrakturCook'}`,l.wish).then(fit).catch(()=>{});voice(k);
 };
 
 /* ---- layout: scale stage, paint margins ---- */
@@ -301,16 +313,16 @@ const paint=()=>{
   const w=innerWidth,h=innerHeight,b=Math.max(26,Math.min(104,w*.085)),c=Math.ceil(w/b),q=Math.ceil(h/b),sx=w/c,sy=h/q;let s='';
   for(let i=0;i<c;i++)for(let j=0;j<q;j++){const X=i*sx,Y=j*sy,side=i===0||i===c-1;
     if(!side&&Y>r.top+r.height*.22&&Y+sy<r.bottom-4)continue;
-    s+=`<use href="#${(i+j)%2?'sprigB':'sprigA'}" transform="translate(${n(X+sx/2)} ${n(Y+sy/2)}) rotate(${side?(i?90:-90):0}) scale(${n(sx)/100*(i>c/2?-1:1)} ${sy/100}) translate(-50 -50)"/>`}
-  $('border').innerHTML=s;
+    s+=`<use href="#${(i+j)%2?(lang==='en'?'sprigB':'m-'+lang):'sprigA'}" transform="translate(${n(X+sx/2)} ${n(Y+sy/2)}) rotate(${side?(i?90:-90):0}) scale(${n(sx)/100*(i>c/2?-1:1)} ${sy/100}) translate(-50 -50)"/>`}
+  $('border').innerHTML=s;landmarks(lang);
 };
 const size=new ResizeObserver(paint);size.observe(scene);
 
 /* ---- particles: snow, fireworks, confetti ---- */
 const rnd=(a,b)=>a+Math.random()*(b-a),flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(1,3.6),p:rnd(0,7)}));
 let bits=[],rockets=[],gust=0,mx=0,my=0,px=0,py=0;
-const cols=['#ffe38a','#ff5b5b','#ffffff','#7db4ff','#ffb03a'];
-const burst=(x,y,m=96)=>{const c=cols[Math.random()*5|0],c2=cols[Math.random()*5|0],v=rnd(4.2,7)*Math.max(.6,Math.min(1.2,W/800));for(let i=0;i<m;i++){const a=i/m*6.283,s=i%3?v*rnd(.85,1):v*.5;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:rnd(.009,.017),c:i%3?c:c2,s:rnd(3,5.5)})}};
+let cols=['#ffe38a'];
+const burst=(x,y,m=96)=>{const c=cols[Math.random()*cols.length|0],c2=cols[Math.random()*cols.length|0],v=rnd(4.2,7)*Math.max(.6,Math.min(1.2,W/800));for(let i=0;i<m;i++){const a=i/m*6.283,s=i%3?v*rnd(.85,1):v*.5;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:rnd(.009,.017),c:i%3?c:c2,s:rnd(3,5.5)})}};
 const rocket=(x,y)=>{if(!still)rockets.push({x:W/2+(x-W/2)*.7,y:H*.8,tx:x,ty:y,t:0})};
 const star=(x,y,r)=>{cx.beginPath();for(let i=0;i<8;i++){const a=i*.785,q=i%2?r*.35:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.fill()};
 let last=0;
@@ -327,6 +339,46 @@ const layers=[...document.querySelectorAll('[data-d]')];
 if(!still)requestAnimationFrame(tick);
 scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();mx=(e.clientX-r.left)/W*2-1;my=(e.clientY-r.top)/H*2-1});
 scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();rocket(e.clientX-r.left,e.clientY-r.top)});
+
+/* ---- a backdrop for every language: sky, margins, landmarks, firework colours ---- */
+const peaks=(c,sh)=>`<g stroke="${sh}" stroke-width="2" stroke-linejoin="round"><path fill="${c}" d="M-900 520 -640 300-520 400-330 240-200 380-60 270 60 390 190 250 330 420 520 450 690 420 830 240 950 380 1080 262 1210 390 1360 250 1500 380 1650 290 1900 520z"/><path fill="#fff" d="${[[-640,300],[-330,240],[-60,270],[190,250],[830,240],[1080,262],[1360,250],[1650,290]].map(([x,y])=>`M${x} ${y}l-46 48 18-6 10 18 18-20 14 22 12-20 22 10z`).join('')}"/></g>`;
+const lit=(...a)=>a.map(([x,y,w=8,h=14])=>`<path fill="#ffd564" stroke-width="1.2" d="M${x-w/2} ${y}v-${h*.6}q${w/2}-${h*.8} ${w} 0v${h*.6}z"/>`).join('');
+const looks={
+en:{sky:['#28104e','#8a3a7c','#ffc9a0'],page:'#132a80',v:['#e8b53a','#fff0b0','#c4283a','#ff9c8c','#6fa3f0','#e8b53a'],panel:'#a81c2f',fw:['#ffe38a','#ff5b5b','#ffffff','#7db4ff'],
+ // Elizabeth Tower and Tower Bridge
+ a:`<path fill="#d9b679" d="M-27 0v-172h54V0z"/><path d="M-16 0v-172M-5 0v-172M5 0v-172M16 0v-172M-27-40h54M-27-80h54M-27-120h54" stroke="#8d6a35" stroke-width="1.6"/><path fill="#e8cb92" d="M-32-172h64v-58h-64z"/><circle cy="-201" r="23" fill="#fffbe8" stroke="#8d6a35" stroke-width="4"/><path d="M0-201v-17M0-201l10 7" stroke-width="3"/><path fill="#46618c" d="M-34-230 -20-256h40l14 26z"/><path fill="#e8cb92" d="M-18-256h36v-16h-36z"/><path fill="#46618c" d="M-22-272 0-326l22 54z"/><path d="M0-326v-16" stroke="#e8b53a" stroke-width="4"/>`,
+ b:`${[-48,48].map(x=>`<path fill="#cfc6b8" d="M${x-20} 0v-190h40V0z"/><path fill="#cfc6b8" d="M${x-24}-190h10l3-22 3 22h16l3-22 3 22h10v8h-48z"/><path fill="#46618c" d="M${x-16}-190 ${x}-246l16 56z"/><path d="M${x}-246v-12" stroke="#e8b53a" stroke-width="3"/><path d="M${x-20}-60h40M${x-20}-120h40" stroke="#8a8072"/>${lit([x-8,-134],[x+8,-134],[x-8,-74],[x+8,-74])}`).join('')}<path fill="#6fa3d8" d="M-28-150h56v12h-56zM-28-166h56v8h-56z"/><path fill="#6fa3d8" d="M-28-52h56v10h-56z"/><path d="M-68-168Q-96-70-130-50M68-168Q96-70 130-50M-130-46h62M68-46h62" fill="none" stroke="#6fa3d8" stroke-width="6"/>`},
+kk:{sky:['#052a4e','#0b8ba6','#ffe2a6'],page:'#04586b',v:['#ffd45e','#fff3c0','#e2553a','#ffb199','#7fe3e6','#ffd45e'],panel:'#a81c2f',fw:['#ffe14d','#4fe0ea','#ffffff','#9af0c8'],wide:peaks('#5f9fc4','#2c6c92'),
+ // Mausoleum of Khoja Ahmed Yasawi and Baiterek
+ a:`<path fill="#d9b27c" d="M-84 0v-130h168V0z"/><path fill="#e6c48f" d="M-52 0v-176h104V0z"/><path fill="#1f8fa6" d="M-34 0v-96q0-44 34-60 34 16 34 60V0z"/><path fill="#0c4d66" d="M-20 0v-78q0-28 20-40 20 12 20 40V0z"/><path d="M-46-168h92M-46-4v-160M46-4v-160" stroke="#1fb0bd" stroke-width="5"/><path fill="#e6c48f" d="M-94 0v-150h24V0zM70 0v-150h24V0z"/><path fill="#26b6c4" d="M-98-150q16-30 32 0zM66-150q16-30 32 0z"/><path fill="#1c8ea8" d="M-34-176h68v-22h-68z"/><path fill="#2cc3cf" d="M-38-198c-12-40 14-62 38-84 24 22 50 44 38 84z"/><path d="M-20-198q-8-40 20-80M0-198v-82M20-198q8-40-20-80" fill="none" stroke="#0f7f92" stroke-width="2.4"/><path d="M0-282v-18" stroke="#ffd45e" stroke-width="4"/>`,
+ b:`<path fill="#e9eef6" d="M-34 0Q-8-80-12-190h24Q8-80 34 0z"/><path d="M-22 0Q-2-90-5-200M22 0Q2-90 5-200M-40-196Q-14-160-8-90M40-196Q14-160 8-90M-54-214Q-24-170-10-110M54-214Q24-170 10-110" fill="none" stroke="#f7fafc" stroke-width="5"/><path d="M-40-196Q-14-160-8-90M40-196Q14-160 8-90M-54-214Q-24-170-10-110M54-214Q24-170 10-110" fill="none" stroke-width="1"/><circle cy="-232" r="40" fill="url(#gold)"/><path d="M-39-240q39 18 78 0M-36-218q36 18 72 0M0-272v80M-20-267q-16 36 0 70M20-267q16 36 0 70" fill="none" stroke="#a86f12" stroke-width="1.6"/>`},
+de:{sky:['#0a1c3c','#2c6b8f','#f7dfb4'],page:'#143f2d',v:['#e8b53a','#fff0b0','#d8323c','#ff9c8c','#6fc084','#c9a04a'],panel:'#8f1c26',fw:['#ffd23d','#ff4d4d','#ffffff','#ffb03a'],wide:peaks('#7fa3c4','#456f96'),
+ // Cologne Cathedral and the Brandenburg Gate
+ a:`<path fill="#8f97b5" d="M-26 0v-150L0-184l26 34V0z"/>${[-46,46].map(x=>`<path fill="#a4abc6" d="M${x-26} 0v-176h52V0z"/><path fill="#7d86a8" d="M${x-24}-176 ${x}-320l24 144z"/><path d="M${x-18}-208h36M${x-13}-240h26M${x-8}-270h16M${x}-320v144M${x-26}-60h52M${x-26}-118h52M${x-9} 0v-176M${x+9} 0v-176" stroke="#4d5680" stroke-width="1.6"/><path fill="#a4abc6" d="M${x-30}-172l6-34 6 34zM${x+18}-172l6-34 6 34z"/><path d="M${x}-320v-12M${x-5}-327h10" stroke-width="3"/>${lit([x,-72,12,34],[x,-128,12,34])}`).join('')}<circle cy="-112" r="13" fill="#ffd564"/><path d="M0-125v26M-13-112h26M-9-121l18 18M9-121l-18 18" stroke-width="1.4"/>${lit([0,-4,18,46])}`,
+ b:`<path fill="#d8bd8c" d="M-92-8h184V0H-92z"/>${rep(6,i=>`<path fill="#ead3a4" d="M${-84+i*31} -8v-112h14v112z"/><path d="M${-79+i*31}-10v-108M${-75+i*31}-10v-108" stroke="#a88a52" stroke-width="1.4"/>`)}<path fill="#ead3a4" d="M-94-120h188v-16H-94zM-86-136H86v-24H-86zM-50-160h100v-14H-50z"/><path d="${rep(9,i=>`M${-76+i*19}-140v-16`)}" stroke="#a88a52" stroke-width="2.4"/><path fill="#3f8d78" d="M-28-174h56v-10h-56zM-24-184l-4-24 8-8 5 12 4-14 8-2 3 14 6-13 8 2 2 14 7-10 6 6-3 23zM-4-204q-2-24 6-30 10 6 6 30z"/><path d="M8-216v-34M2-244h12" stroke="#3f8d78" stroke-width="4"/>`},
+es:{sky:['#43124e','#d2502c','#ffd879'],page:'#a8421f',v:['#ffd45e','#fff3c0','#d83a1e','#ffb08a','#1f5fb0','#ffd45e'],panel:'#5b2378',fw:['#ffd21f','#ff4a2e','#ffffff','#ff9a3c'],
+ wide:`<path fill="#c26a48" stroke="#8a3f2c" stroke-width="2" d="M-900 520v-90q160-70 330-30 150-80 330-20 170-70 330 10 180-60 330-10 160-70 330-10 170-80 340 10 160-60 330-10 180-60 340 20v130z"/>`,
+ // Sagrada Familia and the windmills of La Mancha
+ a:`${[[-52,190],[52,190],[-20,248],[20,248]].map(([x,h])=>`<path fill="#e0b278" d="M${x-17} 0Q${x-17}-${h*.62} ${x-4}-${h}h8Q${x+17}-${h*.62} ${x+17} 0z"/><path d="${rep(9,i=>`M${x-9} -${50+i*(h-70)/9}h7M${x+3} -${58+i*(h-70)/9}h7`)}" stroke="#7a4a22" stroke-width="3.4"/><path fill="#d8323c" d="M${x-7}-${h}l7-22 7 22-7 7z"/><path d="M${x}-${h+22}v-10M${x-5}-${h+27}h10" stroke="#ffd45e" stroke-width="4"/>`).join('')}<path fill="#eac28c" d="M-46 0v-62L0-118 46-62V0z"/><circle cy="-66" r="11" fill="#ffd564"/>${lit([-22,-2,16,40],[0,-2,18,48],[22,-2,16,40])}`,
+ b:`${[[-46,0,1],[50,-6,.8]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="#fff8ea" d="M-36 0-28-122h56L36 0z"/><path fill="#c9b8c8" stroke="none" d="M12-120h16L36 0H16z"/><path fill="#3a3558" d="M-34-122 0-176l34 54z"/><path fill="#6b3a1c" d="M-10 0v-34q10-14 20 0V0z"/>${lit([-10,-62,10,14],[10,-90,10,14])}<g transform="translate(-4 -136) rotate(20)">${rep(4,i=>`<g transform="rotate(${i*90})"><path d="M0 0v-104" stroke="#5b3320" stroke-width="4"/><path fill="#fff3d0" d="M2-26h18v-76H2z"/><path d="M2-46h18M2-64h18M2-82h18M11-26v-76" stroke-width="1.4"/></g>`)}<circle r="6" fill="#5b3320"/></g></g>`).join('')}`},
+fr:{sky:['#262a6b','#b0659c','#ffdcc6'],page:'#f3e6c8',v:['#2450b8','#7fa4ee','#c4283a','#f08a7c','#3f7d46','#6b4a1c'],panel:'#1f3c90',fw:['#7db4ff','#ffffff','#ff5b6e','#ffe38a'],
+ // Eiffel Tower and Notre-Dame
+ a:`<path fill="#9a7352" fill-rule="evenodd" d="M-74 0Q-22-90-8-290H8Q22-90 74 0H42Q32-44 0-44T-42 0zM-18-104 -12-150h24l6 46zM-9-170l4-60h10l4 60z"/><path d="M-64-14-30-62M-36-6-52-44M64-14 30-62M36-6 52-44M-22-96 10-154M22-96-10-154M-10-170 6-230M10-170-6-230M-6-240 5-280M6-240-5-280" stroke="#5e412a" stroke-width="2"/><path fill="#b98d66" d="M-48-68h96v12h-96zM-24-164h48v10h-48zM-12-294h24v10h-24z"/><path d="M0-294v-28" stroke-width="4"/><path d="M-50-20h.1M50-20h.1M-32-60h.1M0-60h.1M32-60h.1M-14-158h.1M14-158h.1M0-290h.1M-12-120h.1M12-120h.1M0-200h.1" stroke="#ffe38a" stroke-width="7"/>`,
+ b:`<path fill="#d9cdb8" d="M-70 0v-196h48v52h44v-52h48V0z"/><path fill="#6d7794" d="M-22-144 0-172l22 28z"/><path fill="#6d7794" d="M-5-168 0-262l5 94z"/><path d="M0-262v-12" stroke="#e8b53a" stroke-width="4"/><path fill="#e6dcc8" d="M-74-196h56v-9h-56zM18-196h56v-9H18zM-74-112H74v-10H-74zM-74-54H74v-9H-74z"/><path d="${rep(17,i=>`M${-68+i*8.5}-122v-14`)}" stroke="#8d7f66" stroke-width="2"/><circle cy="-84" r="19" fill="#4f7fd8"/><circle cy="-84" r="7" fill="#e0465a"/><path d="M0-103v38M-19-84h38M-13-97l26 26M13-97l-26 26" stroke-width="1.6"/>${lit([-55,-140,10,40],[-37,-140,10,40],[37,-140,10,40],[55,-140,10,40],[-46,-68,14,26],[46,-68,14,26],[-46,-1,20,38],[0,-1,22,42],[46,-1,20,38])}`},
+pl:{sky:['#0c1242','#4454b0','#ffcbd6'],page:'#1a1420',v:['#e8b53a','#fff0b0','#e0263d','#ff9c8c','#3fae5c','#e8b53a'],panel:'#b01c33',fw:['#ff3d5a','#ffffff','#ffd0d8','#ffe38a'],wide:peaks('#8a97cf','#4f5c9c'),
+ // St Mary's Basilica in Krakow and Wawel Cathedral
+ a:`<path fill="#b5563c" d="M-18 0v-120h52V0z"/><path fill="#7a3a34" d="M-22-120 8-176l30 56z"/><path fill="#c46a4a" d="M-66 0v-206h46V0z"/><path fill="#c46a4a" d="M24 0v-160h42V0z"/><path d="M-66-50h46M-66-100h46M-66-150h46M24-50h42M24-100h42" stroke="#7a2f20" stroke-width="2"/><path fill="#3f4a78" d="M-66-206l5-26 5 18 6-26 6 26 5-18 5 26zM-52-226-43-318l9 92z"/><path fill="url(#gold)" d="M-52-262h18l3 9h-24z"/><path d="M-43-318v-14" stroke="#e8b53a" stroke-width="4"/><path fill="#4f8d7c" d="M22-160q2-26 23-34 21 8 23 34zM39-194h12v-14H39zM37-208q8-20 16 0z"/><path d="M45-218v-12" stroke="#e8b53a" stroke-width="3"/>${lit([-43,-164,14,30],[-43,-112,14,30],[-43,-62,14,30],[45,-112,12,26],[45,-62,12,26],[2,-60,14,42],[2,-2,20,34])}`,
+ b:`<path fill="#e6d3b4" d="M-80 0v-84h160V0z"/><path fill="#a8483a" d="M-86-84h172l-20-30H-66z"/><path fill="#c98262" d="M-62 0v-176h44V0z"/><path fill="#4f8d7c" d="M-66-176q4-30 26-34 22 4 26 34zM-48-210h16v-18h-16zM-52-228q12-26 24 0z"/><path d="M-40-242v-20" stroke="#e8b53a" stroke-width="4"/><circle cx="-40" cy="-146" r="15" fill="#fffbe8" stroke="#7a2f20" stroke-width="3"/><path d="M-40-146v-10M-40-146l7 4" stroke-width="2.4"/><path fill="#e6d3b4" d="M10 0v-108h56V0zM18-108h40v-18H18z"/><path fill="url(#gold)" d="M10-126q2-42 28-48 26 6 28 48zM32-174h12v-14H32zM30-188q8-16 16 0z"/><path d="M24-126q0-34 14-48M52-126q0-34-14-48" fill="none" stroke="#a86f12"/><path d="M38-197v-12" stroke="#e8b53a" stroke-width="3"/>${lit([-40,-92,12,26],[-40,-40,12,26],[38,-68,14,26],[38,-24,14,26],[-6,-30,10,22])}`}
+};
+const cloud=`<path fill="#fff" stroke="#b9c3e6" stroke-width="2.4" d="M-104 6q-26-2-22-22 6-16 24-12 2-20 24-20 14 2 18 14 10-16 28-12 14 4 16 18 12-14 28-8 12 6 12 18 14-14 30-6 14 6 12 20 18-2 20 14-2 16-20 16-10 14-28 6-14 14-34 4-18 14-36 2-20 10-34-4-22 8-38-8z"/>`;
+let sceneMode='';
+// Landmarks stand on the horizon; on tall phones, where the horizon is hidden, they ride clouds in the open sky
+const landmarks=k=>{const l=looks[k],top=700-(H-30)/K,fitZ=Math.min(.74,(-150-top)/335),high=fitZ>.42,small=!high&&W/K<720,m=k+(high?fitZ.toFixed(2):small);if(m===sceneMode)return;sceneMode=m;
+  const put=(g,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><g ${OL}>${g}</g>${high||small?cloud:''}</g>`;
+  $('marks').innerHTML=(l.wide||'')+(high?put(l.a,352,-100,fitZ)+put(l.b,650,-84,fitZ):small?put(l.a,266,112,.42)+put(l.b,736,112,.42):put(l.a,55,478,.98)+put(l.b,950,446,.98));
+  if(!still&&document.documentElement.classList.contains('live'))$('marks').animate([{translate:'0 26%',opacity:0},{translate:'0 0',opacity:1}],{duration:900,easing:'cubic-bezier(.2,1.2,.4,1)'})};
+const setLook=k=>{const l=looks[k],st=document.documentElement.style;l.sky.forEach((c,i)=>st.setProperty('--sky'+(i+1),c));st.setProperty('--page',l.page);st.setProperty('--panel',l.panel);
+  ['--v1','--v1b','--v2','--v2b','--v3','--vine'].forEach((n,i)=>st.setProperty(n,l.v[i]));cols=l.fw;paint()};
 
 /* ---- sound ---- */
 let ac,src,timers=[];const raw={},bufs={};
@@ -358,7 +410,7 @@ const summon=()=>{
 };
 $('call').addEventListener('click',summon);
 // choosing a language brings out that country's Santa straight away; #de in the link opens in German
-$('langs').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!k)return;setLang(k);location.replace('#'+k);summon()});
+$('langs').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.l;if(!k)return;document.documentElement.classList.add('live');setLang(k);location.replace('#'+k);summon()});
 const fromLink=()=>{const k=location.hash.slice(1);if(langs[k]&&k!==lang)setLang(k)};
 addEventListener('hashchange',fromLink);setLang('en');fromLink();
 }
