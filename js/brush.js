@@ -3,8 +3,8 @@ let s=11;
 export const rnd=(a=1,b=0)=>{s=s*16807%2147483647;return b+(a-b)*s/2147483647};
 export const q=v=>+v.toFixed(1);
 export const many=(c,f)=>Array.from({length:c},(_,i)=>f(i)).join('');
-export const brushDefs=`<radialGradient id="vol" cx=".36" cy=".26" r=".85"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#1c0838" stop-opacity=".04"/><stop offset="1" stop-color="#1c0838" stop-opacity=".55"/></radialGradient>
-<linearGradient id="side"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#1c0838" stop-opacity=".08"/><stop offset="1" stop-color="#1c0838" stop-opacity=".5"/></linearGradient>
+export const brushDefs=`<radialGradient id="vol" cx=".36" cy=".26" r=".85"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#3a1458" stop-opacity=".04"/><stop offset="1" stop-color="#3a1458" stop-opacity=".34"/></radialGradient>
+<linearGradient id="side"><stop stop-color="#fff" stop-opacity=".3"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#3a1458" stop-opacity=".06"/><stop offset="1" stop-color="#3a1458" stop-opacity=".32"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c0838" stop-opacity="0"/><stop offset="1" stop-color="#1c0838" stop-opacity=".5"/></linearGradient>
 <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c0838" stop-opacity=".5"/><stop offset="1" stop-color="#1c0838" stop-opacity="0"/></linearGradient>
 <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -26,11 +26,11 @@ export const shade=(d,o=.3,c='#1c0838')=>`<path d="${d}" fill="${c}" fill-opacit
 export const lock=(x,y,l,a,w,c=0)=>{const X=Math.cos(a),Y=Math.sin(a),P=(t,o)=>q(x+X*l*t-Y*o)+' '+q(y+Y*l*t+X*o);
   return[`M${P(0,-w/2)}C${P(.35,-w*.65+c*.2)} ${P(.7,-w*.45+c)} ${P(1,c*.5)}C${P(.8,w*.2+c)} ${P(.4,w*.65+c*.2)} ${P(0,w/2)}`,`M${P(.12,-w*.16)}C${P(.4,-w*.2+c*.25)} ${P(.65,-w*.12+c*.8)} ${P(.86,c*.7)}M${P(.2,w*.2)}C${P(.45,w*.24+c*.3)} ${P(.6,w*.15+c*.8)} ${P(.74,w*.05+c*.9)}`]};
 // a list of curls [x,y,length,direction,width,bend], drawn in order so later ones overlap
-export const hair=(a,c1='var(--b1)',c2='var(--b2)',c3='var(--b3)',w=1.8)=>a.map((l,i)=>{const[o,s]=lock(...l);return`<path d="${o}" fill="${c1}" stroke="${c3}" stroke-width="${w}"/><path d="${s}" fill="none" stroke="${i%2?c2:c3}" stroke-width="${i%2?1.6:1}" stroke-opacity="${i%2?.9:.5}"/>`}).join('');
+export const hair=(a,c1='var(--b1)',c2='var(--b2)',c3='var(--b3)',w=1.8)=>a.map((l,i)=>{const[o,s]=lock(...l);return`<path d="${o}" fill="${c1}" stroke="${c3}" stroke-width="${w}"/><path d="${s}" fill="none" stroke="${c2}" stroke-width="${q(Math.min(3.4,l[4]*.13))}" stroke-opacity=".85"/>`}).join('');
 // an oval with a tufted edge
 export const tufted=(x,y,rx,ry,c,len,lean=.35)=>{let d='';for(let i=0;i<=c;i++){const a=i/c*Math.PI*2,p=(k,r)=>q(x+Math.cos(k)*(rx+r))+' '+q(y+Math.sin(k)*(ry+r)),h=Math.PI*2/c;d+=i?`Q${p(a-h*(.75-lean),len*.35)} ${p(a-h*(.5-lean),len*rnd(1.2,.7))}Q${p(a-h*(.3-lean),0)} ${p(a,0)}`:`M${p(0,0)}`}return d+'z'};
 // short hairs scattered over an oval, combed by dir(x,y)
-export const fur=(x,y,rx,ry,c,len,dir)=>many(c,()=>{const a=rnd(6.283),r=Math.sqrt(rnd()),X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r,t=dir(X,Y)+rnd(.3,-.3),l=len*rnd(1.3,.6);return`M${q(X)} ${q(Y)}q${q(Math.cos(t-.35)*l*.5)} ${q(Math.sin(t-.35)*l*.5)} ${q(Math.cos(t)*l)} ${q(Math.sin(t)*l)}`});
+export const fur=(x,y,rx,ry,c,len,dir)=>many(Math.ceil(c*.16),()=>{const a=rnd(6.283),r=Math.sqrt(rnd()),X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r,t=dir(X,Y)+rnd(.3,-.3),l=len*rnd(1.3,.6);return`M${q(X)} ${q(Y)}q${q(Math.cos(t-.35)*l*.5)} ${q(Math.sin(t-.35)*l*.5)} ${q(Math.cos(t)*l)} ${q(Math.sin(t)*l)}`});
 export const away=(x,y)=>(X,Y)=>Math.atan2(Y-y,X-x);
 export const eye=(x,y,rx,ry,{iris='var(--eye)',white='#fffdf6',lid='#3d0a18',slit=0,r=ry*.78,side=x<500?-1:1}={})=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${white}" stroke-width="1.6"/>
 <circle cx="${x-side}" cy="${y+.5}" r="${r}" fill="${iris}" stroke="#1a0a20" stroke-width="1"/><path d="${many(14,i=>{const a=i/14*6.283;return`M${q(x-side+Math.cos(a)*r*.45)} ${q(y+.5+Math.sin(a)*r*.45)}L${q(x-side+Math.cos(a)*r*.88)} ${q(y+.5+Math.sin(a)*r*.88)}`})}" stroke="#0004" stroke-width=".8"/><circle cx="${x-side}" cy="${y+.5}" r="${r}" fill="url(#iris)" stroke="none"/>

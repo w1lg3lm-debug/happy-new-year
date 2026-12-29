@@ -2,7 +2,7 @@
 import {F,rep,n,OL} from './draw.js';
 import {langs as old,looks,peaks,cloud,lit,gem,horn} from './classic.js';
 import {vol,oval,lines,many,jack} from './brush.js';
-import {heads} from './heroes.js';
+import {heads,bodies} from './heroes.js';
 import {hats,held,rose,heart,leaf} from './gear.js';
 import {minis} from './minis.js';
 
@@ -120,7 +120,7 @@ const font=L(fonts,f=>f[0]);
 
 const left={knight:F.snail,jackknight:pumpkinSnail,...L(friends,(v,k)=>place1(282,k)),none:''};
 const right={hare:F.hare,...L(friends,(v,k)=>place1(720,k)),none:''};
-export const LIB={place:places,sky,ground,fall,flyer:flyers,fw,disc:discs,stone:stoneC,roof,glow,cloth,mascot:heads,hat:hats,robe,motif:motifs,glove,held,beard,skin,eye,left,right,border:borders,page,panel,ribbon,font};
+export const LIB={place:places,sky,ground,fall,flyer:flyers,fw,disc:discs,stone:stoneC,roof,glow,cloth,mascot:heads,body:bodies,hat:hats,robe,motif:motifs,glove,held,beard,skin,eye,left,right,border:borders,page,panel,ribbon,font};
 export const inkOf=p=>own[p]||inks.dark;
 // different things to choose from; the little folk who may also stand by the gate are counted once
 export const total=Object.entries(LIB).reduce((a,[k,c])=>a+(k==='left'?2:k==='right'?1:Object.keys(c).filter(i=>i!=='none').length),0)+Object.keys(minis).length;

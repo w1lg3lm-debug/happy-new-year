@@ -67,6 +67,8 @@ const tick=t=>{const k=Math.min((t-last)/16.7,3)||1,{W,H}=size;last=t;px+=(mx-px
   cx.clearRect(0,0,W,H);fx.step(k,t,W,H);fx.draw(cx,t,W,H);requestAnimationFrame(tick)};
 const where=e=>{const r=scene.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 scene.addEventListener('pointermove',e=>{const[x,y]=where(e);mx=x/size.W*2-1;my=y/size.H*2-1});
+// the hero's eyes follow the pointer anywhere on the page
+addEventListener('pointermove',e=>{const[x,y]=where(e),dx=x-size.W/2,dy=y-size.H*.4,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/90)*3.2,st=$('santa').style;st.setProperty('--lx',(dx/d*k).toFixed(1)+'px');st.setProperty('--ly',(dy/d*k).toFixed(1)+'px')});
 scene.addEventListener('pointerdown',e=>{if(!still)fx.rocket(...where(e),size.W,size.H)});
 
 /* ---- the postcard picture ---- */

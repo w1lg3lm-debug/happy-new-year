@@ -4,12 +4,12 @@ export const F={};
 let air='';
 let seed=7;
 export const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*(seed/2147483647)},n=v=>v.toFixed(1),rep=(c,f)=>Array.from({length:c},(_,i)=>f(i)).join('');
-export const OL='stroke="#2a1c2c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+export const OL='stroke="#2a1c2c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
 
 /* ---- scenery builders ---- */
 const win=(x,y,w=12,h=24)=>`<path fill="#ffd564" d="M${x-w/2} ${y}v${-h*.6}q0-${h*.3} ${w/2}-${h*.5} ${w/2} ${h*.2} ${w/2} ${h*.5}v${h*.6}z"/><path d="M${x} ${y}v${-h}M${x-w/2} ${y-h*.4}h${w}" stroke-width="1.4"/><path class="sn" fill="#fff" stroke-width="1.2" d="M${x-w/2-3} ${y}h${w+6}v4h${-w-6}z"/>`;
 // masonry: rows of blocks, some lit, some dark, some mossy
-const stones=(x,y,w,h,c)=>{let d='',hi='',lo='',moss='';for(let r=0;r*13<h-6;r++)for(let q=x+(r%2?3:-8);q<x+w-6;q+=22){const a=Math.max(q,x+2),b=Math.min(q+20,x+w-2),t=y+r*13+3,p=`M${n(a)} ${n(t)}h${n(b-a)}v10h-${n(b-a)}z`,k=R();if(b-a<4)continue;if(k<.24)hi+=p;else if(k<.46)lo+=p;else if(k<.5)moss+=p;if(R()<.72)d+=`M${n(a)} ${n(t+10)}h${n(b-a)}v-10`}
+const stones=(x,y,w,h,c)=>{let d='',hi='',lo='',moss='';for(let r=0;r*13<h-6;r++)for(let q=x+(r%2?3:-8);q<x+w-6;q+=22){const a=Math.max(q,x+2),b=Math.min(q+20,x+w-2),t=y+r*13+3,p=`M${n(a)} ${n(t)}h${n(b-a)}v10h-${n(b-a)}z`,k=R();if(b-a<4)continue;if(k<.24)hi+=p;else if(k<.46)lo+=p;else if(k<.5)moss+=p;if(R()<.42)d+=`M${n(a)} ${n(t+10)}h${n(b-a)}v-10`}
   return`<path d="${hi}" fill="#fff" fill-opacity=".3" stroke="none"/><path d="${lo}" fill="${c}" fill-opacity=".3" stroke="none"/><path d="${moss}" fill="#5d8a34" fill-opacity=".28" stroke="none"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.2" opacity=".6"/>`};
 const ivy=(x,y,h,w=16)=>{let a='',b='';for(let i=0;i<h/6;i++){const X=x+Math.sin(i*.7)*w*.4+R(w/2,-w/2)*(1-i*6/h*.6),Y=y-i*6;const l=`M${n(X)} ${n(Y)}q-7-2-6-8 5 1 6-3 2 5 7 3 0 7-7 8z`;i%2?a+=l:b+=l}return`<path d="M${x} ${y}q${w*.6}-${h*.3} 0-${h*.55}t2-${h*.42}" fill="none" stroke="#3d5218" stroke-width="2"/><path d="${a}" fill="#3f7d3a" stroke="#1c3a1a" stroke-width=".8"/><path d="${b}" fill="#6aa84a" stroke="#1c3a1a" stroke-width=".8"/>`};
 const fly=t=>(air+=`<g ${OL}>${t}</g>`,'');
@@ -17,11 +17,11 @@ const flag=(x,y,c)=>`<path d="M${x} ${y}v-34" stroke-width="2.6"/><circle cx="${
 // Cylindrical tower with corbels, tiled cone roof, snow and a pennant
 const tower=(x,w,y,base,roof,stone='var(--s1)',peak=1.75)=>{
   const l=x-w/2,o=w*.14,L=l-o,W=w+2*o,p=y-W*peak,rows=Math.round(W*peak/12);let t='',tl='',td='';
-  for(let i=1;i<rows;i++){const f=i/rows,hw=W/2*f+4*f,yy=p+(y-p)*f;t+=`M${n(x-hw)} ${n(yy)}q${n(hw)} ${n(9*f)} ${n(2*hw)} 0`;for(let q=-hw+(i%2?5:10);q<hw-3;q+=11){t+=`M${n(x+q)} ${n(yy+4*f)}v7`;const k=R(),e=`M${n(x+q)} ${n(yy+4*f)}h9v6q-4.500 5-9 0z`;if(q+9<hw){if(k<.2)tl+=e;else if(k<.42)td+=e}}}
+  for(let i=1;i<rows;i++){const f=i/rows,u=(1.4-Math.sqrt(1.96-1.6*f))/.8,hw=(2*u*(1-u)*.13+u*u*.5)*W+3*u,yy=p+(y-p)*f;t+=`M${n(x-hw)} ${n(yy)}q${n(hw)} ${n(9*f)} ${n(2*hw)} 0`;for(let q=-hw+(i%2?5:10);q<hw-3;q+=11){t+=`M${n(x+q)} ${n(yy+4*f)}v7`;const k=R(),e=`M${n(x+q)} ${n(yy+4*f)}h9v6q-4.500 5-9 0z`;if(q+9<hw){if(k<.2)tl+=e;else if(k<.42)td+=e}}}
   return`<g ${OL}><path fill="${stone}" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>${stones(l,y+34,w,base-y-34,'var(--s4)')}<path fill="url(#cyl)" stroke="none" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>`
   +`<path fill="${stone}" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/><path d="${rep(Math.floor(W/11),i=>`M${n(L+6+i*11)} ${y+20}v-9q5-7 9 0v9`)}" fill="var(--s4)" stroke-width="1.2"/><path fill="url(#cyl)" stroke="none" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/>`
-  +`<path fill="${roof}" d="M${L-5} ${y+3}Q${x-W*.2} ${y-W*peak*.4} ${x} ${p}Q${x+W*.2} ${y-W*peak*.4} ${L+W+5} ${y+3}Q${x} ${y+13} ${L-5} ${y+3}z"/><path d="${tl}" fill="#fff" fill-opacity=".22" stroke="none"/><path d="${td}" fill="#130a2c" fill-opacity=".24" stroke="none"/><path d="${t}" fill="none" stroke="#1a0c20" stroke-width="1" opacity=".5"/><path fill="#130a2c" fill-opacity=".32" stroke="none" d="M${x} ${p}Q${x+W*.2} ${y-W*peak*.4} ${L+W+5} ${y+3}Q${x+W*.3} ${y+9} ${x+W*.12} ${y+8}z"/>`
-  +`<path class="sn" fill="#fff" stroke-width="1.4" d="M${x} ${p-2}Q${x-W*.2} ${y-W*peak*.4} ${L-6} ${y+3}q${W*.06} 8 ${W*.13}-2 ${W*.05} 6 ${W*.1}-9 ${W*.08} 2 ${W*.09}-18 ${W*.09}-2 ${W*.07}-${W*.35} ${W*.07}-6 ${W*.09}-${W*.6}z"/>`
+  +`<path fill="${roof}" d="M${L-5} ${y+3}Q${x-W*.13} ${y-W*peak*.3} ${x} ${p}Q${x+W*.13} ${y-W*peak*.3} ${L+W+5} ${y+3}Q${x} ${y+13} ${L-5} ${y+3}z"/><path d="${tl}" fill="#fff" fill-opacity=".22" stroke="none"/><path d="${td}" fill="#130a2c" fill-opacity=".24" stroke="none"/><path d="${t}" fill="none" stroke="#1a0c20" stroke-width="1" opacity=".5"/><path fill="#130a2c" fill-opacity=".32" stroke="none" d="M${x} ${p}Q${x+W*.13} ${y-W*peak*.3} ${L+W+5} ${y+3}Q${x+W*.3} ${y+9} ${x+W*.12} ${y+8}z"/>`
+  +`<path class="sn" fill="#fff" stroke-width="1.4" d="M${x} ${p-2}Q${x-W*.13} ${y-W*peak*.3} ${L-6} ${y+3}q${W*.06} 8 ${W*.13}-2 ${W*.05} 6 ${W*.1}-9 ${W*.08} 2 ${W*.09}-18 ${W*.09}-2 ${W*.07}-${W*.35} ${W*.07}-6 ${W*.09}-${W*.6}z"/>`
   +flag(x,p,['#c4283a','#2450b8','#33724a'][Math.round(R(2))])+win(x,y+74,w*.2,w*.42)+(base-y>170?win(x-w*.2,y+130,w*.15,w*.3)+win(x+w*.2,y+142,w*.15,w*.3)+ivy(l+w*.12,base,(base-y)*R(.62,.4),w*.3):'')+'</g>'};
 // Half-timbered house with shingles, chimney and smoke
 const house=(x,w,y,base,c,roof)=>{const r=w*.72,m=(y+base)/2;let t='';for(let i=1;i<6;i++){const f=i/6,hw=(w/2+8)*f;t+=`M${n(x-hw)} ${n(y-r+r*f)}h${n(2*hw)}`;for(let q=-hw+5;q<hw;q+=9)t+=`M${n(x+q)} ${n(y-r+r*f)}v6`}

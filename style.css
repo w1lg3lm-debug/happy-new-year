@@ -56,10 +56,11 @@ button:focus-visible{outline:4px solid #fff}
 #santa{visibility:hidden;transform:translateY(62%);transition:transform .45s ease-in,visibility 0s .45s;will-change:transform}
 .up #santa{visibility:visible;transform:none;transition:transform .7s .3s cubic-bezier(.2,1.75,.4,1),visibility 0s .3s}
 .up #santa{animation:bounce .5s 1s 12 alternate ease-in-out}
-@keyframes bounce{to{translate:0 -9px;rotate:1.4deg}}
+@keyframes bounce{from{scale:1.03 .95}to{translate:0 -12px;rotate:1.4deg;scale:.98 1.04}}
+#santa{transform-origin:50% 62%}
 .mouth{transform-box:fill-box;transform-origin:50% 30%;transform:scaleY(.25)}
 .up .mouth{animation:shout .2s .5s 14 alternate both}
-@keyframes shout{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
+@keyframes shout{from{transform:scaleY(.4)}to{transform:scale(1.04,1.2)}}
 .arm{transform-origin:var(--o)}
 .up .arm{animation:wave .24s .5s 26 alternate ease-in-out}
 @keyframes wave{to{transform:rotate(var(--r))}}
@@ -130,9 +131,9 @@ header p.long{font-size:clamp(14px,1.9vw,17px)}
 #tray{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px}
 #tray h3{margin:16px 0 8px;font-size:19px;font-weight:400;line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
-.grid:is(.g-place,.g-mascot,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc,.g-flyer){grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.grid:is(.g-place,.g-mascot,.g-body,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc,.g-flyer){grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
 .grid button,.cards button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;place-items:stretch;border:2px solid #c9a86a;border-radius:8px;overflow:hidden;background:#fffaf0;height:54px}
-.grid:is(.g-place,.g-mascot,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc) button{height:88px}.grid.g-flyer button{height:58px}
+.grid:is(.g-place,.g-mascot,.g-body,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc) button{height:88px}.grid.g-flyer button{height:58px}
 .grid:is(.g-place,.g-disc,.g-flyer) button{background:#7a86c8}.grid.g-border button{background:var(--page)}
 .grid div{display:contents}.grid svg{width:100%;height:100%;display:block;min-height:0}.grid svg.night{background:#3a4a8c}
 .grid i{display:grid;place-items:center;font-style:normal;font-size:20px}.grid b{place-self:center;font-size:26px}
@@ -201,3 +202,13 @@ header p.long{font-size:clamp(14px,1.9vw,17px)}
 #sound:hover{background:#2a49b4}#sound:focus-visible{outline:3px solid #fff}#sound svg{width:24px;height:24px}#sound path+path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}.card #sound{display:none}
 @media(max-width:699px){body:not(.studio) #sound{top:auto;bottom:62px;right:14px}.studio #sound{width:38px;height:38px;top:6px;right:6px}}
+/* ---- the hero is alive even while standing still ---- */
+.pup{translate:var(--lx,0) var(--ly,0)}
+.up .blk,.posed .blk{animation:wink 3.7s infinite}@keyframes wink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+.noggin{transform-origin:500px 345px}.posed .noggin{animation:ponder 3.4s steps(24) infinite alternate}@keyframes ponder{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.up .noggin{animation:ponder .5s .9s infinite alternate ease-in-out}
+.tum{transform-origin:500px 520px}.posed .tum,.up .tum{animation:breath 1.7s steps(14) infinite alternate}@keyframes breath{to{transform:scale(1.02,.975)}}
+.posed .arm{animation:wave 1.6s steps(12) infinite alternate ease-in-out}
+@media(prefers-reduced-motion:reduce){.posed .blk,.posed .noggin,.posed .tum,.posed .arm{animation:none}}
+.card .blk,.card .noggin,.card .tum,.card .arm{animation:none!important}
+.grid .mouth{transform:none}

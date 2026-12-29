@@ -7,10 +7,12 @@ import {LIB,fonts,inkOf,cloud} from './parts.js';
 import {preset,say} from './holidays.js';
 
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// the outline of skin: its shadow, much deeper
+export const darker=c=>'#'+[1,3,5].map((i,n)=>Math.round(parseInt(c.slice(i,i+2),16)*.5+[20,6,14][n]).toString(16).padStart(2,'0')).join('');
 export const vars=S=>{const v={},put=(names,vals)=>names.forEach((k,i)=>v['--'+k]=vals[i]),g=k=>LIB[k][S[k]];
   put(['sky1','sky2','sky3'],g('sky'));put(['h1','h2','h3','h4','h5'],g('ground'));v['--sn']=g('ground')[5]?'inline':'none';
   put(['s1','s2','s3','s4'],g('stone'));put(['r1','r2','r3','r4'],g('roof'));put(['g1','g2','g3'],g('glow'));put(['c1','c2'],g('cloth'));
-  put(['rb','rl'],g('robe'));put(['b1','b2','b3'],g('beard'));put(['k1','k2'],g('skin'));put(['p1','p2','p3','p4','p5'],g('ribbon'));
+  put(['rb','rl'],g('robe'));put(['b1','b2','b3'],g('beard'));put(['k1','k2'],g('skin'));v['--k3']=darker(v['--k2']);put(['p1','p2','p3','p4','p5'],g('ribbon'));
   v['--gl']=g('glove');v['--eye']=g('eye');v['--page']=g('page');v['--panel']=g('panel');v['--ol']='#2a1c2c';v['--gold']='#e8b53a';
   put(['v1','v1b','v2','v2b','v3','vine'],inkOf(S.page));return v};
 
@@ -31,7 +33,7 @@ export const fontsReady=async S=>{const a=titleFace(S),b=faceFor(S.font,say(S,'w
 
 /* ---- pieces that follow the card ---- */
 export const motifSVG=S=>`<path fill="var(--rb)" d="M0 0h34v34H0z"/><path d="M17 0 34 17 17 34 0 17z" fill="none" stroke="var(--rl)" stroke-width="2"/>${LIB.motif[S.motif]}`;
-export const heroSVG=S=>figure(LIB.held[S.held].p,LIB.held[S.held].h,LIB.mascot[S.mascot],LIB.hat[S.hat]);
+export const heroSVG=S=>figure(LIB.held[S.held].p,LIB.held[S.held].h,LIB.mascot[S.mascot],LIB.hat[S.hat],S.body,S.mascot);
 const bannerSVG=S=>{const t=say(S,'w'),id=faceFor(S.font,t),w=width(css(id,60),t)||400;
   return`<g stroke="#2a1c2c" stroke-width="3" stroke-linejoin="round"><path fill="var(--p2)" d="M264 2 224 14l16 26-12 32 52-8zM736 2l40 12-16 26 12 32-52-8z"/><path fill="var(--p3)" d="m280 64-22-4 2-14zM720 64l22-4-2-14z"/><path fill="var(--p1)" d="M252-20q248-34 496 0v78q-248-34-496 0z"/><path d="M262-10q238-32 476 0M262 47q238-32 476 0" fill="none" stroke="var(--p4)" stroke-width="2.4"/><path id="arc" fill="none" stroke="none" d="M252 ${w>800?28:36}q248-34 496 0"/><text text-anchor="middle" stroke="none" fill="var(--p5)" font-family="'${fonts[id][0]}',Kurale,serif" font-weight="${fonts[id][3]||400}" font-size="${n(Math.min(fonts[id][1],60*430/w))}"><textPath href="#arc" startOffset="50%">${esc(t)}</textPath></text></g>`};
 // Landmarks stand on the horizon; on tall narrow pictures, where the horizon is hidden, they ride clouds in the open sky
@@ -64,7 +66,7 @@ const letters=()=>{$('title').textContent=say(now,'t');const m=$('sub'),t=say(no
 export const apply=(S,live=true)=>{now=S;was.live=live;document.documentElement.classList.toggle('live',live);
   for(const[k,v]of Object.entries(vars(S)))document.documentElement.style.setProperty(k,v);
   const when=(id,key,f)=>{if(was[id]!==key){was[id]=key;f()}};
-  when('robe',S.motif,()=>$('robe').innerHTML=motifSVG(S));when('hero',[S.mascot,S.hat,S.held]+'',()=>$('santa').innerHTML=heroSVG(S));
+  when('robe',S.motif,()=>$('robe').innerHTML=motifSVG(S));when('hero',[S.mascot,S.hat,S.held,S.body]+'',()=>$('santa').innerHTML=heroSVG(S));
   when('disc',S.disc,()=>['ring','moons','sun'].forEach((e,i)=>$(e).innerHTML=LIB.disc[S.disc][i]));
   when('left',S.left,()=>{$('snail').innerHTML=LIB.left[S.left];$('snail').classList.toggle('rides',/knight/.test(S.left))});when('right',S.right,()=>{$('hare').innerHTML=LIB.right[S.right];$('hare').classList.toggle('blows',S.right==='hare')});when('flyer',S.flyer,()=>$('sleigh').innerHTML=LIB.flyer[S.flyer]);
   letters();paint();fontsReady(S).then(()=>{if(now===S){letters();paint()}})};

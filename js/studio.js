@@ -1,16 +1,17 @@
 // The workshop: every category of the library as rows of pictures and swatches, and the sender's own words.
 import {LIB,fonts,inkOf} from './parts.js';
 import {HOLIDAYS,LIMIT,OFFER,templates,say,word} from './holidays.js';
-import {compose,vars,needFonts,setZoom} from './scene.js';
+import {compose,vars,needFonts,setZoom,darker} from './scene.js';
+import {bodyThumb} from './heroes.js';
 import {S,show,share,draft,stock} from './main.js';
 import {minis} from './minis.js';
 import {MAX,addMini,act,openSandbox,closeSandbox} from './sandbox.js';
 import {chirp} from './sound.js';
 
-const $=i=>document.getElementById(i),TABS={...(OFFER&&{ready:[]}),minis:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
-const hasBeard=S=>/santa|cupid|queen|elf/.test(S.mascot),needs={beard:hasBeard,skin:S=>/santa|vampire|witch|cupid|queen|elf/.test(S.mascot),eye:S=>S.mascot!=='snowman'};
+const $=i=>document.getElementById(i),TABS={...(OFFER&&{ready:[]}),minis:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','body','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
+const hasBeard=S=>/santa|cupid|queen|elf/.test(S.mascot),needs={beard:hasBeard,skin:S=>/santa|vampire|witch|cupid|queen|elf/.test(S.mascot),eye:()=>true};
 // what a hero wears by nature, put on when that hero is chosen
-const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},bear:{eye:'brown'},elf:{skin:'fair',beard:'ginger',eye:'green'},deer:{eye:'brown'},cupid:{skin:'rosy',beard:'gold',eye:'blue'},queen:{skin:'fair',beard:'chestnut',eye:'green'},frog:{eye:'amber'},unicorn:{eye:'violet'},dragon:{eye:'yellow'},ghost:{eye:'violet'},pumpkin:{eye:'green'}};
+const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},snowman:{eye:'blue'},bear:{eye:'brown'},elf:{skin:'fair',beard:'ginger',eye:'green'},deer:{eye:'brown'},cupid:{skin:'rosy',beard:'gold',eye:'blue'},queen:{skin:'fair',beard:'chestnut',eye:'green'},frog:{eye:'amber'},unicorn:{eye:'violet'},dragon:{eye:'yellow'},ghost:{eye:'violet'},pumpkin:{eye:'green'}};
 let tab='minis',from=null;
 
 /* ---- one small picture per choice ---- */
@@ -33,7 +34,8 @@ const thumb=(k,id,v)=>{
     case'place':return svg('-115 -345 230 350',v.a||`<svg x="-115" y="-300" width="230" height="300" viewBox="700 220 260 300">${v.wide}</svg>`,'stroke="#2a1c2c" stroke-width="2" stroke-linejoin="round"');
     case'flyer':return svg(id==='sleigh'?'310 -10 260 110':'210 -30 340 160',v);
     case'disc':return svg('-275 -275 550 550',v.join(''));
-    case'mascot':{const o=SUIT[id]||{};return`<div style="${[['k1','k2'],['b1','b2','b3']].map((n,i)=>{const c=i?LIB.beard[o.beard||'snow']:LIB.skin[o.skin||'rosy'];return n.map((x,j)=>`--${x}:${c[j]}`).join(';')}).join(';')};--eye:${LIB.eye[o.eye||'blue']}">${svg('396 140 208 250',v)}</div>`}
+    case'mascot':{const o=SUIT[id]||{};return`<div style="${[['k1','k2'],['b1','b2','b3']].map((n,i)=>{const c=i?LIB.beard[o.beard||'snow']:LIB.skin[o.skin||'rosy'];return n.map((x,j)=>`--${x}:${c[j]}`).join(';')}).join(';')};--k3:${darker(LIB.skin[o.skin||'rosy'][1])};--eye:${LIB.eye[o.eye||'blue']}">${svg('376 120 248 300',v)}</div>`}
+    case'body':return svg('340 320 320 230',bodyThumb(id),'');
     case'hat':return svg(/^(en|kk|de|es|fr)$/.test(id)?'410 90 200 160':id==='pl'?'410 60 180 180':/bats|flowers|horns|wreath/.test(id)?'400 126 200 130':'386 66 228 190',v);
     case'held':return svg(id==='dombra'?'540 90 170 300':id==='grapes'||id==='pail'?'560 170 160 180':id==='crozier'||id==='broom'?'540 30 170 260':'550 36 146 220',v.p+v.h);
     case'motif':return`<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M0 0h68v68H0z" fill="var(--rb)"/>${[[0,0],[34,0],[0,34],[34,34]].map(([x,y])=>`<g transform="translate(${x} ${y})">${v}</g>`).join('')}</svg>`;
