@@ -330,7 +330,7 @@ scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();r
 
 /* ---- sound ---- */
 let ac,src,timers=[];const raw={},bufs={};
-const voice=k=>raw[k]??=fetch(`voice-${k}.wav`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+const voice=k=>raw[k]??=fetch(`voice-${k}.wav?v=2`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 const tone=(type,fr,at,len,v,cut)=>{const g=ac.createGain(),l=ac.createBiquadFilter(),t=ac.currentTime+at;l.type='lowpass';l.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);for(const d of[-6,6]){const o=ac.createOscillator();o.type=type;o.frequency.value=fr;o.detune.value=d;o.connect(l);o.start(t);o.stop(t+len)}l.connect(g).connect(ac.destination)};
 const brass=(f,at,len)=>tone('sawtooth',f,at,len*1.5,.09,1700),bell=(f,at)=>[1,2.4,3.9].forEach((m,i)=>tone('sine',f*m,at,2.4/(i+1),.09/(i+1),9000));
 const sound=async k=>{try{
