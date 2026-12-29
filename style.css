@@ -1,0 +1,155 @@
+:root{--page:#132a80;--v1:#e8b53a;--v1b:#fff0b0;--v2:#c4283a;--v2b:#ff9c8c;--v3:#6fa3f0;--vine:#e8b53a;--panel:#a81c2f;--sky1:#28104e;--sky2:#8a3a7c;--sky3:#ffc9a0;--ol:#2a1c2c;--gold:#e8b53a}
+@property --sky1{syntax:"<color>";inherits:true;initial-value:#28104e}
+@property --sky2{syntax:"<color>";inherits:true;initial-value:#8a3a7c}
+@property --sky3{syntax:"<color>";inherits:true;initial-value:#ffc9a0}
+@property --page{syntax:"<color>";inherits:true;initial-value:#132a80}
+:root.live{transition:--sky1 .9s,--sky2 .9s,--sky3 .9s,--page .9s}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--page);color:#fff;font:18px/1.35 "IM Fell English",Georgia,serif;overflow:hidden;position:relative;height:100dvh;--b:clamp(26px,8.5vw,104px)}
+#view{position:absolute;inset:0}
+#border{position:absolute;inset:0;width:100%;height:100%}
+.page{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(10px,2vh,22px) var(--b)}
+header{justify-self:center;text-align:center;background:var(--panel);padding:10px clamp(16px,4vw,44px) 12px;border:3px solid var(--gold);outline:3px solid var(--ol);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--gold),0 5px 0 3px #0004;z-index:3;margin:0 calc(var(--b)*-.6) -26px;border-radius:4px}
+h1{margin:0;font:700 clamp(31px,6vw,50px)/1.05 UnifrakturCook,"Old English Text MT",serif;white-space:nowrap}
+header p{margin:3px auto 0;max-width:620px;text-wrap:balance;white-space:pre-line;overflow-wrap:anywhere;font-size:clamp(16px,2.3vw,20px)}
+#scene{position:relative;overflow:hidden;isolation:isolate;border-radius:50% 50% 6px 6px/20% 20% 6px 6px;background:linear-gradient(var(--sky1),var(--sky2) 52%,var(--sky3) 82%);cursor:crosshair}
+.rim{position:absolute;inset:0;border-radius:inherit;border:7px solid var(--gold);box-shadow:inset 0 0 0 2px var(--ol),inset 0 0 0 6px var(--panel),inset 0 0 0 8px var(--ol),inset 0 0 40px 8px #0a103055;pointer-events:none;z-index:9}
+.stage{position:absolute;left:50%;bottom:var(--btm,30px);width:calc(570px*var(--k,1));height:calc(760px*var(--k,1));margin-left:calc(-285px*var(--k,1))}
+.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.still,#castle,#banner,#snail,#hare,#sleigh,#sun,#border{will-change:transform}
+.stage>svg.disc{left:calc(10px*var(--k));top:calc(47px*var(--k));width:calc(550px*var(--k));height:calc(550px*var(--k))}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+footer{z-index:3;text-align:center;margin-top:-22px;white-space:nowrap}
+button{font:inherit;font-size:clamp(20px,3vw,24px);min-height:56px;padding:9px 30px;color:#fff;background:var(--panel);border:3px solid var(--gold);outline:3px solid var(--ol);border-radius:6px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--gold),0 7px 0 3px #3b0710;animation:nudge 3.4s infinite}
+button:hover{filter:brightness(1.15)}
+button:active{transform:translateY(5px);box-shadow:0 2px 0 3px #3b0710}
+button:focus-visible{outline:4px solid #fff}
+@keyframes nudge{0%,84%,100%{rotate:0deg}88%{rotate:-2deg}92%{rotate:2deg}96%{rotate:-1deg}}
+
+/* idle life */
+#ring{animation:spin 160s linear infinite;will-change:transform}
+#moons{animation:spin 110s linear infinite reverse;will-change:transform}
+@keyframes spin{to{transform:rotate(1turn)}}
+#sun{animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.96) rotate(-5deg)}to{transform:scale(1.03) rotate(5deg)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.1s steps(9) infinite alternate}
+@keyframes flag{from{transform:skewY(-9deg) scaleX(.94)}to{transform:skewY(10deg)}}
+.smoke{transform-box:fill-box;animation:smoke 5s steps(45) infinite}
+@keyframes smoke{from{transform:none;opacity:.75}to{transform:translate(22px,-64px) scale(2.4);opacity:0}}
+.lit{animation:lit 2.6s steps(3) infinite alternate}
+@keyframes lit{0%,60%{fill:#ffd564}75%{fill:#ffb63d}100%{fill:#ffe695}}
+.star{animation:tw 2.4s steps(6) infinite alternate}
+@keyframes tw{to{opacity:.2}}
+#snail.rides{animation:creep 16s ease-in-out infinite alternate}
+@keyframes creep{from{transform:translateX(calc(-26px*var(--k)))}to{transform:translateX(calc(12px*var(--k)))}}
+#rider{transform-origin:285px 610px;animation:rock 1.4s steps(10) infinite alternate}
+@keyframes rock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#hare.blows{transform-origin:87.7% 98.7%;animation:toot 1.9s ease-in-out infinite}
+@keyframes toot{0%,55%,100%{transform:none}65%{transform:scale(1.05,.94)}78%{transform:scale(.97,1.05) translateY(-3px)}}
+#sleigh{animation:fly 19s linear infinite}
+@keyframes fly{0%{transform:translate(-900px,90px) rotate(-5deg)}50%{transform:translate(200px,-20px)}100%{transform:translate(1300px,70px) rotate(5deg)}}
+.folk{transform-box:fill-box;transform-origin:50% 100%;animation:sway 1.7s steps(8) infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+
+/* the big moment */
+#santa{visibility:hidden;transform:translateY(62%);transition:transform .45s ease-in,visibility 0s .45s;will-change:transform}
+.up #santa{visibility:visible;transform:none;transition:transform .7s .3s cubic-bezier(.2,1.75,.4,1),visibility 0s .3s}
+.up #santa{animation:bounce .5s 1s 12 alternate ease-in-out}
+@keyframes bounce{to{translate:0 -9px;rotate:1.4deg}}
+.mouth{transform-box:fill-box;transform-origin:50% 30%;transform:scaleY(.25)}
+.up .mouth{animation:shout .2s .5s 14 alternate both}
+@keyframes shout{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
+.arm{transform-origin:var(--o)}
+.up .arm{animation:wave .24s .5s 26 alternate ease-in-out}
+@keyframes wave{to{transform:rotate(var(--r))}}
+.tail{transform-origin:556px 178px}
+.up .tail{animation:wag .3s .5s 20 alternate ease-in-out}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.up #castle{animation:shake .07s 9 alternate}
+@keyframes shake{from{transform:translate(-5px,1px)}to{transform:translate(5px,-2px)}}
+#gate{transition:transform 1.2s .1s cubic-bezier(.3,1.3,.5,1)}
+.up #gate{transform:translateY(-112px)}
+.up .folk{animation:hop .38s infinite alternate cubic-bezier(.2,.7,.4,1)}
+@keyframes hop{from{transform:none}to{transform:translateY(-22px) rotate(5deg)}}
+.up #hare.blows{animation-duration:.6s}.up #rider{animation:charge .3s infinite alternate}
+@keyframes charge{from{transform:rotate(-9deg)}to{transform:translateY(-7px) rotate(5deg)}}
+#banner{opacity:0;transform:scaleX(.05);transition:transform .25s,opacity .2s}
+.up #banner{opacity:1;transform:none;transition:transform .55s .6s cubic-bezier(.2,1.6,.4,1),opacity .1s .6s}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:14px calc(var(--b)*-.8) 0}
+#langs{display:flex;justify-content:center;gap:4px}
+#langs button{all:unset;box-sizing:border-box;cursor:pointer;min-width:46px;height:44px;padding:0 9px;text-align:center;font:700 17px/38px "IM Fell English",Kurale,Georgia,serif;color:#fff;background:#0c1c5c;border:2px solid var(--gold);border-radius:3px 3px 22px 22px}
+#langs button:hover{background:#2a49b4}
+#langs button[aria-pressed=true]{background:var(--gold);color:#2a1c2c}
+#langs button:focus-visible{outline:3px solid #fff}
+:is(:lang(kk),:lang(pl)) body{font-family:Kurale,Georgia,serif}
+.sn{display:var(--sn)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.row{display:flex;justify-content:center;gap:16px;margin:0 calc(var(--b)*-.6)}
+#share{animation:none;display:flex;align-items:center;gap:10px;padding:9px 18px}
+#share svg{width:32px;height:26px;flex:none}
+dialog{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 20px);overflow:auto;padding:22px 20px 20px;text-align:center;color:#fff;background:var(--panel);border:3px solid var(--gold);border-radius:8px;outline:3px solid var(--ol);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--gold),0 18px 60px #000a}
+dialog::backdrop{background:#0a0820c9}
+dialog h2{margin:0 44px 12px;font-size:25px;line-height:1.15;font-weight:400;text-wrap:balance}
+#card{display:block;margin:0 auto 16px;width:min(100%,29dvh,300px);height:auto;aspect-ratio:3/5;border:3px solid var(--gold);outline:2px solid var(--ol);background:var(--page)}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ways>*{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 12px;font:inherit;font-size:20px;line-height:1.15;color:#fff;text-decoration:none;border:2px solid var(--ol);border-radius:6px;box-shadow:none;outline:0;animation:none}
+.ways svg{width:26px;height:26px;flex:none}
+.ways>:hover{filter:brightness(1.12)}.ways>:focus-visible,#shut:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#hint{margin:-4px 0 12px;font-size:17px;line-height:1.3;text-wrap:balance}.ways>[hidden]{display:none}#pic svg{color:#2a1c2c}#pic path[fill='#fff']{fill:#2a1c2c}#pic path[stroke]{stroke:#2a1c2c}
+#tg{background:#1b7fb5}#wa{background:#0f7a48}#pic{grid-column:1/-1;background:var(--gold);color:#2a1c2c}
+#shut{all:unset;box-sizing:border-box;position:absolute;right:10px;top:10px;width:44px;height:44px;font:28px/44px Georgia,serif;cursor:pointer}
+/* ?card: a frozen frame of the page, photographed for the postcards */
+.card *{animation:none!important;transition:none!important}.card footer,.card #sleigh{display:none}.posed .mouth{transform:none}.posed #santa{visibility:visible;transform:none;transition:none}.posed #banner{opacity:1;transform:none;transition:none}.posed #gate{transform:translateY(-112px);transition:none}.close #banner{display:none}.fxpic{position:absolute;inset:0;width:100%;height:100%;z-index:7}.card .page{padding-bottom:calc(var(--b)*.62)}
+@media(max-width:699px){.row{gap:12px}#call{padding:9px 14px;white-space:normal;line-height:1.1}#share{padding:9px 13px}#share span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.narrow #snail.rides{animation-name:creep2}
+@keyframes creep2{from{transform:translateX(calc(16px*var(--k)))}to{transform:translateX(calc(42px*var(--k)))}}
+@media(prefers-reduced-motion:reduce){*,.up *{animation:none!important;transition:none!important}.up .mouth{transform:none}#sleigh{display:none}}
+
+header p.long{font-size:clamp(14px,1.9vw,17px)}
+/* ---- holidays and the way into the workshop ---- */
+#days{display:flex;gap:6px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:7px;height:44px;padding:0 13px 0 7px;font:17px/1 "IM Fell English",Kurale,Georgia,serif;color:#fff;background:#0c1c5c;border:2px solid var(--gold);border-radius:22px;white-space:nowrap}
+#days button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;height:44px;padding:0 13px 0 6px;font:17px/1 "IM Fell English",Kurale,Georgia,serif;color:#fff;background:#0c1c5c;border:2px solid var(--gold);border-radius:22px}
+#days svg{width:30px;height:36px}.chip svg{width:26px;height:26px}
+#days button:hover{background:#2a49b4}#days button[aria-pressed=true]{background:var(--gold);color:#2a1c2c}
+.chip{background:#fdf3d7;color:#2a1c2c}.chip:hover{background:#fff}
+#days button:focus-visible,.chip:focus-visible{outline:3px solid #fff}
+@media(max-width:699px){.picks{margin-top:12px;gap:7px}#days button,.chip{font-size:15px;padding-right:9px;gap:4px}#days svg{width:24px;height:30px}.chip svg{width:21px;height:21px}#days{gap:5px}#langs button{height:40px;line-height:34px}}
+/* ---- the workshop ---- */
+.studio #view{right:430px}.studio footer{display:none}.studio .page{--b:clamp(24px,5vw,64px);padding-bottom:calc(var(--b)*.62)}
+#studio{position:absolute;inset:0 0 0 auto;width:430px;display:flex;flex-direction:column;background:#fdf3d7;color:#2a1c2c;border-left:4px solid var(--gold);box-shadow:0 0 30px #0008;z-index:5}
+#studio[hidden]{display:none}
+.bar{display:flex;gap:8px;padding:12px 14px 10px}
+.bar button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;height:44px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:17px;white-space:nowrap;color:#2a1c2c;background:#f2dfae;border:2px solid #2a1c2c;border-radius:6px}
+.bar button:hover{filter:brightness(1.05)}.bar #give{background:var(--panel);color:#fff}
+.bar svg{width:22px;height:22px;flex:none}
+#tabs{display:flex;flex-wrap:wrap;gap:2px;overflow-x:auto;padding:0 10px;border-bottom:3px solid #2a1c2c;scrollbar-width:none;flex:none}
+#tabs button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 auto;height:44px;padding:0 9px;display:grid;place-items:center;font-size:17px;border-radius:8px 8px 0 0;color:#5a4030}
+#tabs button:hover{background:#f2dfae}#tabs button[aria-selected=true]{background:#2a1c2c;color:#fff}
+#tray{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px}
+#tray h3{margin:16px 0 8px;font-size:19px;font-weight:400;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.grid:is(.g-place,.g-mascot,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc,.g-flyer){grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.grid button,.cards button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;place-items:stretch;border:2px solid #c9a86a;border-radius:8px;overflow:hidden;background:#fffaf0;height:54px}
+.grid:is(.g-place,.g-mascot,.g-hat,.g-held,.g-left,.g-right,.g-border,.g-disc) button{height:88px}.grid.g-flyer button{height:58px}
+.grid:is(.g-place,.g-disc,.g-flyer) button{background:#7a86c8}.grid.g-border button{background:var(--page)}
+.grid div{display:contents}.grid svg{width:100%;height:100%;display:block;min-height:0}.grid svg.night{background:#3a4a8c}
+.grid i{display:grid;place-items:center;font-style:normal;font-size:20px}.grid b{place-self:center;font-size:26px}
+.grid button:hover,.cards button:hover{border-color:#2a1c2c}
+.grid button[aria-pressed=true],.cards button[aria-pressed=true]{border-color:#2a1c2c;box-shadow:0 0 0 3px var(--panel)}
+#studio :focus-visible{outline:3px solid #2450b8;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.cards button{height:auto;aspect-ratio:3/5}.cards img{width:100%;height:100%;object-fit:cover;display:block}
+.fields label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 5px;font-size:18px}.fields output{font-size:14px;color:#6a5040}
+.fields :is(input,textarea){display:block;width:100%;font:18px/1.35 "IM Fell English",Kurale,Georgia,serif;color:#2a1c2c;background:#fff;border:2px solid #8c6a34;border-radius:6px;padding:9px 11px;resize:none}
+@media(max-width:860px){
+.studio #view{right:0;bottom:54dvh}#studio{inset:auto 0 0 0;width:auto;height:54dvh;border-left:0;border-top:4px solid var(--gold)}
+.studio .page{--b:22px;padding-top:7px}.studio header{padding:5px 16px 6px;margin-bottom:-14px}.studio h1{font-size:25px}.studio header p{font-size:13px;margin-top:0;line-height:1.25}
+.bar{padding:8px 10px 6px}.bar button{height:42px;padding:0 9px;font-size:16px}#tabs{flex-wrap:nowrap}#tabs button{height:42px}#tray{padding:0 12px 20px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}}
+/* ---- sending ---- */
+.painting #card{background:linear-gradient(110deg,var(--page) 40%,var(--gold) 50%,var(--page) 60%) 0/300% 100%;animation:gleam 1.2s linear infinite}
+@keyframes gleam{from{background-position:100% 0}to{background-position:0 0}}
+.ways>:disabled{opacity:.55;cursor:default}
+#link{grid-column:1/-1;background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:18px}
+#hint[hidden]{display:none}

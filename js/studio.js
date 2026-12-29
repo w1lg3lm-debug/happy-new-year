@@ -1,0 +1,72 @@
+// The workshop: every category of the library as rows of pictures and swatches, and the sender's own words.
+import {LIB,fonts,inkOf} from './parts.js';
+import {HOLIDAYS,LIMIT,templates,say,word} from './holidays.js';
+import {compose,vars,needFonts,setZoom} from './scene.js';
+import {S,show,share,draft,stock} from './main.js';
+
+const $=i=>document.getElementById(i),TABS={ready:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
+const hasBeard=S=>S.mascot==='santa',needs={beard:hasBeard,skin:S=>/santa|vampire|witch/.test(S.mascot),eye:S=>/santa|bear|vampire|witch|cat|skeleton/.test(S.mascot)};
+// what a hero wears by nature, put on when that hero is chosen
+const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},bear:{eye:'brown'}};
+let tab='ready',from=null;
+
+/* ---- one small picture per choice ---- */
+const ol='stroke="#2a1c2c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"',svg=(box,s,a=ol)=>`<svg viewBox="${box}" aria-hidden="true"><g ${a}>${s}</g></svg>`;
+const stripes=c=>`<i style="background:linear-gradient(${c.map((x,i)=>`${x} ${i*100/c.length}% ${(i+1)*100/c.length}%`)})"></i>`,none='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 32 8" stroke="#a81c2f" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="16" fill="none" stroke="#a81c2f" stroke-width="3"/></svg>';
+const fallIcon={snow:['#fff','M20 6v28M8 13l24 14M32 13 8 27'],leaves:['#e8762c','M6 20Q20 2 34 20 20 38 6 20zM6 20h28'],confetti:['#ff5b6e','M8 10h8v5H8zM24 8h8v5h-8zM15 22h8v5h-8zM28 28h8v5h-8zM5 30h8v5H5z'],stars:['#ffe38a','M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z'],embers:['#ff8a2c','M12 30h.1M20 12h.1M28 26h.1M30 8h.1M9 15h.1'],hearts:['#ff5b8a','M20 34Q2 20 9 11q7-6 11 3 4-9 11-3 7 9-11 23z'],petals:['#ffb0cc','M8 14q8-8 14 0-8 8-14 0zM20 28q8-8 14 0-8 8-14 0z'],bats:['#1c1430','M20 26q-2-8-7-3-5-8-11-6 8-9 15-5l3 3 3-3q7-4 15 5-6-2-11 6-5-5-7 3z']};
+const thumb=(k,id,v)=>{
+  if(id==='none')return none;
+  switch(k){
+    case'sky':return`<i style="background:linear-gradient(${v.join()})"></i>`;
+    case'ground':return`<i style="background:linear-gradient(${v[0]},${v[1]} 45%,${v[2]} 46%,${v[3]})"></i>`;
+    case'fall':return`<svg viewBox="0 0 40 40" class="night" aria-hidden="true"><path d="${fallIcon[id][1]}" fill="${id==='snow'||id==='embers'?'none':fallIcon[id][0]}" stroke="${fallIcon[id][0]}" stroke-width="${id==='embers'?5:3}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    case'fw':case'roof':case'cloth':case'glow':return stripes(v);
+    case'stone':return`<i style="background:linear-gradient(${v[2]} 20%,${v[0]} 20% 80%,${v[3]} 80%)"></i>`;
+    case'robe':case'skin':case'beard':return`<i style="background:linear-gradient(135deg,${v[0]} 50%,${v[1]})"></i>`;
+    case'glove':case'page':case'panel':return`<i style="background:${v}"></i>`;
+    case'eye':return`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#fff" stroke="#2a1c2c" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="${v}"/><circle cx="20" cy="20" r="5" fill="#111"/></svg>`;
+    case'ribbon':return`<i style="background:${v[0]};color:${v[4]};border:4px solid ${v[1]}">Aa</i>`;
+    case'font':return`<b style="font-family:'${v}',Kurale,serif;font-weight:${fonts[id][3]||400}">Ab</b>`;
+    case'place':return svg('-115 -345 230 350',v.a||`<svg x="-115" y="-300" width="230" height="300" viewBox="700 220 260 300">${v.wide}</svg>`,'stroke="#2a1c2c" stroke-width="2" stroke-linejoin="round"');
+    case'flyer':return svg(id==='sleigh'?'310 -10 260 110':'210 -30 340 160',v);
+    case'disc':return svg('-275 -275 550 550',v.join(''));
+    case'mascot':{const o=SUIT[id]||{};return`<div style="${[['k1','k2'],['b1','b2','b3']].map((n,i)=>{const c=i?LIB.beard[o.beard||'snow']:LIB.skin[o.skin||'rosy'];return n.map((x,j)=>`--${x}:${c[j]}`).join(';')}).join(';')};--eye:${LIB.eye[o.eye||'blue']}">${svg('396 140 208 250',v.replaceAll('url(#skin)','var(--k1)').replaceAll('url(#beard)','var(--b1)'))}</div>`}
+    case'hat':return svg(/^(en|kk|de|es|fr)$/.test(id)?'410 90 200 160':id==='pl'?'410 60 180 180':'386 66 228 190',v);
+    case'held':return svg(id==='dombra'?'540 90 170 300':id==='grapes'||id==='pail'?'560 170 160 180':id==='crozier'||id==='broom'?'540 30 170 260':'550 36 146 220',v.p+v.h);
+    case'motif':return`<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M0 0h68v68H0z" fill="var(--rb)"/>${[[0,0],[34,0],[0,34],[34,34]].map(([x,y])=>`<g transform="translate(${x} ${y})">${v}</g>`).join('')}</svg>`;
+    case'left':return svg(/knight/.test(id)?'196 486 220 216':'204 540 156 160',v);
+    case'right':return svg(id==='hare'?'600 496 170 204':'642 540 156 160',v);
+    case'border':return svg('0 0 100 100',v,'')}
+  return''};
+
+/* ---- panel ---- */
+const row=k=>`<section data-k="${k}"><h3 id="h-${k}">${word(k,S.l)}</h3><div class="grid g-${k}" role="group" aria-labelledby="h-${k}">${Object.entries(LIB[k]).map(([id,v],i)=>`<button type="button" data-k="${k}" data-id="${id}" aria-pressed="${S[k]===id}" aria-label="${word(k,S.l)} ${i+1}">${thumb(k,id,v)}</button>`).join('')}</div></section>`;
+let cards=[],round=0;const urls=[];
+const ready=()=>{cards=[];const mine=from;const group=(name,list)=>`<section><h3>${name}</h3><div class="cards">${list.map(c=>{cards.push(c);return`<button type="button" data-card="${cards.length-1}" aria-label="${name} ${list.indexOf(c)+1}"><img alt="" width="540" height="900"></button>`}).join('')}</div></section>`;
+  return(mine?group(word('mine',S.l),[mine]):'')+Object.keys(HOLIDAYS).sort((a,b)=>(b===S.h)-(a===S.h)).map(h=>group(HOLIDAYS[h].name[S.l],templates(h,S.l))).join('')};
+const paintCards=async()=>{const me=++round;urls.splice(0).forEach(URL.revokeObjectURL);
+  for(const b of $('tray').querySelectorAll('[data-card]')){const c={...cards[b.dataset.card]};const{svg}=await compose(c);if(me!==round)return;const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));urls.push(u);b.firstChild.src=u;await b.firstChild.decode().catch(()=>{});await new Promise(r=>setTimeout(r))}};
+const field=k=>`<label for="f-${k}"><span>${word(k,S.l)}</span><output id="n-${k}"></output></label>${k==='m'?`<textarea id="f-m" rows="4" maxlength="${LIMIT.m}"></textarea>`:`<input id="f-${k}" maxlength="${LIMIT[k]}" autocomplete="off">`}`;
+const count=k=>$('n-'+k).textContent=$('f-'+k).value.length+'/'+LIMIT[k];
+const fill=()=>{round++;const t=$('tray');
+  $('tabs').innerHTML=Object.keys(TABS).map(k=>`<button type="button" role="tab" id="t-${k}" data-t="${k}" aria-selected="${k===tab}" aria-controls="tray" tabindex="${k===tab?0:-1}">${word(k,S.l)}</button>`).join('');
+  t.setAttribute('aria-labelledby','t-'+tab);
+  t.innerHTML=tab==='ready'?ready():(tab==='words'?`<section class="fields">${['w','m','t'].map(field).join('')}</section>`:'')+TABS[tab].filter(k=>!needs[k]||needs[k](S)).map(row).join('');
+  if(tab==='ready')paintCards();
+  if(tab==='words'){needFonts(Object.keys(fonts));for(const k in LIMIT){const f=$('f-'+k);f.value=say(S,k);count(k);f.addEventListener('input',()=>{count(k);const v=f.value;const c={...S,[k]:v};if(v===say({...S,[k]:undefined},k))delete c[k];change(c)})}}
+  t.scrollTop=0;setZoom(tab==='who');$('t-'+tab).scrollIntoView({block:'nearest',inline:'center'})};
+let later=0;const change=c=>{show(c,{live:false,url:false});clearTimeout(later);later=setTimeout(()=>{show(S,{live:false});if(!stock(S))draft.set(S)},400)};
+const texts=c=>{const o={};for(const k in LIMIT)if(c[k]!==undefined)o[k]=c[k];return o};
+$('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.card){const c=cards[b.dataset.card];change(c===from?{...c}:{...c,l:S.l,...texts(S)});for(const x of $('tray').querySelectorAll('[data-card]'))x.setAttribute('aria-pressed',x===b);return}
+  const{k,id}=b.dataset;change({...S,[k]:id,...(k==='mascot'?SUIT[id]:{})});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
+  if(k==='mascot'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y;$('tray').querySelector(`[data-k=mascot][data-id=${id}]`).focus({preventScroll:true})}});
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(t){tab=t;fill()}});
+$('tabs').addEventListener('keydown',e=>{const k=Object.keys(TABS),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();tab=k[(k.indexOf(tab)+d+k.length)%k.length];fill();$('t-'+tab).focus()});
+$('dice').addEventListener('click',()=>{const c={h:S.h,l:S.l,...texts(S)};for(const k in LIB){const ids=Object.keys(LIB[k]).filter(i=>i!=='none'||Math.random()<.4);c[k]=ids[Math.random()*ids.length|0]}change(c);if(tab!=='ready'&&tab!=='words'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y}});
+const close=()=>{clearTimeout(later);if(!stock(S))draft.set(S);show(S,{live:false});round++;document.body.classList.remove('studio');$('scene').classList.remove('posed');$('studio').hidden=true;setZoom(false);$('make').focus()};
+$('done').addEventListener('click',close);$('give').addEventListener('click',()=>share());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('studio').hidden&&!$('post').open)close()});
+export const openStudio=()=>{const l=S.l;from=stock(S)?draft.get():{...S};if(from&&stock(from))from=null;
+  $('studio').setAttribute('aria-label',word('workshop',l));$('tabs').setAttribute('aria-label',word('workshop',l));$('done').textContent=word('done',l);$('dice').lastChild.textContent=word('random',l);$('give').textContent=word('send',l);
+  $('studio').hidden=false;document.body.classList.add('studio');$('scene').classList.add('posed');tab='ready';fill();$('done').focus({preventScroll:true})};
