@@ -3,15 +3,18 @@ import {LIB,fonts,inkOf} from './parts.js';
 import {HOLIDAYS,LIMIT,OFFER,templates,say,word} from './holidays.js';
 import {compose,vars,needFonts,setZoom,darker} from './scene.js';
 import {bodyThumb} from './heroes.js';
+import {partThumb,PARTS} from './castle.js';
 import {S,show,share,draft,stock} from './main.js';
 import {minis} from './minis.js';
 import {MAX,addMini,act,openSandbox,closeSandbox} from './sandbox.js';
 import {chirp} from './sound.js';
 
-const $=i=>document.getElementById(i),TABS={...(OFFER&&{ready:[]}),minis:[],words:['font','ribbon'],scene:['place','sky','ground','fall','flyer','fw'],who:['mascot','body','hat','robe','motif','glove','held','beard','skin','eye'],castle:['disc','stone','roof','glow','cloth'],friends:['left','right'],frame:['border','page','panel']};
+const $=i=>document.getElementById(i),TABS={...(OFFER&&{ready:[]}),minis:[],castle:['plan','tower','wall','stone','roof','gate','glow','edge','crest','trim','flag','cloth'],who:['mascot','body','hat','robe','motif','glove','held','beard','skin','eye'],scene:['place','disc','sky','ground','fall','flyer','fw'],words:['font','ribbon'],friends:['left','right'],frame:['border','page','panel']};
 const hasBeard=S=>/santa|cupid|queen|elf/.test(S.mascot),needs={beard:hasBeard,skin:S=>/santa|vampire|witch|cupid|queen|elf/.test(S.mascot),eye:()=>true};
 // what a hero wears by nature, put on when that hero is chosen
 const SUIT={santa:{skin:'rosy',beard:'snow',eye:'blue'},witch:{skin:'green',eye:'yellow'},vampire:{skin:'pale',eye:'red'},cat:{eye:'yellow'},skeleton:{eye:'red'},snowman:{eye:'blue'},bear:{eye:'brown'},elf:{skin:'fair',beard:'ginger',eye:'green'},deer:{eye:'brown'},cupid:{skin:'rosy',beard:'gold',eye:'blue'},queen:{skin:'fair',beard:'chestnut',eye:'green'},frog:{eye:'amber'},unicorn:{eye:'violet'},dragon:{eye:'yellow'},ghost:{eye:'violet'},pumpkin:{eye:'green'}};
+// a wall looks best in its own colour
+const HUE={ginger:'ginger',ice:'ice',logs:'wood',planks:'wood',brick:'brick'};
 let tab='minis',from=null;
 
 /* ---- one small picture per choice ---- */
@@ -20,6 +23,7 @@ const stripes=c=>`<i style="background:linear-gradient(${c.map((x,i)=>`${x} ${i*
 const fallIcon={snow:['#fff','M20 6v28M8 13l24 14M32 13 8 27'],leaves:['#e8762c','M6 20Q20 2 34 20 20 38 6 20zM6 20h28'],confetti:['#ff5b6e','M8 10h8v5H8zM24 8h8v5h-8zM15 22h8v5h-8zM28 28h8v5h-8zM5 30h8v5H5z'],stars:['#ffe38a','M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4z'],embers:['#ff8a2c','M12 30h.1M20 12h.1M28 26h.1M30 8h.1M9 15h.1'],hearts:['#ff5b8a','M20 34Q2 20 9 11q7-6 11 3 4-9 11-3 7 9-11 23z'],petals:['#ffb0cc','M8 14q8-8 14 0-8 8-14 0zM20 28q8-8 14 0-8 8-14 0z'],bats:['#1c1430','M20 26q-2-8-7-3-5-8-11-6 8-9 15-5l3 3 3-3q7-4 15 5-6-2-11 6-5-5-7 3z']};
 const thumb=(k,id,v)=>{
   if(id==='none')return none;
+  if(PARTS.includes(k))return partThumb(k,id,S);
   switch(k){
     case'sky':return`<i style="background:linear-gradient(${v.join()})"></i>`;
     case'ground':return`<i style="background:linear-gradient(${v[0]},${v[1]} 45%,${v[2]} 46%,${v[3]})"></i>`;
@@ -66,19 +70,19 @@ const fill=()=>{round++;const t=$('tray');
   closeSandbox();t.innerHTML=tab==='ready'?ready():tab==='minis'?play():(tab==='words'?`<section class="fields">${['t','w','m'].map(field).join('')}</section>`:'')+TABS[tab].filter(k=>!needs[k]||needs[k](S)).map(row).join('');
   if(tab==='ready')paintCards();
   if(tab==='words'){needFonts(Object.keys(fonts));for(const k in LIMIT){const f=$('f-'+k);f.value=say(S,k);count(k);f.addEventListener('input',()=>{count(k);const v=f.value;const c={...S,[k]:v};if(v===say({...S,[k]:undefined},k))delete c[k];change(c)})}}
-  if(tab==='minis')openSandbox(watch);t.scrollTop=0;setZoom(tab==='who');$('t-'+tab).scrollIntoView({block:'nearest',inline:'center'})};
+  if(tab==='minis')openSandbox(watch);t.scrollTop=0;setZoom(tab==='who'||tab==='castle'?tab:'');$('t-'+tab).scrollIntoView({block:'nearest',inline:'center'})};
 let later=0;const change=c=>{show(c,{live:false,url:false});clearTimeout(later);later=setTimeout(()=>{show(S,{live:false});if(!stock(S))draft.set(S)},400)};
 const texts=c=>{const o={};for(const k in LIMIT)if(c[k]!==undefined)o[k]=c[k];return o};
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mini){chirp(b.dataset.mini);return addMini(b.dataset.mini)}if(b.dataset.act)return act[b.dataset.act]();
   if(b.dataset.card){const c=cards[b.dataset.card];change(c===from?{...c}:{...c,l:S.l,...texts(S)});for(const x of $('tray').querySelectorAll('[data-card]'))x.setAttribute('aria-pressed',x===b);return}
-  const{k,id}=b.dataset;change({...S,[k]:id,...(k==='mascot'?SUIT[id]:{})});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
+  const{k,id}=b.dataset;change({...S,[k]:id,...(k==='mascot'?SUIT[id]:k==='wall'&&HUE[id]?{stone:HUE[id]}:{})});for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);
   if(k==='left'||k==='right'||k==='mascot')chirp({knight:'guard',jackknight:'jacks',hare:'bunny'}[id]||id);
-  if(k==='mascot'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y;$('tray').querySelector(`[data-k=mascot][data-id=${id}]`).focus({preventScroll:true})}});
+  if(k==='mascot'||PARTS.includes(k)){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y;$('tray').querySelector(`[data-k=${k}][data-id=${id}]`).focus({preventScroll:true})}});
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('button')?.dataset.t;if(t){tab=t;fill()}});
 $('tabs').addEventListener('keydown',e=>{const k=Object.keys(TABS),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();tab=k[(k.indexOf(tab)+d+k.length)%k.length];fill();$('t-'+tab).focus()});
 $('dice').addEventListener('click',()=>{const c={h:S.h,l:S.l,...texts(S),z:S.z};for(const k in LIB){const ids=Object.keys(LIB[k]).filter(i=>i!=='none'||Math.random()<.4);c[k]=ids[Math.random()*ids.length|0]}change(c);if(tab!=='ready'&&tab!=='words'&&tab!=='minis'){const y=$('tray').scrollTop;fill();$('tray').scrollTop=y}});
-const close=()=>{closeSandbox();clearTimeout(later);if(!stock(S))draft.set(S);show(S,{live:false});round++;document.body.classList.remove('studio');$('scene').classList.remove('posed');$('studio').hidden=true;setZoom(false);$('make').focus()};
+const close=()=>{closeSandbox();clearTimeout(later);if(!stock(S))draft.set(S);show(S,{live:false});round++;document.body.classList.remove('studio');$('scene').classList.remove('posed');$('studio').hidden=true;setZoom('');$('make').focus()};
 $('done').addEventListener('click',close);$('give').addEventListener('click',()=>share());
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('studio').hidden&&!$('post').open)close()});
 export const openStudio=(t=OFFER?'ready':'minis')=>{const l=S.l;from=stock(S)?draft.get():{...S};if(from&&stock(from))from=null;

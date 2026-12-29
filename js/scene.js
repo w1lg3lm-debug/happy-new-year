@@ -2,6 +2,7 @@
 import {F,rep,n,OL} from './draw.js';
 import {defs} from './art.js';
 import {figure} from './heroes.js';
+import {castle,PARTS} from './castle.js';
 import {paintMinis,stillMinis} from './sandbox.js';
 import {LIB,fonts,inkOf,cloud} from './parts.js';
 import {preset,say} from './holidays.js';
@@ -48,14 +49,15 @@ const borderSVG=(S,w,h,b,top,bottom)=>{const c=Math.ceil(w/b),q=Math.ceil(h/b),s
 /* ---- the live page ---- */
 const $=i=>document.getElementById(i),scene=$('scene');
 {const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('width',0);d.setAttribute('height',0);d.setAttribute('aria-hidden','true');d.style.position='absolute';d.innerHTML=`<defs>${defs}<pattern id="robe" width="34" height="34" patternUnits="userSpaceOnUse"></pattern></defs>`;document.body.prepend(d)}
-for(const k of['sky','twinkle','back','air','castle','front','folk'])$(k).innerHTML=F[k];
+for(const k of['sky','twinkle','front','folk'])$(k).innerHTML=F[k];
+for(const k of['back','air'])$(k).innerHTML=F[k]+'<g></g>';
 export const size={W:0,H:0,K:1};
-let now=null,was={},zoom=false;
+let now=null,was={},zoom='';
 export const setZoom=z=>{zoom=z;paint()};
 export const paint=()=>{if(!now)return;
-  const view=$('view'),W=size.W=scene.clientWidth,H=size.H=scene.clientHeight,close=zoom&&H<520;
-  const K=size.K=close?Math.min(W/300,(H-24)/385):Math.min(W/570,(H-52)/760);
-  scene.classList.toggle('close',close);scene.classList.toggle('narrow',W/K<690);scene.style.setProperty('--k',K);scene.style.setProperty('--btm',(close?-265*K:30)+'px');
+  const view=$('view'),W=size.W=scene.clientWidth,H=size.H=scene.clientHeight,close=zoom&&H<520,fort=zoom==='castle';scene.classList.toggle('building',fort);
+  const K=size.K=close?fort?Math.min(W/440,(H-10)/470):Math.min(W/300,(H-24)/385):Math.min(W/570,(H-52)/760);
+  scene.classList.toggle('close',close);scene.classList.toggle('narrow',W/K<690);scene.style.setProperty('--k',K);scene.style.setProperty('--btm',(close?fort?-20*K:-265*K:30)+'px');
   const o=view.getBoundingClientRect(),r=scene.getBoundingClientRect(),b=parseFloat(getComputedStyle(view.querySelector('.page')).paddingLeft);
   $('border').innerHTML=borderSVG(now,view.clientWidth,view.clientHeight,b,r.top-o.top+r.height*.22,r.bottom-o.top-4);
   const m=placeSVG(now,W,H,K);if(m!==was.marks){$('marks').innerHTML=was.marks=m;if(was.live&&!matchMedia('(prefers-reduced-motion:reduce)').matches)$('marks').animate([{translate:'0 26%',opacity:0},{translate:'0 0',opacity:1}],{duration:900,easing:'cubic-bezier(.2,1.2,.4,1)'})}
@@ -67,6 +69,7 @@ export const apply=(S,live=true)=>{now=S;was.live=live;document.documentElement.
   for(const[k,v]of Object.entries(vars(S)))document.documentElement.style.setProperty(k,v);
   const when=(id,key,f)=>{if(was[id]!==key){was[id]=key;f()}};
   when('robe',S.motif,()=>$('robe').innerHTML=motifSVG(S));when('hero',[S.mascot,S.hat,S.held,S.body]+'',()=>$('santa').innerHTML=heroSVG(S));
+  when('fort',PARTS.map(k=>S[k])+'',()=>{const c=castle(S);$('back').lastChild.innerHTML=c.back;$('air').lastChild.innerHTML=c.air;$('castle').innerHTML=c.front});
   when('disc',S.disc,()=>['ring','moons','sun'].forEach((e,i)=>$(e).innerHTML=LIB.disc[S.disc][i]));
   when('left',S.left,()=>{$('snail').innerHTML=LIB.left[S.left];$('snail').classList.toggle('rides',/knight/.test(S.left))});when('right',S.right,()=>{$('hare').innerHTML=LIB.right[S.right];$('hare').classList.toggle('blows',S.right==='hare')});when('flyer',S.flyer,()=>$('sleigh').innerHTML=LIB.flyer[S.flyer]);
   letters();paint();fontsReady(S).then(()=>{if(now===S){letters();paint()}})};
@@ -91,10 +94,10 @@ export const compose=async(S,W=540,H=900)=>{
   const arch=i=>{const x=sx+i,y=sy+i,w=sw-2*i,h=sh-2*i,r=h*.2;return`M${x} ${y+r}A${w/2} ${r} 0 0 1 ${x+w} ${y+r}V${y+h-6}q0 6-6 6H${x+6}q-6 0-6-6z`};
   const stage=s=>`<svg x="${stx}" y="${sty}" width="${570*K}" height="${760*K}" viewBox="215 -60 570 760" overflow="visible">${s}</svg>`,disc=s=>`<svg x="${stx+10*K}" y="${sty+47*K}" width="${550*K}" height="${550*K}" viewBox="-275 -275 550 550" overflow="visible">${s}</svg>`;
   const type=(await Promise.all([embed(family(a),letterSet(t)),embed(family(faceFor(S.font,w)),letterSet(w)),embed('family='+bf.replace(/ /g,'+'),letterSet(m)),/clock/.test(S.disc)?embed(family('fraktur'),'IVX'):''])).join('\n');
-  const v=Object.entries(vars(S)).map(([k,x])=>k+':'+x).join(';');
+  const v=Object.entries(vars(S)).map(([k,x])=>k+':'+x).join(';'),fort=castle(S,true);
   return{svg:strict(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="${v}"><style>${type.replace(/</g,'')}.sn{display:var(--sn)}</style><defs>${defs}<pattern id="robe" width="34" height="34" patternUnits="userSpaceOnUse">${motifSVG(S)}</pattern><linearGradient id="skyfill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset=".52" stop-color="var(--sky2)"/><stop offset=".82" stop-color="var(--sky3)"/></linearGradient><clipPath id="window"><path d="${arch(0)}"/></clipPath></defs>
 <path fill="var(--page)" d="M0 0h${W}v${H}H0z"/>${borderSVG(S,W,H,b,sy+sh*.22,sy+sh-4)}
-<g clip-path="url(#window)"><path fill="url(#skyfill)" d="${arch(0)}"/>${stage(F.sky)}${disc(LIB.disc[S.disc][0])}${disc(LIB.disc[S.disc][1])}${disc(LIB.disc[S.disc][2])}${stage(placeSVG(S,sw,sh,K,.2)+F.back+F.air+heroSVG(S)+F.castle.replace('id="gate"','transform="translate(0 -112)"')+F.front+F.folk+`<g transform="translate(${W<600&&/knight/.test(S.left)?26:0})">${LIB.left[S.left]}</g>`+LIB.right[S.right]+stillMinis(S.z,sw/K/2-30)+bannerSVG(S))}</g>
+<g clip-path="url(#window)"><path fill="url(#skyfill)" d="${arch(0)}"/>${stage(F.sky)}${disc(LIB.disc[S.disc][0])}${disc(LIB.disc[S.disc][1])}${disc(LIB.disc[S.disc][2])}${stage(placeSVG(S,sw,sh,K,.2)+F.back+fort.back+F.air+fort.air+heroSVG(S)+fort.front+F.front+F.folk+`<g transform="translate(${W<600&&/knight/.test(S.left)?26:0})">${LIB.left[S.left]}</g>`+LIB.right[S.right]+stillMinis(S.z,sw/K/2-30)+bannerSVG(S))}</g>
 <g fill="none"><path d="${arch(3.5)}" stroke="var(--gold)" stroke-width="7"/><path d="${arch(8)}" stroke="var(--ol)" stroke-width="2"/><path d="${arch(11)}" stroke="var(--panel)" stroke-width="4"/><path d="${arch(14)}" stroke="var(--ol)" stroke-width="2"/></g>
 <rect x="${hx-3}" y="${hy-3}" width="${hw+6}" height="${hh+6}" rx="6" fill="var(--ol)"/><rect x="${hx+1.5}" y="${hy+1.5}" width="${hw-3}" height="${hh-3}" rx="3" fill="var(--panel)" stroke="var(--gold)" stroke-width="3"/><rect x="${hx+6.5}" y="${hy+6.5}" width="${hw-13}" height="${hh-13}" fill="none" stroke="var(--gold)"/>
 <g fill="#fff" text-anchor="middle"><text x="${W/2}" y="${hy+8+ts*.86}" font-family="'${fonts[a][0]}',Kurale,serif" font-weight="${fonts[a][3]||400}" font-size="${ts}">${esc(t)}</text>${lines.map((l,i)=>`<text x="${W/2}" y="${hy+ts+12+(i+.85)*ms*1.3}" font-family="'${bf}',Kurale,serif" font-size="${ms}">${esc(l)}</text>`).join('')}</g></svg>`),window:arch(15),box:[sx,sy,sw,sh]}};

@@ -3,26 +3,17 @@ import {minis} from './minis.js';
 export const F={};
 let air='';
 let seed=7;
+export const reseed=n=>{seed=n};
 export const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*(seed/2147483647)},n=v=>v.toFixed(1),rep=(c,f)=>Array.from({length:c},(_,i)=>f(i)).join('');
 export const OL='stroke="#2a1c2c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
 
 /* ---- scenery builders ---- */
-const win=(x,y,w=12,h=24)=>`<path fill="#ffd564" d="M${x-w/2} ${y}v${-h*.6}q0-${h*.3} ${w/2}-${h*.5} ${w/2} ${h*.2} ${w/2} ${h*.5}v${h*.6}z"/><path d="M${x} ${y}v${-h}M${x-w/2} ${y-h*.4}h${w}" stroke-width="1.4"/><path class="sn" fill="#fff" stroke-width="1.2" d="M${x-w/2-3} ${y}h${w+6}v4h${-w-6}z"/>`;
+export const win=(x,y,w=12,h=24)=>`<path fill="#ffd564" d="M${x-w/2} ${y}v${-h*.6}q0-${h*.3} ${w/2}-${h*.5} ${w/2} ${h*.2} ${w/2} ${h*.5}v${h*.6}z"/><path d="M${x} ${y}v${-h}M${x-w/2} ${y-h*.4}h${w}" stroke-width="1.4"/><path class="sn" fill="#fff" stroke-width="1.2" d="M${x-w/2-3} ${y}h${w+6}v4h${-w-6}z"/>`;
 // masonry: rows of blocks, some lit, some dark, some mossy
-const stones=(x,y,w,h,c)=>{let d='',hi='',lo='',moss='';for(let r=0;r*13<h-6;r++)for(let q=x+(r%2?3:-8);q<x+w-6;q+=22){const a=Math.max(q,x+2),b=Math.min(q+20,x+w-2),t=y+r*13+3,p=`M${n(a)} ${n(t)}h${n(b-a)}v10h-${n(b-a)}z`,k=R();if(b-a<4)continue;if(k<.24)hi+=p;else if(k<.46)lo+=p;else if(k<.5)moss+=p;if(R()<.42)d+=`M${n(a)} ${n(t+10)}h${n(b-a)}v-10`}
+export const stones=(x,y,w,h,c)=>{let d='',hi='',lo='',moss='';for(let r=0;r*13<h-6;r++)for(let q=x+(r%2?3:-8);q<x+w-6;q+=22){const a=Math.max(q,x+2),b=Math.min(q+20,x+w-2),t=y+r*13+3,p=`M${n(a)} ${n(t)}h${n(b-a)}v10h-${n(b-a)}z`,k=R();if(b-a<4)continue;if(k<.24)hi+=p;else if(k<.46)lo+=p;else if(k<.5)moss+=p;if(R()<.42)d+=`M${n(a)} ${n(t+10)}h${n(b-a)}v-10`}
   return`<path d="${hi}" fill="#fff" fill-opacity=".3" stroke="none"/><path d="${lo}" fill="${c}" fill-opacity=".3" stroke="none"/><path d="${moss}" fill="#5d8a34" fill-opacity=".28" stroke="none"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.2" opacity=".6"/>`};
-const ivy=(x,y,h,w=16)=>{let a='',b='';for(let i=0;i<h/6;i++){const X=x+Math.sin(i*.7)*w*.4+R(w/2,-w/2)*(1-i*6/h*.6),Y=y-i*6;const l=`M${n(X)} ${n(Y)}q-7-2-6-8 5 1 6-3 2 5 7 3 0 7-7 8z`;i%2?a+=l:b+=l}return`<path d="M${x} ${y}q${w*.6}-${h*.3} 0-${h*.55}t2-${h*.42}" fill="none" stroke="#3d5218" stroke-width="2"/><path d="${a}" fill="#3f7d3a" stroke="#1c3a1a" stroke-width=".8"/><path d="${b}" fill="#6aa84a" stroke="#1c3a1a" stroke-width=".8"/>`};
+export const ivy=(x,y,h,w=16)=>{let a='',b='';for(let i=0;i<h/6;i++){const X=x+Math.sin(i*.7)*w*.4+R(w/2,-w/2)*(1-i*6/h*.6),Y=y-i*6;const l=`M${n(X)} ${n(Y)}q-7-2-6-8 5 1 6-3 2 5 7 3 0 7-7 8z`;i%2?a+=l:b+=l}return`<path d="M${x} ${y}q${w*.6}-${h*.3} 0-${h*.55}t2-${h*.42}" fill="none" stroke="#3d5218" stroke-width="2"/><path d="${a}" fill="#3f7d3a" stroke="#1c3a1a" stroke-width=".8"/><path d="${b}" fill="#6aa84a" stroke="#1c3a1a" stroke-width=".8"/>`};
 const fly=t=>(air+=`<g ${OL}>${t}</g>`,'');
-const flag=(x,y,c)=>`<path d="M${x} ${y}v-34" stroke-width="2.6"/><circle cx="${x}" cy="${y-35}" r="3" fill="url(#gold)"/>${fly(`<g class="flag" style="animation-delay:-${n(R(1))}s"><path fill="${c}" d="M${x} ${y-33}q12-5 20 0t20 0l-9 9 9 9q-12 4-20 0t-20 0z"/><path d="M${x+7} ${y-25}h12M${x+13} ${y-31}v12" stroke="#ffe08a" stroke-width="2.4"/></g>`)}`;
-// Cylindrical tower with corbels, tiled cone roof, snow and a pennant
-const tower=(x,w,y,base,roof,stone='var(--s1)',peak=1.75)=>{
-  const l=x-w/2,o=w*.14,L=l-o,W=w+2*o,p=y-W*peak,rows=Math.round(W*peak/12);let t='',tl='',td='';
-  for(let i=1;i<rows;i++){const f=i/rows,u=(1.4-Math.sqrt(1.96-1.6*f))/.8,hw=(2*u*(1-u)*.13+u*u*.5)*W+3*u,yy=p+(y-p)*f;t+=`M${n(x-hw)} ${n(yy)}q${n(hw)} ${n(9*f)} ${n(2*hw)} 0`;for(let q=-hw+(i%2?5:10);q<hw-3;q+=11){t+=`M${n(x+q)} ${n(yy+4*f)}v7`;const k=R(),e=`M${n(x+q)} ${n(yy+4*f)}h9v6q-4.500 5-9 0z`;if(q+9<hw){if(k<.2)tl+=e;else if(k<.42)td+=e}}}
-  return`<g ${OL}><path fill="${stone}" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>${stones(l,y+34,w,base-y-34,'var(--s4)')}<path fill="url(#cyl)" stroke="none" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>`
-  +`<path fill="${stone}" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/><path d="${rep(Math.floor(W/11),i=>`M${n(L+6+i*11)} ${y+20}v-9q5-7 9 0v9`)}" fill="var(--s4)" stroke-width="1.2"/><path fill="url(#cyl)" stroke="none" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/>`
-  +`<path fill="${roof}" d="M${L-5} ${y+3}Q${x-W*.13} ${y-W*peak*.3} ${x} ${p}Q${x+W*.13} ${y-W*peak*.3} ${L+W+5} ${y+3}Q${x} ${y+13} ${L-5} ${y+3}z"/><path d="${tl}" fill="#fff" fill-opacity=".22" stroke="none"/><path d="${td}" fill="#130a2c" fill-opacity=".24" stroke="none"/><path d="${t}" fill="none" stroke="#1a0c20" stroke-width="1" opacity=".5"/><path fill="#130a2c" fill-opacity=".32" stroke="none" d="M${x} ${p}Q${x+W*.13} ${y-W*peak*.3} ${L+W+5} ${y+3}Q${x+W*.3} ${y+9} ${x+W*.12} ${y+8}z"/>`
-  +`<path class="sn" fill="#fff" stroke-width="1.4" d="M${x} ${p-2}Q${x-W*.13} ${y-W*peak*.3} ${L-6} ${y+3}q${W*.06} 8 ${W*.13}-2 ${W*.05} 6 ${W*.1}-9 ${W*.08} 2 ${W*.09}-18 ${W*.09}-2 ${W*.07}-${W*.35} ${W*.07}-6 ${W*.09}-${W*.6}z"/>`
-  +flag(x,p,['#c4283a','#2450b8','#33724a'][Math.round(R(2))])+win(x,y+74,w*.2,w*.42)+(base-y>170?win(x-w*.2,y+130,w*.15,w*.3)+win(x+w*.2,y+142,w*.15,w*.3)+ivy(l+w*.12,base,(base-y)*R(.62,.4),w*.3):'')+'</g>'};
 // Half-timbered house with shingles, chimney and smoke
 const house=(x,w,y,base,c,roof)=>{const r=w*.72,m=(y+base)/2;let t='';for(let i=1;i<6;i++){const f=i/6,hw=(w/2+8)*f;t+=`M${n(x-hw)} ${n(y-r+r*f)}h${n(2*hw)}`;for(let q=-hw+5;q<hw;q+=9)t+=`M${n(x+q)} ${n(y-r+r*f)}v6`}
   const cx=x+w*.25,cy=y-r*.72;
@@ -48,24 +39,7 @@ let b=`<path fill="url(#hillA)" stroke="var(--h5)" stroke-width="2" d="M-900 470
 b+=rep(70,i=>{const x=-620+i*32+R(12);return x>180&&x<820&&i%3?'':tree(x,462+R(18),R(66,42),.55)});
 b+=`<path fill="url(#hillB)" stroke="var(--h5)" stroke-width="2" d="M-900 540q200-90 420-30 160-60 330 0 150-60 330 0h640q200-70 380 0 160-60 330 10 200-60 400 40v250H-900z"/>`+rep(26,i=>{const x=-560+i*84+R(30);return x>200&&x<800?'':fir(n(x)*1,512+R(24),R(74,46))});
 for(let i=0;i<8;i++){const c=i%4;b+=house(120-i*98,80,520-i%3*20,650,plaster[c],roofs[(i*3+1)%4])+house(880+i*98,80,510-(i+1)%3*20,650,plaster[(c+2)%4],roofs[(i*3)%4])}
-b+=tower(170,62,410,660,'var(--r2)','var(--s1)',1.9)+tower(832,66,395,660,'var(--r1)','var(--s1)',1.9)+tower(-60,70,400,660,'var(--r1)','var(--s1)')+tower(1066,70,410,660,'var(--r3)','var(--s1)');
-b+=tower(268,82,424,680,'var(--r1)')+tower(732,82,424,680,'var(--r2)');
-// curtain wall
-let wall='';for(let x=-900;x<1900;x+=40)wall+=`M${x} 560v-20h24v20`;
-b+=`<g ${OL}><path fill="var(--s1)" d="M-900 700V560h2800v140z"/><path fill="var(--s1)" d="${wall}"/><path fill="#0a0a30" fill-opacity=".09" stroke="none" d="M-900 700V560h2800v140z"/><path class="sn" fill="#fff" stroke-width="1.4" d="${rep(70,i=>`M${-903+i*40} 541q15-10 30 0-4 7-11 3-8 6-19-3z`)}"/>${stones(-300,566,1600,90,'var(--s4)')}</g>`;
 F.back=b;F.air=air;
-
-/* ---- gatehouse ---- */
-const cren=rep(5,i=>`<path fill="var(--s2)" d="M${344+i*67} 424v-34h44v34"/><path d="M${366+i*67} 402v12" stroke-width="4"/><path class="sn" fill="#fff" stroke-width="1.6" d="M${340+i*67} 392q6-12 26-11 20-1 26 11-5 9-12 3-7 9-15 1-8 7-14 0-7 4-11-4z"/>`);
-F.castle=`<defs><clipPath id="arch"><path d="M440 720V586q4-54 60-74 56 20 60 74v134z"/></clipPath></defs><g ${OL}>
-<path fill="var(--s1)" d="M362 440h276v280H362z"/>${stones(362,450,276,250,'var(--s4)')}<path fill="url(#cyl)" stroke="none" d="M362 440h276v280H362z"/><path fill="url(#hood)" stroke="none" d="M362 456h276v34H362z"/>${ivy(372,700,120,22)}${ivy(628,700,86,22)}${cren}
-<path fill="var(--s2)" d="M338 420h324v24l-20 14H358l-20-14z"/><path d="${rep(18,i=>`M${345+i*17.6} 446v-10q6-9 13 0v10`)}" fill="var(--s4)" stroke-width="1.3"/><path fill="url(#cyl)" stroke="none" d="M338 420h324v24l-20 14H358l-20-14z"/>
-<path fill="url(#glow)" d="M440 720V586q4-54 60-74 56 20 60 74v134z"/><g clip-path="url(#arch)"><path fill="#6b2413" d="M440 720l34-40h52l34 40z" opacity=".7"/><g id="gate" fill="none" stroke-linecap="butt"><path d="${rep(7,i=>`M${446+i*18} 500v186l-4 0 4 12 4-12-4 0`)}${rep(5,i=>`M436 ${540+i*34}h128`)}" stroke="#2a1c2c" stroke-width="8"/><path d="${rep(7,i=>`M${446+i*18} 500v184`)}${rep(5,i=>`M436 ${540+i*34}h128`)}" stroke="#8d6a3a" stroke-width="4"/></g></g>
-<path fill="var(--s3)" fill-rule="evenodd" d="M426 720V584q4-66 74-88 70 22 74 88v136h-14V586q-4-54-60-74-56 20-60 74v134z"/><path d="M427 640h13M427 676h13M428 604h12M432 568l13 6M446 536l11 10M470 512l8 12M530 512l-8 12M554 536l-11 10M568 568l-13 6M572 604h-12M573 640h-13M573 676h-13" stroke-width="1.6"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" d="M429 716V584q4-62 71-84 67 22 71 84"/><path fill="#1c0838" fill-opacity=".22" stroke="none" d="M500 498q70 22 74 88v134h-9V586q-4-58-65-82z"/>
-<path fill="url(#gold)" d="M486 470h28v20q-3 14-14 20-11-6-14-20z"/><path fill="#a81c2f" stroke-width="1.4" d="M500 474q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9z"/>
-${[398,602].map((x,i)=>`<path class="cloth" fill="var(--c${i+1})" d="M${x-24} 474h48v78l-12 12-12-10-12 10-12-12z"/><path fill="url(#side)" stroke="none" d="M${x-24} 474h48v78l-12 12-12-10-12 10-12-12z"/><path fill="#000" fill-opacity=".16" stroke="none" d="M${x-10} 476q5 40-2 84l-6-6q6-40 2-78zM${x+12} 476q-5 40 2 80l5-4q-5-36-1-76z"/><path d="M${x-24} 552l12 12 12-10 12 10 12-12" fill="none" stroke="#e8b53a" stroke-width="3" stroke-dasharray="2 2.400"/><path d="M${x-28} 474h56" stroke="#6b4a1c" stroke-width="5"/><circle cx="${x-29}" cy="474" r="4" fill="url(#gold)" stroke-width="1.300"/><circle cx="${x+29}" cy="474" r="4" fill="url(#gold)" stroke-width="1.300"/><path d="M${x-18} 480v66M${x+18} 480v66" stroke="#e8b53a"/><path fill="url(#gold)" stroke-width="1.4" d="M${x} 490q5 8 4 14 9-6 12 3 0 10-10 10l-3 4 5 14H${x-8}l5-14-3-4q-10 0-10-10 3-9 12-3-1-6 4-14z"/>
-<circle cx="${x}" cy="592" r="34" fill="url(#halo)" stroke="none"/><path class="lit" fill="#ffae3a" stroke="#c4283a" d="M${x} 606q-10-12 0-28 10 16 0 28z"/><path fill="#5b3320" d="M${x-5} 604h10l-3 30h-4z"/>`).join('')}
-<path d="${rep(9,i=>`M${372+i*32} 459l3 ${10+i*7%9} 4-${10+i*7%9}`)}" class="sn" fill="#eaf3ff" stroke="#8fa3d6" stroke-width="1"/></g>`;
 
 /* ---- foreground ---- */
 let f=`<path fill="url(#hillB)" stroke="var(--h5)" stroke-width="2" d="M-900 660q240-40 480-6 160-20 380 0 200-24 400 6 60 14 140 12 70 2 140-12 200-34 420-6 220-24 420 0 220-34 420 6v400H-900z"/>`;
