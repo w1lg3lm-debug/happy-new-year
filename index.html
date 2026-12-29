@@ -1,171 +1,311 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Средневековый Новый год</title>
-<meta name="claude:search" content="Новогодняя открытка-сайт в стиле средневековой европейской рукописи: заснеженный замок, рыцарь на улитке и заяц-трубач. По кнопке из башни выскакивает Санта-Клаус и кричит Happy New Year под фанфары. Medieval New Year greeting card with a pop-up Santa, illuminated manuscript look.">
+<title>Medieval New Year</title>
+<meta name="claude:search" content="An animated New Year greeting card drawn like a page from a medieval book of hours: a turning astronomical clock, a snowy castle town, a knight on a snail and a trumpeting hare inside a border of painted vines. Press the button and Santa Claus bursts out of the tower shouting Happy New Year with fireworks and a fanfare. Clicking the sky launches more fireworks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kurale&family=UnifrakturCook:wght@700&display=swap">
+<meta name="description" content="Summon Santa Claus from a medieval castle. Happy New Year 2027!">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=UnifrakturCook:wght@700&display=swap">
 <style>
+:root{--page:#132a80;--v1:#e8b53a;--v1b:#fff0b0;--v2:#c4283a;--v2b:#ff9c8c;--v3:#6fa3f0;--vine:#e8b53a;--panel:#a81c2f;--sky1:#28104e;--sky2:#8a3a7c;--sky3:#ffc9a0;--ol:#2a1c2c;--gold:#e8b53a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color-scheme:light;background:#f4f8ff;color:#fff;font:18px/1.4 Kurale,Georgia,serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-header{background:#b01c2e;text-align:center;padding:14px 16px 12px;border-bottom:6px solid #e9b93a;box-shadow:inset 0 -5px 0 #7d0f20;z-index:2}
-h1{margin:0;font:700 clamp(34px,7vw,52px)/1.05 UnifrakturCook,"Old English Text MT",serif}
-header p{margin:6px 0 0;font-size:clamp(17px,2.6vw,21px)}
-main{position:relative;overflow:hidden;background:#2448a8}
-main>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-footer{background:#f4f8ff;text-align:center;padding:10px 16px max(18px,env(safe-area-inset-bottom));z-index:2}
-button{font:inherit;font-size:22px;min-height:56px;padding:10px 30px;color:#fff;background:#b01c2e;border:3px solid #e9b93a;outline:3px solid #7d0f20;border-radius:6px;cursor:pointer;box-shadow:0 7px 0 3px #560815}
-button:hover{background:#c92a3d}
-button:active{transform:translateY(5px);box-shadow:0 2px 0 3px #560815}
-button:focus-visible{outline:4px solid #2448a8;outline-offset:3px}
+body{margin:0;color-scheme:light;background:var(--page);color:#fff;font:18px/1.35 "IM Fell English",Georgia,serif;overflow:hidden;position:relative;height:100dvh;--b:clamp(26px,8.5vw,104px)}
+#border{position:absolute;inset:0;width:100%;height:100%}
+.page{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(10px,2vh,22px) var(--b)}
+header{justify-self:center;text-align:center;background:var(--panel);padding:10px clamp(16px,4vw,44px) 12px;border:3px solid var(--gold);outline:3px solid var(--ol);box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--gold),0 5px 0 3px #0004;z-index:3;margin:0 calc(var(--b)*-.6) -26px;border-radius:4px}
+h1{margin:0;font:700 clamp(31px,6vw,50px)/1.05 UnifrakturCook,"Old English Text MT",serif;white-space:nowrap}
+header p{margin:3px 0 0;font-size:clamp(16px,2.3vw,20px)}
+#scene{position:relative;overflow:hidden;isolation:isolate;border-radius:50% 50% 6px 6px/20% 20% 6px 6px;background:linear-gradient(var(--sky1),var(--sky2) 52%,var(--sky3) 82%);cursor:crosshair}
+.rim{position:absolute;inset:0;border-radius:inherit;border:7px solid var(--gold);box-shadow:inset 0 0 0 2px var(--ol),inset 0 0 0 6px var(--panel),inset 0 0 0 8px var(--ol),inset 0 0 40px 8px #0a103055;pointer-events:none;z-index:9}
+.stage{position:absolute;left:50%;bottom:30px;width:calc(570px*var(--k,1));height:calc(760px*var(--k,1));margin-left:calc(-285px*var(--k,1))}
+.stage>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.still,#castle,#banner,#snail,#hare,#sleigh,#sun,#border{will-change:transform}
+.stage>svg.disc{left:calc(10px*var(--k));top:calc(47px*var(--k));width:calc(550px*var(--k));height:calc(550px*var(--k))}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+footer{z-index:3;text-align:center;margin-top:-22px}
+button{font:inherit;font-size:clamp(20px,3vw,24px);min-height:56px;padding:9px 30px;color:#fff;background:var(--panel);border:3px solid var(--gold);outline:3px solid var(--ol);border-radius:6px;cursor:pointer;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px var(--gold),0 7px 0 3px #3b0710;animation:nudge 3.4s infinite}
+button:hover{filter:brightness(1.15)}
+button:active{transform:translateY(5px);box-shadow:0 2px 0 3px #3b0710}
+button:focus-visible{outline:4px solid #fff}
+@keyframes nudge{0%,84%,100%{rotate:0deg}88%{rotate:-2deg}92%{rotate:2deg}96%{rotate:-1deg}}
 
-#santa{visibility:hidden;transform:translateY(400px);transition:transform .45s ease-in,visibility 0s .45s}
-.up #santa{visibility:visible;transform:none;transition:transform .6s cubic-bezier(.2,1.7,.4,1)}
-#scroll{opacity:0;transform:scale(.1);transform-origin:500px 260px;transition:transform .25s,opacity .2s}
-.up #scroll{opacity:1;transform:none;transition:transform .45s .35s cubic-bezier(.2,1.8,.4,1),opacity .1s .35s}
-#mouth{transform-origin:500px 291px;transform:scaleY(.25)}
-.up #mouth{animation:shout .28s .5s 7 alternate both}
-@keyframes shout{from{transform:scaleY(.4)}to{transform:scaleY(1.25)}}
+/* idle life */
+#ring{animation:spin 160s linear infinite;will-change:transform}
+#moons{animation:spin 110s linear infinite reverse;will-change:transform}
+@keyframes spin{to{transform:rotate(1turn)}}
+#sun{animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.96) rotate(-5deg)}to{transform:scale(1.03) rotate(5deg)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.1s steps(9) infinite alternate}
+@keyframes flag{from{transform:skewY(-9deg) scaleX(.94)}to{transform:skewY(10deg)}}
+.smoke{transform-box:fill-box;animation:smoke 5s steps(45) infinite}
+@keyframes smoke{from{transform:none;opacity:.75}to{transform:translate(22px,-64px) scale(2.4);opacity:0}}
+.lit{animation:lit 2.6s steps(3) infinite alternate}
+@keyframes lit{0%,60%{fill:#ffd564}75%{fill:#ffb63d}100%{fill:#ffe695}}
+.star{animation:tw 2.4s steps(6) infinite alternate}
+@keyframes tw{to{opacity:.2}}
+#snail{animation:creep 16s ease-in-out infinite alternate}
+@keyframes creep{from{transform:translateX(-26px)}to{transform:translateX(12px)}}
+#rider{transform-origin:285px 610px;animation:rock 1.4s steps(10) infinite alternate}
+@keyframes rock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#hare{transform-origin:87.7% 98.7%;animation:toot 1.9s ease-in-out infinite}
+@keyframes toot{0%,55%,100%{transform:none}65%{transform:scale(1.05,.94)}78%{transform:scale(.97,1.05) translateY(-3px)}}
+#sleigh{animation:fly 19s linear infinite}
+@keyframes fly{0%{transform:translate(-900px,90px) rotate(-5deg)}50%{transform:translate(200px,-20px)}100%{transform:translate(1300px,70px) rotate(5deg)}}
+.folk{transform-box:fill-box;transform-origin:50% 100%;animation:sway 1.7s steps(8) infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+
+/* the big moment */
+#santa{visibility:hidden;transform:translateY(62%);transition:transform .45s ease-in,visibility 0s .45s;will-change:transform}
+.up #santa{visibility:visible;transform:none;transition:transform .7s .3s cubic-bezier(.2,1.75,.4,1),visibility 0s .3s}
+.up #santa{animation:bounce .5s 1s 12 alternate ease-in-out}
+@keyframes bounce{to{translate:0 -9px;rotate:1.4deg}}
+#mouth{transform-origin:500px 288px;transform:scaleY(.25)}
+.up #mouth{animation:shout .2s .5s 14 alternate both}
+@keyframes shout{from{transform:scaleY(.35)}to{transform:scaleY(1.3)}}
 .arm{transform-origin:var(--o)}
-.up .arm{animation:wave .22s .4s 10 alternate ease-in-out}
+.up .arm{animation:wave .24s .5s 26 alternate ease-in-out}
 @keyframes wave{to{transform:rotate(var(--r))}}
-.up #castle{animation:shake .09s 6 alternate}
-@keyframes shake{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
-.bob{animation:bob 1.6s infinite alternate ease-in-out}
-@keyframes bob{to{transform:translateY(-6px)}}
-.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translate(40px,110vh)}}
-.spark{position:absolute;left:50%;top:48%;width:16px;height:16px;pointer-events:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-@media(prefers-reduced-motion:reduce){*,.up *{animation:none!important;transition:none!important}.up #mouth{transform:none}.flake{display:none}}
+#tail{transform-origin:556px 178px}
+.up #tail{animation:wag .3s .5s 20 alternate ease-in-out}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.up #castle{animation:shake .07s 9 alternate}
+@keyframes shake{from{transform:translate(-5px,1px)}to{transform:translate(5px,-2px)}}
+#gate{transition:transform 1.2s .1s cubic-bezier(.3,1.3,.5,1)}
+.up #gate{transform:translateY(-112px)}
+.up .folk{animation:hop .38s infinite alternate cubic-bezier(.2,.7,.4,1)}
+@keyframes hop{from{transform:none}to{transform:translateY(-22px) rotate(5deg)}}
+.up #hare{animation-duration:.6s}.up #rider{animation:charge .3s infinite alternate}
+@keyframes charge{from{transform:rotate(-9deg)}to{transform:translateY(-7px) rotate(5deg)}}
+#banner{opacity:0;transform:scaleX(.05);transition:transform .25s,opacity .2s}
+.up #banner{opacity:1;transform:none;transition:transform .55s .6s cubic-bezier(.2,1.6,.4,1),opacity .1s .6s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){#snail{animation-name:creep2}}
+@keyframes creep2{from{transform:translateX(14px)}to{transform:translateX(38px)}}
+@media(prefers-reduced-motion:reduce){*,.up *{animation:none!important;transition:none!important}.up #mouth{transform:none}#sleigh{display:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>Anno Domini MMXXVII</h1>
-<p>С Новым 2027 годом, добрые люди!</p>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#edba3f"/><stop offset="1" stop-color="#b87a16"/></linearGradient>
+<linearGradient id="cyl"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1c1f58" stop-opacity=".55"/></linearGradient>
+<linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dfe8fb"/><stop offset="1" stop-color="#93aade"/></linearGradient>
+<linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b3c4ec"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9bd"/><stop offset="1" stop-color="#dd9474"/></linearGradient>
+<linearGradient id="beard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c3cdea"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fff2b0"/><stop offset=".5" stop-color="#ffb43c"/><stop offset="1" stop-color="#7a2a14"/></radialGradient>
+<radialGradient id="shell" cx=".35" cy=".3"><stop stop-color="#ffc986"/><stop offset=".6" stop-color="#d9692f"/><stop offset="1" stop-color="#8d3416"/></radialGradient>
+<pattern id="brocade" width="34" height="34" patternUnits="userSpaceOnUse"><path fill="#bd1f34" d="M0 0h34v34H0z"/><path d="M17 0 34 17 17 34 0 17z" fill="none" stroke="#8b1024" stroke-width="2"/><path fill="#efbf4a" d="M17 9q2 6 8 8-6 2-8 8-2-6-8-8 6-2 8-8z"/><circle r="2.5" fill="#efbf4a"/><circle cx="34" r="2.5" fill="#efbf4a"/><circle cy="34" r="2.5" fill="#efbf4a"/><circle cx="34" cy="34" r="2.5" fill="#efbf4a"/></pattern>
+<pattern id="ermine" width="20" height="22" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h20v22H0z"/><path fill="#2a1c2c" d="M5 3q3 5 0 9-3-4 0-9zM15 13q3 5 0 9-3-4 0-9z"/></pattern>
+<!-- three painted marginal sprigs, 100 units square -->
+<g id="sprigA" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 50C18 20 42 12 62 24s22 42 2 50-34-14-20-26 28 4 18 14M62 24Q84 20 100 50" fill="none" stroke="var(--vine)" stroke-width="2.4"/>
+<path fill="var(--v1)" stroke="var(--ol)" stroke-width="1" d="M8 40Q2 20 18 8q-1 9 6 10 4-12 18-12-6 6-2 11 12-3 20 5-12-1-15 6-12 0-18 8-8-2-19 4z"/>
+<path d="M12 36Q22 22 50 20M20 26q-2-6-1-11M31 21q2-7 7-10" fill="none" stroke="var(--v1b)" stroke-width="1.8"/>
+<path fill="var(--v2)" stroke="var(--ol)" stroke-width="1" d="M70 74q16 0 20-16 6 8 2 16 8 2 6 12-8-6-13 0-2 10-14 10 6-7 1-12-8 2-14-3 8-1 12-7z"/>
+<path d="M72 78q12 0 18-10M78 78q6 4 6 10" fill="none" stroke="var(--v2b)" stroke-width="1.8"/>
+<circle cx="54" cy="55" r="7" fill="var(--v2)" stroke="var(--ol)"/><circle cx="54" cy="55" r="2.6" fill="var(--gold)"/>
+<g fill="var(--gold)" stroke="var(--ol)" stroke-width=".8"><circle cx="84" cy="14" r="4"/><circle cx="16" cy="72" r="4.4"/><circle cx="34" cy="88" r="3.4"/><circle cx="93" cy="32" r="2.6"/><circle cx="6" cy="92" r="2.6"/></g>
+<path fill="var(--v3)" stroke="var(--ol)" stroke-width=".8" d="M22 60q-14 0-14-12 12 0 14 12zM30 72q12-4 14 8-12 4-14-8z"/>
+</g>
+<g id="sprigB" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 50Q26 86 50 58T100 50M50 58Q40 34 52 18M26 70Q20 86 28 96M74 44Q86 26 80 10" fill="none" stroke="var(--vine)" stroke-width="2.2"/>
+<g stroke="var(--ol)" stroke-width="1"><g fill="var(--v1)"><circle cx="52" cy="8" r="7"/><circle cx="62" cy="16" r="7"/><circle cx="58" cy="27" r="7"/><circle cx="46" cy="27" r="7"/><circle cx="42" cy="16" r="7"/></g><circle cx="52" cy="18" r="5" fill="var(--gold)"/>
+<path fill="var(--v2)" d="M18 78q14-10 22 2-4 14-13 18-11-6-9-20z"/><path fill="var(--v2)" d="M70 74q14-10 22 2-4 14-13 18-11-6-9-20z"/><path fill="var(--v3)" d="M16 78q5-10 13-6 8-4 12 6-6-1-8 3-4-4-8 0-4-4-9-3zM68 74q5-10 13-6 8-4 12 6-6-1-8 3-4-4-8 0-4-4-9-3z"/>
+<path fill="var(--v3)" d="M74 44q2-14 18-14-2 14-18 14zM10 58Q0 42 10 30q10 12 0 28zM80 12q-12-4-10-12h16q4 8-6 12z"/></g>
+<path d="M25 86h.1M30 84h.1M27 92h.1M77 82h.1M83 81h.1M79 88h.1" stroke="var(--gold)" stroke-width="2.4"/>
+<g fill="var(--gold)" stroke="var(--ol)" stroke-width=".8"><circle cx="24" cy="16" r="4.4"/><circle cx="30" cy="42" r="3"/><circle cx="56" cy="80" r="4"/><circle cx="96" cy="94" r="3"/><circle cx="96" cy="16" r="2.6"/></g>
+</g>
+</defs></svg>
+
+<svg id="border" aria-hidden="true"></svg>
+<div class="page">
+<header><h1>Anno Domini MMXXVII</h1><p>Hear ye! A merry 2027 to all good folk</p></header>
 <main id="scene">
-<svg viewBox="220 0 560 700" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Заснеженный средневековый замок, рыцарь на улитке и заяц с трубой">
-<defs>
-<pattern id="diaper" width="70" height="70" patternUnits="userSpaceOnUse"><path fill="#2448a8" d="M0 0h70v70H0z"/><path fill="#1c3a8d" d="M35 0 70 35 35 70 0 35z"/><path d="M35 0 70 35 35 70 0 35z" fill="none" stroke="#e9b93a" stroke-width="1.6"/><path fill="#e9b93a" d="M35 24q3 8 11 11-8 3-11 11-3-8-11-11 8-3 11-11z"/><circle r="4" fill="#f4f8ff"/><circle cx="70" r="4" fill="#f4f8ff"/><circle cy="70" r="4" fill="#f4f8ff"/><circle cx="70" cy="70" r="4" fill="#f4f8ff"/></pattern>
-<pattern id="stone" width="64" height="44" patternUnits="userSpaceOnUse"><path fill="#a9b4cf" d="M0 0h64v44H0z"/><path d="M0 1h64M0 23h64M16 1v22M48 23v21" stroke="#7f8db1" stroke-width="2.5"/></pattern>
-<pattern id="cren" width="60" height="50" patternUnits="userSpaceOnUse" y="500"><path fill="#a9b4cf" d="M0 0h36v50H0z"/><path fill="#fff" d="M-2 0h40v9q-9 7-19 1-11 6-21-1z"/></pattern>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe38a"/><stop offset="1" stop-color="#dc9f22"/></linearGradient>
-<linearGradient id="shade"><stop offset=".55" stop-color="#2d3c74" stop-opacity="0"/><stop offset="1" stop-color="#2d3c74" stop-opacity=".42"/></linearGradient>
-</defs>
-<path fill="url(#diaper)" d="M-2500-2000h6000v2700h-6000z"/>
-<path fill="#8ea6de" d="M-2500 430q300-110 600 0t600 0 600 0 600 0 600 0 600 0 600 0 600 0 600 0 600 0v300h-6000z"/>
-<g id="town" stroke="#22315f" stroke-width="3" stroke-linejoin="round"></g>
-<path fill="url(#cren)" d="M-2500 500h6000v50h-6000z"/>
-<path fill="url(#stone)" d="M-2500 545h6000v160h-6000z"/>
-
-<g id="santa" stroke="#4b0a16" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="500" cy="245" r="104" fill="url(#gold)" stroke="#9a6a10"/>
-<circle cx="500" cy="245" r="91" fill="none" stroke="#9a6a10" stroke-width="3" stroke-dasharray="2 11"/>
-<g class="arm" style="--o:430px 370px;--r:-9deg"><path fill="#c9263a" d="M418 402Q376 350 358 258l44-10q16 60 58 96z"/><path fill="#fff" d="M348 246q27-16 58-8l3 24q-30-4-55 11z"/><path fill="#3a7a4b" d="M352 244q-14-26-6-46 9-8 14 6 2-32 14-31 10 1 8 30 14-12 19-1-1 20-8 36z"/></g>
-<g class="arm" style="--o:570px 370px;--r:9deg"><path fill="#c9263a" d="M582 402q42-52 60-144l-44-10q-16 60-58 96z"/><path fill="url(#gold)" stroke="#7a520a" d="M600 172q-3-46 23-48 26 2 23 48l10 14h-66z"/><circle cx="623" cy="192" r="8" fill="#dc9f22" stroke="#7a520a"/><path fill="#fff" d="M652 246q-27-16-58-8l-3 24q30-4 55 11z"/><path fill="#3a7a4b" d="M599 240q-6-30 4-42 20-8 40 0 10 18 5 46-26-10-49-4z"/></g>
-<path fill="#c9263a" d="M408 720V392q8-58 62-66h60q54 8 62 66v328z"/>
-<path fill="#8f1526" stroke="none" d="M556 336q30 14 34 56v328h-38z"/>
-<path fill="#fff" d="M484 330h32v390h-32z"/>
-<path fill="#f0b795" d="M448 232h104v44q-8 50-52 50t-52-50z"/>
-<path fill="#fff" d="M444 252q-22 60 10 104 18 34 46 52 28-18 46-52 32-44 10-104-8 24-28 22-14-14-28-3-14-11-28 3-20 2-28-22z"/>
-<path d="M466 330q8 26 22 42M534 330q-8 26-22 42M500 338v44" fill="none" stroke="#a9b4cf"/>
-<ellipse id="mouth" cx="500" cy="291" rx="17" ry="15" fill="#5a0d18"/>
-<path fill="#fff" d="M500 268q-20-10-46 14 24 8 46-6 22 14 46 6-26-24-46-14z"/>
-<circle cx="500" cy="260" r="11" fill="#de7f6c"/>
-<g stroke="none"><circle cx="477" cy="243" r="6" fill="#22131a"/><circle cx="523" cy="243" r="6" fill="#22131a"/><circle cx="462" cy="260" r="9" fill="#de7f6c"/><circle cx="538" cy="260" r="9" fill="#de7f6c"/></g>
-<path d="M465 230q10-9 22-3M513 227q12-6 22 3" fill="none" stroke="#fff" stroke-width="7"/>
-<path fill="#c9263a" d="M446 212q6-66 62-70 52 2 66 62-10-6-22-10l2 22z"/>
-<circle cx="574" cy="210" r="14" fill="#fff"/>
-<path fill="#fff" d="M440 206q60-18 120 0 10 12 0 24-60-16-120 0-10-12 0-24z"/>
-</g>
-
-<g id="castle">
-<g stroke="#22315f" stroke-width="4" stroke-linejoin="round">
-<path fill="url(#stone)" d="M362 440h276v270H362z"/><path fill="url(#shade)" stroke="none" d="M362 440h276v270H362z"/>
-<path fill="#a9b4cf" d="M344 394h44v22h22v-22h44v22h24v-22h44v22h24v-22h44v22h22v-22h44v48l-18 16H362l-18-16z"/>
-<path fill="#fff" stroke-width="2.5" d="M341 386h50v12q-12 7-24 1-14 6-26-1zM407 386h50v12q-12 7-24 1-14 6-26-1zM475 386h50v12q-12 7-24 1-14 6-26-1zM543 386h50v12q-12 7-24 1-14 6-26-1zM609 386h50v12q-12 7-24 1-14 6-26-1z"/>
-<path fill="#1b2347" d="M438 710V584q4-58 62-74 58 16 62 74v126z"/>
-<path d="M462 545v165M487 516v194M513 516v194M538 545v165M440 580h120M438 622h124M438 664h124" fill="none" stroke="#e9b93a" stroke-width="5"/>
-<path fill="none" stroke="#e8edf8" stroke-width="10" d="M432 710V584q4-64 68-81 64 17 68 81v126"/>
-<g id="flag"><path fill="#b01c2e" d="M376 472h44v62l-22 20-22-20z"/><path fill="url(#gold)" stroke="none" d="m398 486 5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/></g>
-<use href="#flag" x="204"/>
-</g></g>
-
-<path fill="#f4f8ff" d="M-2500 668q250-30 500-4t500 0 500 0 500 0 500 0 430 6q40 14 140 12 50 0 70-12 240-34 460-6t500 0 500 0 500 0 500 0v60h-6000z"/>
-
-<g stroke="#22315f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-<g class="bob"><path fill="#7fb08a" d="M234 676q26-16 82-16 14-6 14-26 2-16 14-16 14 2 12 22-2 34-34 38z"/><path d="m342 620-4-18M350 620l8-16" fill="none"/>
-<circle cx="277" cy="636" r="33" fill="#e07a3c"/><path d="M277 636q0-8 8-6 8 8-2 16-16 4-20-12 2-20 24-18 18 8 16 28" fill="none"/>
-<path fill="#c9263a" d="M262 604q0-32 16-34 18 2 18 34z"/><path fill="#cfd8ec" d="M264 570v-20q2-14 15-14t15 14v20z"/><path d="M272 554h22M279 536q-12-18-24-6" fill="none" stroke-width="4"/><path d="M262 592 362 566" stroke="#7a4a20" stroke-width="5"/><path fill="#dfe6f5" d="m360 560 18 2-15 11z"/></g>
-<g class="bob" style="animation-delay:-.8s"><path fill="#e8ddd2" d="M688 676q-8-54 24-66 38 4 38 66z"/><path fill="#e8ddd2" d="M712 566q-6-44 4-48 10 8 8 46M726 568q8-42 18-40 6 12-8 46"/><path fill="#e8ddd2" d="M696 594q0-32 26-32 22 4 20 30-6 22-28 22-18-2-18-20z"/><circle cx="710" cy="582" r="3.5" fill="#22315f"/><path fill="url(#gold)" d="m698 598-44-22-14-16-8 32 22-6 42 18z"/><path fill="#3a7a4b" d="M692 630q22 12 54 0l4 46h-62z"/><path fill="#e8ddd2" d="M722 634q-34 2-42-26l10-4q10 16 34 14z"/></g>
-</g>
-
-<g id="scroll" stroke="#22315f" stroke-width="4" stroke-linejoin="round">
-<path fill="#cfd3dd" d="m262 52-34 8 16 30-10 32 50-6zM738 52l34 8-16 30 10 32-50-6z"/>
-<path fill="#fff" d="M256 34q244-34 488 0v72q-244-34-488 0z"/>
-<path id="arc" fill="none" stroke="none" d="M256 88q244-34 488 0"/>
-<text text-anchor="middle" stroke="none" fill="#b01c2e" font-family="UnifrakturCook,serif" font-weight="700" font-size="62"><textPath href="#arc" startOffset="50%">Happy New Year!</textPath></text>
-</g>
-</svg>
+<div class="stage" role="img" aria-label="A snowy medieval castle town beneath a golden astronomical clock, with a knight riding a snail and a hare blowing a trumpet">
+<svg id="sky" class="still" viewBox="215 -60 570 760"></svg><svg id="twinkle" viewBox="215 -60 570 760"></svg>
+<svg id="ring" class="disc" viewBox="-275 -275 550 550"></svg>
+<svg id="moons" class="disc" viewBox="-275 -275 550 550"></svg>
+<svg id="sun" class="disc" viewBox="-275 -275 550 550"></svg>
+<svg id="sleigh" viewBox="215 -60 570 760"><g transform="translate(330 40)" fill="url(#gold)" stroke="#5a3508" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 26Q-14 4 6 0q8 10 22 10h18q8 0 8-14 12 4 8 20-4 14-18 14H16Q4 30 0 26z"/><path d="M-6 42h62q12 0 12-10M10 31v10M42 31v10M62 14 210 4" fill="none"/>
+<path fill="#c4283a" d="M18 10q0-18 14-20l12 8 4 12z"/><circle cx="30" cy="-14" r="7" fill="#f0b795"/><path fill="#c4283a" d="M23-17q6-14 20-6l-6 6z"/>
+<g id="deer"><path d="M96 6q14-8 34-3l10-16 12 2 2 7-9 2-6 16-6 6 10 14-4 2-13-14-20-1-14 14-4-3 9-14zM150-12q-4-12 4-20M148-22l-8-5M151-26l8-2"/></g><use href="#deer" x="66" y="-5"/></g></svg>
+<svg id="back" class="still" viewBox="215 -60 570 760" data-d="6"></svg><svg id="air" viewBox="215 -60 570 760" data-d="6"></svg>
+<svg id="santa" viewBox="215 -60 570 760"><g id="sbody" stroke="#3d0a18" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<g class="arm" style="--o:430px 370px;--r:-11deg"><path fill="url(#brocade)" d="M418 402Q376 350 358 258l44-10q16 60 58 96z"/><path d="M380 306q14 0 28-10M394 338q12-2 22-12" fill="none" stroke="#7d0f20"/><path fill="url(#ermine)" d="M346 246q27-18 62-9l3 26q-30-5-57 12z"/><path fill="#33724a" d="M352 243q-14-30-10-62 6-24 27-23 22 2 23 26l1 14q10-14 19-7 6 7-3 20-9 14-13 28z"/><path d="M351 190q2-20 16-22M362 230q12-6 24-3" fill="none" stroke="#7cc08e"/></g>
+<g class="arm" style="--o:570px 370px;--r:11deg"><path fill="url(#brocade)" d="M582 402q42-52 60-144l-44-10q-16 60-58 96z"/><path d="M620 306q-14 0-28-10M606 338q-12-2-22-12" fill="none" stroke="#7d0f20"/><circle cx="623" cy="192" r="9" fill="#b87a16"/><path fill="url(#gold)" d="M598 172q-3-50 25-52 28 2 25 52l12 15q-37 9-74 0z"/><path d="M598 168q25 7 50 0M602 152q21 6 42 0" fill="none" stroke="#7a520a"/><path d="M609 142q3-13 11-15" fill="none" stroke="#fff6cc" stroke-width="4"/><path fill="url(#ermine)" d="M654 246q-27-18-62-9l-3 26q30-5 57 12z"/><path fill="#33724a" d="M598 241q-6-30 4-42 21-8 42 0 10 18 5 46-26-10-51-4z"/><path d="M612 202v14M623 200v15M634 202v14" stroke="#1d4a2d"/></g>
+<path fill="url(#brocade)" d="M404 760V392q8-60 66-68h60q58 8 66 68v368z"/><path fill="#4d0616" fill-opacity=".45" stroke="none" d="M556 334q36 14 40 58v368h-42z"/>
+<path fill="url(#ermine)" d="M424 356q10-30 52-34h48q42 4 52 34-20 34-76 36-56-2-76-36z"/><path fill="url(#ermine)" d="M480 386h40v374h-40z"/>
+<path fill="url(#skin)" d="M446 226h108v50q-8 50-54 50t-54-50z"/>
+<path fill="url(#beard)" d="M443 246q-10 14-8 32-12 14-2 32-6 18 10 30 0 18 18 24 8 18 24 18 8 14 15 22 7-8 15-22 16 0 24-18 18-6 18-24 16-12 10-30 10-18-2-32 2-18-8-32-4 22-26 24-14-12-31-3-17-9-31 3-22-2-26-24z"/>
+<path d="M452 290q-2 26 14 40M468 300q-2 30 14 46M548 290q2 26-14 40M532 300q2 30-14 46M500 320q-6 30 0 58M486 322q-4 24 4 40M514 322q4 24-4 40M446 318q4 12 12 16M554 318q-4 12-12 16" fill="none" stroke="#8f9dc8" stroke-width="2.4"/>
+<ellipse id="mouth" cx="500" cy="291" rx="19" ry="16" fill="#5a0d18"/><path fill="#ee7f78" stroke="none" d="M489 299q11-9 22 0-11 8-22 0z"/>
+<path fill="url(#beard)" d="M500 267q-22-12-46 6-8 8-16 5 6 16 26 13 22 0 36-14 14 14 36 14 20 3 26-13-8 3-16-5-24-18-46-6z"/><path d="M490 273q-14-2-28 9M510 273q14-2 28 9" fill="none" stroke="#8f9dc8" stroke-width="2"/>
+<circle cx="500" cy="257" r="13" fill="#e2705c"/><circle cx="496" cy="253" r="4" fill="#ffd0bd" stroke="none"/>
+<g stroke="none"><ellipse cx="460" cy="258" rx="12" ry="9" fill="#e8705f" opacity=".75"/><ellipse cx="540" cy="258" rx="12" ry="9" fill="#e8705f" opacity=".75"/></g>
+<g stroke-width="2.4" fill="#fff"><ellipse cx="477" cy="240" rx="10" ry="9"/><ellipse cx="523" cy="240" rx="10" ry="9"/></g><g stroke="none"><circle cx="478" cy="241" r="5.5" fill="#2f5fb0"/><circle cx="522" cy="241" r="5.5" fill="#2f5fb0"/><circle cx="478" cy="241" r="2.8" fill="#111"/><circle cx="522" cy="241" r="2.8" fill="#111"/><circle cx="480" cy="239" r="1.8" fill="#fff"/><circle cx="524" cy="239" r="1.8" fill="#fff"/></g>
+<path d="M463 251q6 5 12 4M537 251q-6 5-12 4" fill="none" stroke="#b56a4e" stroke-width="2"/>
+<path fill="#fff" stroke-width="2" d="M460 230q8-13 28-7l2 6q-16-3-28 7zM540 230q-8-13-28-7l-2 6q16-3 28 7z"/>
+<g id="tail"><path fill="url(#brocade)" d="M530 138q50 8 62 62l-20 6q-10-34-40-38z"/><circle cx="584" cy="212" r="16" fill="#fff"/><path d="M576 206q4-5 9-4M580 218q6 3 11-1" fill="none" stroke="#a9b6dc" stroke-width="2.4"/></g>
+<path fill="url(#brocade)" d="M446 206q4-66 58-72 44 4 50 72z"/><path d="M462 188q8-34 34-44" fill="none" stroke="#ff8a86" stroke-width="4" opacity=".7"/>
+<path fill="url(#beard)" d="M440 196q8-8 16-3 8-8 18-3 10-6 18 0 10-6 18 0 10-6 18 0 9-5 17 2 10-2 15 6 6 12-2 22-8 6-16 1-8 6-18 1-10 5-16 0-8 5-18 0-10 5-18-1-10 5-18 0-10 4-15-5-6-12 1-20z"/>
+<path fill="#33724a" stroke-width="2" d="M470 178q4-9-2-14 9 1 13-5 4 7 12 6-5 8 2 15-9-1-13 5-4-8-12-7zM508 178q-6-8 1-15-9-1-12-7 9-2 10-9 7 6 14 3-2 9 5 13-9 4-8 12-6-3-10 3z"/><g fill="#e0263d" stroke-width="1.6"><circle cx="496" cy="176" r="6"/><circle cx="503" cy="166" r="6"/><circle cx="493" cy="164" r="5"/></g>
+</g></svg>
+<svg id="castle" viewBox="215 -60 570 760"></svg>
+<svg id="front" class="still" viewBox="215 -60 570 760" data-d="-9"></svg><svg id="folk" viewBox="215 -60 570 760" data-d="-9"></svg><svg id="snail" viewBox="215 -60 570 760"></svg><svg id="hare" viewBox="215 -60 570 760"></svg>
+<svg id="banner" viewBox="215 -60 570 760"><g stroke="#2a1c2c" stroke-width="3" stroke-linejoin="round">
+<path fill="#c9a86a" d="M264 2 224 14l16 26-12 32 52-8zM736 2l40 12-16 26 12 32-52-8z"/><path fill="#8c6a34" d="m280 64-22-4 2-14zM720 64l22-4-2-14z"/>
+<path fill="#fdf3d7" d="M252-20q248-34 496 0v78q-248-34-496 0z"/><path d="M262-10q238-32 476 0M262 47q238-32 476 0" fill="none" stroke="#c4283a" stroke-width="2.4"/>
+<path id="arc" fill="none" stroke="none" d="M252 36q248-34 496 0"/><text text-anchor="middle" stroke="none" fill="#a81c2f" font-family="UnifrakturCook,serif" font-weight="700" font-size="60"><textPath href="#arc" startOffset="50%">Happy New Year!</textPath></text></g></svg>
+</div>
+<canvas id="fx"></canvas><div class="rim"></div>
 </main>
-<footer><button id="call" type="button">Позвать Санта-Клауса</button></footer>
-<div id="say" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<audio id="voice" src="voice.wav" preload="auto"></audio>
+<footer><button id="call" type="button">Summon Santa Claus</button></footer>
+</div>
+<div id="say" class="sr" role="status"></div>
 <script>
 {
-const $=i=>document.getElementById(i),scene=$('scene'),still=matchMedia('(prefers-reduced-motion:reduce)');
-// Town behind the wall, repeated far to both sides so any screen width is filled
-const walls=['#f2e3d0','#e6b7a0','#dfe6f5','#f0cf8a'],roofs=['#b01c2e','#7d3a63','#3d64b8','#c2562f'];
-let s='';
-for(let i=-24;i<30;i++){
-  if(i>=2&&i<=5)continue;
-  const n=Math.abs(i*7+3),x=i*92+190,w=78,t=n%5===0,h=t?210:90+n%4*22,y=560-h,p=t?110:64,c=n%4;
-  s+=`<path fill="${walls[c]}" d="M${x} ${y}h${w}V570H${x}z"/><path fill="#2d3c74" fill-opacity=".22" stroke="none" d="M${x+w*.66} ${y}h${w*.34}V570h-${w*.34}z"/>`
-   +`<path fill="${roofs[(n>>1)%4]}" d="M${x-9} ${y}L${x+w/2} ${y-p}L${x+w+9} ${y}z"/><path fill="#fff" d="M${x+w/2} ${y-p-3}L${x-9} ${y}q12 5 18-7 10 4 14-12 12 0 ${w/2-23}-${p*.45}z"/>`
-   +`<path fill="#ffd45c" d="M${x+18} ${y+44}v-16q8-14 16 0v16zM${x+44} ${y+44}v-16q8-14 16 0v16z"/>`
-   +(t?`<path d="M${x+w/2} ${y-p}v-34"/><path fill="#e9b93a" d="M${x+w/2} ${y-p-34}l32 9-32 10z"/>`:'');
-}
-$('town').innerHTML=s;
-for(let i=0;i<34;i++){
-  const f=document.createElement('i'),d=3+i%4*2,t=7+i*37%9;
-  f.className='flake';f.style.cssText=`left:${i*61%100}%;width:${d}px;height:${d}px;animation-duration:${t}s;animation-delay:-${i*29%16}s`;
-  scene.append(f);
-}
-let ac,timer;
-const note=(f,at,len)=>{ // brass: two detuned saws through a low-pass
-  const g=ac.createGain(),l=ac.createBiquadFilter(),t=ac.currentTime+at;
-  l.type='lowpass';l.frequency.value=1700;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.setValueAtTime(.07,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len);
-  for(const d of[-6,6]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=d;o.connect(l);o.start(t);o.stop(t+len)}
-  l.connect(g).connect(ac.destination);
+let air='';const $=i=>document.getElementById(i),scene=$('scene'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seed=7;const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*(seed/2147483647)},n=v=>v.toFixed(1),rep=(c,f)=>Array.from({length:c},(_,i)=>f(i)).join('');
+const OL='stroke="#2a1c2c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+
+/* ---- scenery builders ---- */
+const win=(x,y,w=12,h=24)=>`<path fill="#ffd564" d="M${x-w/2} ${y}v${-h*.6}q0-${h*.3} ${w/2}-${h*.5} ${w/2} ${h*.2} ${w/2} ${h*.5}v${h*.6}z"/><path d="M${x} ${y}v${-h}M${x-w/2} ${y-h*.4}h${w}" stroke-width="1.4"/><path fill="#fff" stroke-width="1.2" d="M${x-w/2-3} ${y}h${w+6}v4h${-w-6}z"/>`;
+const stones=(x,y,w,h,c)=>{let d='';for(let r=0;r*13<h-6;r++)for(let q=x+(r%2?4:14);q<x+w-12;q+=22)if(R()<.62)d+=`M${n(q)} ${n(y+r*13+4)}h${n(R(17,9))}v8h-${n(R(15,8))}`;return`<path d="${d}" fill="none" stroke="${c}" stroke-width="1.3" opacity=".6"/>`};
+const fly=t=>(air+=`<g ${OL}>${t}</g>`,'');
+const flag=(x,y,c)=>`<path d="M${x} ${y}v-34" stroke-width="2.6"/><circle cx="${x}" cy="${y-35}" r="3" fill="url(#gold)"/>${fly(`<g class="flag" style="animation-delay:-${n(R(1))}s"><path fill="${c}" d="M${x} ${y-33}q12-5 20 0t20 0l-9 9 9 9q-12 4-20 0t-20 0z"/><path d="M${x+7} ${y-25}h12M${x+13} ${y-31}v12" stroke="#ffe08a" stroke-width="2.4"/></g>`)}`;
+// Cylindrical tower with corbels, tiled cone roof, snow and a pennant
+const tower=(x,w,y,base,roof,stone='#b9bfd8',peak=1.75)=>{
+  const l=x-w/2,o=w*.14,L=l-o,W=w+2*o,p=y-W*peak,rows=Math.round(W*peak/12);let t='';
+  for(let i=1;i<rows;i++){const f=i/rows,hw=W/2*f+4*f,yy=p+(y-p)*f;t+=`M${n(x-hw)} ${n(yy)}q${n(hw)} ${n(9*f)} ${n(2*hw)} 0`;for(let q=-hw+(i%2?5:10);q<hw-3;q+=11)t+=`M${n(x+q)} ${n(yy+4*f)}v7`}
+  return`<g ${OL}><path fill="${stone}" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>${stones(l,y+34,w,base-y-34,'#5e6796')}<path fill="url(#cyl)" stroke="none" d="M${l} ${y+26}h${w}V${base}h${-w}z"/>`
+  +`<path fill="${stone}" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/><path d="${rep(Math.floor(W/11),i=>`M${n(L+6+i*11)} ${y+20}v-9q5-7 9 0v9`)}" fill="#6d76a4" stroke-width="1.2"/><path fill="url(#cyl)" stroke="none" d="M${L} ${y}h${W}v20l${-o} 10H${l}l${-o}-10z"/>`
+  +`<path fill="${roof}" d="M${L-5} ${y+3}Q${x-W*.2} ${y-W*peak*.4} ${x} ${p}Q${x+W*.2} ${y-W*peak*.4} ${L+W+5} ${y+3}Q${x} ${y+13} ${L-5} ${y+3}z"/><path d="${t}" fill="none" stroke="#1a0c20" stroke-width="1" opacity=".5"/><path fill="#130a2c" fill-opacity=".32" stroke="none" d="M${x} ${p}Q${x+W*.2} ${y-W*peak*.4} ${L+W+5} ${y+3}Q${x+W*.3} ${y+9} ${x+W*.12} ${y+8}z"/>`
+  +`<path fill="#fff" stroke-width="1.4" d="M${x} ${p-2}Q${x-W*.2} ${y-W*peak*.4} ${L-6} ${y+3}q${W*.06} 8 ${W*.13}-2 ${W*.05} 6 ${W*.1}-9 ${W*.08} 2 ${W*.09}-18 ${W*.09}-2 ${W*.07}-${W*.35} ${W*.07}-6 ${W*.09}-${W*.6}z"/>`
+  +flag(x,p,['#c4283a','#2450b8','#33724a'][Math.round(R(2))])+win(x,y+74,w*.2,w*.42)+(base-y>170?win(x-w*.2,y+130,w*.15,w*.3)+win(x+w*.2,y+142,w*.15,w*.3):'')+'</g>'};
+// Half-timbered house with shingles, chimney and smoke
+const house=(x,w,y,base,c,roof)=>{const r=w*.72,m=(y+base)/2;let t='';for(let i=1;i<6;i++){const f=i/6,hw=(w/2+8)*f;t+=`M${n(x-hw)} ${n(y-r+r*f)}h${n(2*hw)}`;for(let q=-hw+5;q<hw;q+=9)t+=`M${n(x+q)} ${n(y-r+r*f)}v6`}
+  const cx=x+w*.25,cy=y-r*.72;
+  return`<g ${OL}>${fly(rep(3,i=>`<circle class="smoke" style="animation-delay:-${n(i*1.7+R(1))}s" cx="${cx+5}" cy="${cy-8}" r="6" fill="#eef2ff" stroke="none"/>`))}<path fill="#a35a42" d="M${cx} ${cy}h11v${r*.55}h-11z"/><path fill="#fff" d="M${cx-3} ${cy-4}h17v5h-17z"/>`
+  +`<path fill="${c}" d="M${x-w/2} ${y}h${w}V${base}h${-w}z"/><path d="M${x-w/2+3} ${y}V${base}M${x+w/2-3} ${y}V${base}M${x} ${y}V${base}M${x-w/2} ${m}h${w}M${x-w/2} ${m}L${x} ${base}M${x+w/2} ${m}L${x} ${base}" stroke="#5b3320" stroke-width="4"/><path fill="#1c1f58" fill-opacity=".22" stroke="none" d="M${x+w*.2} ${y}h${w*.3}V${base}h${-w*.3}z"/>`
+  +`<path fill="${roof}" d="M${x-w/2-8} ${y+2}L${x} ${y-r}L${x+w/2+8} ${y+2}z"/><path d="${t}" stroke="#1a0c20" stroke-width="1" opacity=".5"/><path fill="#fff" stroke-width="1.4" d="M${x} ${y-r-4}L${x-w/2-10} ${y+2}q6 7 12-2 7 5 11-9 8 2 9-12 9 0 ${w/2-24}-${r*.55}z"/>${win(x-w/4,m-3,11,18)}${win(x+w/4,m-3,11,18)}</g>`};
+const tree=(x,y,h,w=1)=>{let d='',s='';const b=(x,y,l,a,k)=>{const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;d+=`<path d="M${n(x)} ${n(y)}L${n(X)} ${n(Y)}" stroke-width="${n(k*1.25*w+.5)}"/>`;if(k<4)s+=`M${n(x-1)} ${n(y-1.5)}L${n(X-1)} ${n(Y-1.5)}`;if(k>0){b(X,Y,l*R(.82,.66),a-R(.62,.25),k-1);b(X,Y,l*R(.82,.66),a+R(.62,.25),k-1)}};b(x,y,h*.28,-1.57,5);
+  return`<g fill="none" stroke="#4a3140" stroke-linecap="round">${d}<path d="${s}" stroke="#fff" stroke-width="1.5" opacity=".9"/></g>`};
+const fir=(x,y,h)=>`<g ${OL} stroke-width="1.3"><path fill="#4a3140" d="M${x-3} ${y-6}h6v8h-6z"/>${rep(3,i=>{const Y=y-4-i*h*.26,w=h*(.3-i*.07);return`<path fill="#23594f" d="M${n(x-w)} ${n(Y)}q${n(w*.8)}-4 ${n(w)}-${n(h*.42)} ${n(w*.2)} ${n(h*.38)} ${n(w)} ${n(h*.42)}-${n(w)} 6-${n(2*w)} 0z"/><path fill="#fff" stroke="none" d="M${x} ${n(Y-h*.42)}q-${n(w*.2)} ${n(h*.38)}-${n(w)} ${n(h*.42)} ${n(w*.6)} 1 ${n(w*.8)}-6 6 2 ${n(w*.2+4)}-8z"/>`})}</g>`;
+const person=(x,y,c,h,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><g class="folk" style="animation-delay:-${n(R(1))}s" ${OL}><path fill="#4b3a6a" d="M-9-20-11-1h9l2-14 3 14h9l-3-20z"/><path fill="${c}" d="M-14-16q2-30 14-34 13 4 14 34-14 6-28 0z"/><path d="M-13-25q13 5 26 0" stroke="#e8b53a" stroke-width="3"/><path fill="${c}" d="M-9-46-23-68l7-4 14 20zM9-46l14-22-7-4L2-52z"/><circle cx="-20" cy="-73" r="4" fill="#f2bd9d"/><circle cx="20" cy="-73" r="4" fill="#f2bd9d"/><path fill="${h}" d="M-12-44q-4-28 12-29 10 0 18-9-1 14-6 18 4 14 0 20-12 6-24 0z"/><ellipse cy="-56" rx="7.5" ry="8.5" fill="#f2bd9d"/><path d="M-3-58h.1M3-58h.1" stroke-width="2.4"/><path fill="#7a1522" stroke-width="1" d="M-3-53q3 6 6 0z"/></g></g>`;
+
+/* ---- sky and astronomical clock ---- */
+const stars=(c,tw)=>rep(c,i=>{const x=n(R(1500,-500)),y=n(R(430,-700)),r=R(4.5,1.6);return`<path ${tw?`class="star" style="animation-delay:-${n(R(3))}s"`:''} fill="#f6d266" d="M${x} ${n(y-r*2)}l${n(r*.5)} ${n(r*1.5)} ${n(r*1.5)} ${n(r*.5)}-${n(r*1.5)} ${n(r*.5)}-${n(r*.5)} ${n(r*1.5)}-${n(r*.5)}-${n(r*1.5)}-${n(r*1.5)}-${n(r*.5)} ${n(r*1.5)}-${n(r*.5)}z"/>`});$('sky').innerHTML=stars(120);$('twinkle').innerHTML=stars(30,1);
+const num=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+$('ring').innerHTML=`<circle r="268" fill="url(#gold)" stroke="#5a3508" stroke-width="2"/><circle r="259" fill="#fbf0d2" stroke="#5a3508" stroke-width="1.5"/>`+rep(120,i=>`<path transform="rotate(${i*3})" d="M0-259v${i%10?i%5?6:10:14}" stroke="${i%10?'#5a3508':'#c4283a'}" stroke-width="${i%5?1:2.4}"/>`)
+ +rep(12,i=>`<text transform="rotate(${i*30}) translate(0 -219)" text-anchor="middle" font-family="UnifrakturCook,serif" font-weight="700" font-size="29" fill="${i%2?'#1f45a8':'#b01c2e'}">${num[i]}</text><path transform="rotate(${i*30+15}) translate(0 -230)" fill="url(#gold)" stroke="#5a3508" d="M0-10q2 8 10 10-8 2-10 10-2-8-10-10 8-2 10-10z"/>`)+`<circle r="208" fill="url(#gold)" stroke="#5a3508" stroke-width="1.5"/><circle r="201" fill="#152f92" stroke="#5a3508"/>`;
+$('moons').innerHTML=rep(12,i=>{const p=i/12,k=Math.cos(p*2*Math.PI)*17;return`<g transform="rotate(${i*30}) translate(0 -172)"><circle r="19" fill="url(#gold)" stroke="#5a3508"/><circle r="17" fill="#0c1a56"/>${i?`<path fill="#fdf0c4" d="M0-17A17 17 0 0 ${p<.5?1:0} 0 17A${n(Math.abs(k)||.1)} 17 0 0 ${(p<.5)===(k>0)?0:1} 0-17z"/>`:''}</g><path transform="rotate(${i*30+15}) translate(0 -172)" fill="#f6d266" d="M0-8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>`})+`<circle r="142" fill="url(#gold)" stroke="#5a3508"/><circle r="136" fill="#1d3fae" stroke="#5a3508"/>`+rep(48,i=>`<circle transform="rotate(${i*7.5})" cy="-128" r="2.2" fill="#f6d266"/>`);
+$('sun').innerHTML=rep(16,i=>`<path transform="rotate(${i*22.5})" fill="${i%2?'#e8862c':'url(#gold)'}" stroke="#5a3508" stroke-width="1.6" d="${i%2?'M-9-56q-8-20 2-32 6-12-1-26 16 14 11 32-4 14 6 26z':'M-13-56 0-120 13-56z'}"/>`)+`<g stroke="#5a3508" stroke-width="2.4" stroke-linecap="round"><circle r="62" fill="url(#gold)"/><circle r="55" fill="none" stroke-width="1"/><path d="M-32-12q10-10 20 0M12-12q10-10 20 0M-32-10q10 8 20 0M12-10q10 8 20 0M0-10q-8 16-6 20 6 5 12 0M-20 24q20 20 40 0M-24 21l6 5M24 21l-6 5" fill="none"/><circle cx="-22" cy="-9" r="2.5" fill="#5a3508"/><circle cx="22" cy="-9" r="2.5" fill="#5a3508"/><g fill="#e8862c" stroke="none" opacity=".6"><circle cx="-36" cy="12" r="9"/><circle cx="36" cy="12" r="9"/></g></g>`;
+
+/* ---- landscape, town, towers ---- */
+const roofs=['#a8283a','#3a4f9c','#7a3a6a','#b5532e'],plaster=['#f6e6c6','#efcfae','#e6d9ea','#f4d894'];
+let b=`<path fill="url(#hillA)" stroke="#7288c4" stroke-width="2" d="M-900 470q160-120 330-40 120-90 260 10 150-110 330 0 120-80 240-20 150-60 300 0 120-60 260 10 180-120 340 10 160-90 300 0 100-70 240 40v300H-900z"/>`;
+b+=rep(70,i=>{const x=-620+i*32+R(12);return x>180&&x<820&&i%3?'':tree(x,462+R(18),R(66,42),.55)});
+b+=`<path fill="url(#hillB)" stroke="#8fa3d6" stroke-width="2" d="M-900 540q200-90 420-30 160-60 330 0 150-60 330 0h640q200-70 380 0 160-60 330 10 200-60 400 40v250H-900z"/>`+rep(26,i=>{const x=-560+i*84+R(30);return x>200&&x<800?'':fir(n(x)*1,512+R(24),R(74,46))});
+for(let i=0;i<8;i++){const c=i%4;b+=house(120-i*98,80,520-i%3*20,650,plaster[c],roofs[(i*3+1)%4])+house(880+i*98,80,510-(i+1)%3*20,650,plaster[(c+2)%4],roofs[(i*3)%4])}
+b+=tower(170,62,410,660,'#3a4f9c','#c9c3d6',1.9)+tower(832,66,395,660,'#a8283a','#c9c3d6',1.9)+tower(-60,70,400,660,'#a8283a','#b9bfd8')+tower(1066,70,410,660,'#7a3a6a','#b9bfd8');
+b+=tower(268,82,424,680,'#a8283a')+tower(732,82,424,680,'#3a4f9c');
+// curtain wall
+let wall='';for(let x=-900;x<1900;x+=40)wall+=`M${x} 560v-20h24v20`;
+b+=`<g ${OL}><path fill="#aab2d2" d="M-900 700V560h2800v140z"/><path fill="#aab2d2" d="${wall}"/><path fill="#fff" stroke-width="1.4" d="${rep(70,i=>`M${-903+i*40} 541q15-10 30 0-4 7-11 3-8 6-19-3z`)}"/>${stones(-300,566,1600,90,'#5e6796')}</g>`;
+$('back').innerHTML=b;$('air').innerHTML=air;
+
+/* ---- gatehouse ---- */
+const cren=rep(5,i=>`<path fill="#c3c9e0" d="M${344+i*67} 424v-34h44v34"/><path d="M${366+i*67} 402v12" stroke-width="4"/><path fill="#fff" stroke-width="1.6" d="M${340+i*67} 392q6-12 26-11 20-1 26 11-5 9-12 3-7 9-15 1-8 7-14 0-7 4-11-4z"/>`);
+$('castle').innerHTML=`<defs><clipPath id="arch"><path d="M440 720V586q4-54 60-74 56 20 60 74v134z"/></clipPath></defs><g ${OL}>
+<path fill="#bcc3dc" d="M362 440h276v280H362z"/>${stones(362,450,276,250,'#5e6796')}<path fill="url(#cyl)" stroke="none" d="M362 440h276v280H362z"/>${cren}
+<path fill="#c3c9e0" d="M338 420h324v24l-20 14H358l-20-14z"/><path d="${rep(18,i=>`M${345+i*17.6} 446v-10q6-9 13 0v10`)}" fill="#6d76a4" stroke-width="1.3"/><path fill="url(#cyl)" stroke="none" d="M338 420h324v24l-20 14H358l-20-14z"/>
+<path fill="url(#glow)" d="M440 720V586q4-54 60-74 56 20 60 74v134z"/><g clip-path="url(#arch)"><path fill="#6b2413" d="M440 720l34-40h52l34 40z" opacity=".7"/><g id="gate" fill="none" stroke-linecap="butt"><path d="${rep(7,i=>`M${446+i*18} 500v186l-4 0 4 12 4-12-4 0`)}${rep(5,i=>`M436 ${540+i*34}h128`)}" stroke="#2a1c2c" stroke-width="8"/><path d="${rep(7,i=>`M${446+i*18} 500v184`)}${rep(5,i=>`M436 ${540+i*34}h128`)}" stroke="#8d6a3a" stroke-width="4"/></g></g>
+<path fill="#e4e7f3" fill-rule="evenodd" d="M426 720V584q4-66 74-88 70 22 74 88v136h-14V586q-4-54-60-74-56 20-60 74v134z"/><path d="M427 640h13M427 676h13M428 604h12M432 568l13 6M446 536l11 10M470 512l8 12M530 512l-8 12M554 536l-11 10M568 568l-13 6M572 604h-12M573 640h-13M573 676h-13" stroke-width="1.6"/>
+<path fill="url(#gold)" d="M486 470h28v20q-3 14-14 20-11-6-14-20z"/><path fill="#a81c2f" stroke-width="1.4" d="M500 474q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9z"/>
+${[398,602].map((x,i)=>`<path fill="${i?'#2450b8':'#a81c2f'}" d="M${x-24} 474h48v78l-12 12-12-10-12 10-12-12z"/><path d="M${x-28} 474h56" stroke="#6b4a1c" stroke-width="5"/><path d="M${x-18} 480v66M${x+18} 480v66" stroke="#e8b53a"/><path fill="url(#gold)" stroke-width="1.4" d="M${x} 490q5 8 4 14 9-6 12 3 0 10-10 10l-3 4 5 14H${x-8}l5-14-3-4q-10 0-10-10 3-9 12-3-1-6 4-14z"/>
+<path class="lit" fill="#ffae3a" stroke="#c4283a" d="M${x} 606q-10-12 0-28 10 16 0 28z"/><path fill="#5b3320" d="M${x-5} 604h10l-3 30h-4z"/>`).join('')}
+<path d="${rep(9,i=>`M${372+i*32} 459l3 ${10+i*7%9} 4-${10+i*7%9}`)}" fill="#eaf3ff" stroke="#8fa3d6" stroke-width="1"/></g>`;
+
+/* ---- foreground ---- */
+let f=`<path fill="url(#hillB)" stroke="#8fa3d6" stroke-width="2" d="M-900 660q240-40 480-6 160-20 380 0 200-24 400 6 60 14 140 12 70 2 140-12 200-34 420-6 220-24 420 0 220-34 420 6v400H-900z"/>`;
+f+=tree(60,690,250)+tree(948,690,260)+tree(-330,690,230)+tree(1330,690,240);
+// wattle fences
+f+=[-250,-120,1010,1140].map(x=>`<g ${OL} stroke="#4a3140"><path d="${rep(4,r=>`M${x} ${642+r*9}${rep(5,i=>`q10 ${(i+r)%2?-6:6} 20 0`)}`)}" fill="none" stroke="#8d6040" stroke-width="5"/><path d="${rep(6,i=>`M${x+i*20} 682v-52`)}" stroke-width="5"/><path d="${rep(6,i=>`M${x-3+i*20} 629h6`)}" stroke="#fff" stroke-width="5"/></g>`).join('');
+let g=person(-14,690,'#a8283a','#33724a')+person(110,692,'#2450b8','#c4283a',-1)+person(168,686,'#c98a2c','#5b2a6a')+person(840,688,'#33724a','#c4283a',-1)+person(888,692,'#7a3a6a','#e0a83a')+person(1000,690,'#a8283a','#2450b8',-1)+person(-190,694,'#33724a','#e0a83a')+person(1200,694,'#2450b8','#a8283a');
+$('snail').innerHTML=`<g ${OL}><ellipse cx="288" cy="694" rx="74" ry="7" fill="#6d82be" opacity=".45" stroke="none"/><path fill="#8dbb7a" d="M210 692q28-18 90-16 22-4 24-34 2-24 20-24 20 2 18 28-2 42-40 48-60 4-112-2z"/><path d="M226 688q50-8 98-6M334 640q2 24-12 38M348 640q2 28-16 40" fill="none" stroke="#4d7d48" stroke-width="1.6"/><path d="M340 620q-6-14-4-26M352 621q8-12 14-22" fill="none" stroke-width="4"/><circle cx="336" cy="592" r="4.5" fill="#fff"/><circle cx="367" cy="597" r="4.5" fill="#fff"/><path d="M337 592h.1M368 597h.1" stroke-width="3"/><path d="M350 640q6 3 9-2" fill="none"/>
+<circle cx="272" cy="642" r="42" fill="url(#shell)"/><path d="M272 644q0-9 9-7 11 9-1 20-19 6-26-13 0-25 27-25 26 6 22 34-10 24-36 20" fill="none" stroke-width="3"/><path d="M239 620l10 7M232 640l13 2M236 662l12-6M252 678l7-10M262 602l3 12M286 603l-3 11M306 616l-9 8" stroke="#6e2611"/><path d="M246 616q8-9 20-10" fill="none" stroke="#fff3d6" stroke-width="4"/>
+<path fill="url(#brocade)" d="M244 606q26-18 58 0l4 24-14-6-8 12-12-10-12 10-8-12-12 6z"/>
+<g id="rider"><path fill="#8f9bb8" d="M276 596q14 8 12 30l12 6q4 8-4 8l-16-2q-6-20-18-30z"/><path fill="#c4283a" d="M256 602q-2-42 18-44 22 2 20 44-20 8-38 0z"/><path d="M257 584q18 6 36 0" stroke="#e8b53a" stroke-width="3"/><path d="M230 596 392 548" stroke="#3d2413" stroke-width="7"/><path d="M230 596 392 548" stroke="#e8b53a" stroke-width="3" stroke-dasharray="9 8"/><path fill="#e6ebf7" d="m388 543 24-3-20 14z"/><path class="flag" fill="#2450b8" d="m376 553 4 26-12-7-10 10-4-23z"/>
+<path fill="#c3cce0" d="M260 556v-26q2-17 17-17t17 17v22q-14 10-34 4z"/><path d="M262 534h32M266 542h24M277 514v18" /><path d="M272 548h.1M279 548h.1M286 548h.1" stroke-width="2.4"/><path fill="#c4283a" d="M276 513q-8-22-34-16 12 2 13 9-10-1-14 7 18-4 35 0z"/><path fill="#f6e6c6" d="M262 564h34v20q-4 18-17 24-13-6-17-24z"/><path d="M279 566v40M264 580h30" stroke="#c4283a" stroke-width="6"/></g></g>`;
+$('hare').innerHTML=`<g ${OL}><ellipse cx="716" cy="694" rx="42" ry="6" fill="#6d82be" opacity=".45" stroke="none"/><path fill="#c9a98a" d="M694 690q-14 2-14-6 6-8 24-6zM726 690q18 4 20-5-6-8-22-6z"/><circle cx="748" cy="664" r="10" fill="#fff"/><path fill="#d9bd9e" d="M720 566q-10-46 4-58 13 12 9 56M734 568q6-44 24-46 6 16-12 52"/><path d="M725 556q-4-26 1-36M741 562q4-22 13-30" fill="none" stroke="#e58f86" stroke-width="4"/><path fill="#33724a" d="M692 682q0-52 26-64 28 10 32 62-28 10-58 2z"/><path d="M692 668q30 8 57 0" stroke="#e8b53a" stroke-width="4"/><path fill="#e8b53a" d="M719 636q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9z" stroke-width="1.4"/>
+<path fill="#d9bd9e" d="M700 596q0-32 28-34 26 2 24 32-4 26-30 26-20-2-22-24z"/><ellipse cx="721" cy="586" rx="5" ry="6" fill="#1c1218"/><circle cx="722.500" cy="584" r="1.8" fill="#fff" stroke="none"/><path d="M744 604l10 4M744 598l12-1" stroke-width="1.3"/><path fill="#e58f86" d="M698 594l7-3 1 7z"/>
+<path fill="url(#gold)" d="m703 606-70-26q-14-10-20-24l-10 44q12-6 26-6l70 20z"/><path class="flag" fill="#a81c2f" d="m640 590 40 14-4 40-10-10-10 8-8-12-12 6z"/><path fill="#d9bd9e" d="M724 632q-30 4-44-18l9-7q14 14 36 9z"/><circle cx="682" cy="609" r="6" fill="#d9bd9e"/></g>`;
+f+=rep(5,i=>`<path d="M${[-60,30,905,1060,1150][i]} 688q-7-3-9-10 10-4 14 3l8 5z" fill="#1c1a30" stroke="#1c1a30"/>`);
+$('front').innerHTML=f;$('folk').innerHTML=g;
+
+/* ---- layout: scale stage, paint margins ---- */
+const cv=$('fx'),cx=cv.getContext('2d');let W=0,H=0,K=1;
+const paint=()=>{
+  const r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=scene.clientWidth;H=scene.clientHeight;
+  K=Math.min(W/570,(H-52)/760);scene.style.setProperty('--k',K);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const w=innerWidth,h=innerHeight,b=Math.max(26,Math.min(104,w*.085)),c=Math.ceil(w/b),q=Math.ceil(h/b),sx=w/c,sy=h/q;let s='';
+  for(let i=0;i<c;i++)for(let j=0;j<q;j++){const X=i*sx,Y=j*sy,side=i===0||i===c-1;
+    if(!side&&Y>r.top+r.height*.22&&Y+sy<r.bottom-4)continue;
+    s+=`<use href="#${(i+j)%2?'sprigB':'sprigA'}" transform="translate(${n(X+sx/2)} ${n(Y+sy/2)}) rotate(${side?(i?90:-90):0}) scale(${n(sx)/100*(i>c/2?-1:1)} ${sy/100}) translate(-50 -50)"/>`}
+  $('border').innerHTML=s;
 };
-const fanfare=()=>{try{
+const size=new ResizeObserver(paint);size.observe(scene);
+
+/* ---- particles: snow, fireworks, confetti ---- */
+const rnd=(a,b)=>a+Math.random()*(b-a),flakes=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:rnd(1,3.6),p:rnd(0,7)}));
+let bits=[],rockets=[],gust=0,mx=0,my=0,px=0,py=0;
+const cols=['#ffe38a','#ff5b5b','#ffffff','#7db4ff','#ffb03a'];
+const burst=(x,y,m=96)=>{const c=cols[Math.random()*5|0],c2=cols[Math.random()*5|0],v=rnd(4.2,7)*Math.max(.6,Math.min(1.2,W/800));for(let i=0;i<m;i++){const a=i/m*6.283,s=i%3?v*rnd(.85,1):v*.5;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:rnd(.009,.017),c:i%3?c:c2,s:rnd(3,5.5)})}};
+const rocket=(x,y)=>{if(!still)rockets.push({x:W/2+(x-W/2)*.7,y:H*.8,tx:x,ty:y,t:0})};
+const star=(x,y,r)=>{cx.beginPath();for(let i=0;i<8;i++){const a=i*.785,q=i%2?r*.35:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.fill()};
+let last=0;
+const tick=t=>{
+  const k=Math.min((t-last)/16.7,3)||1;last=t;cx.clearRect(0,0,W,H);gust*=.985**k;
+  px+=(mx-px)*.06*k;py+=(my-py)*.06*k;if(Math.abs(mx-px)+Math.abs(my-py)>.004)for(const e of layers)e.style.transform=`translate(${(px*e.dataset.d).toFixed(2)}px,${(py*e.dataset.d*.4).toFixed(2)}px)`;
+  cx.fillStyle='#fff';for(const f of flakes){f.y+=f.r*.0011*k*(1+gust);f.x+=(Math.sin(t/900+f.p)*.0007+gust*.004)*k;if(f.y>1.02){f.y=-.02;f.x=Math.random()}if(f.x>1.02)f.x=-.02;cx.globalAlpha=.55+f.r*.12;cx.beginPath();cx.arc(f.x*W,f.y*H,f.r,0,7);cx.fill()}
+  for(const r of rockets){r.t+=.028*k;const e=1-(1-Math.min(r.t,1))**2,x=r.x+(r.tx-r.x)*e,y=r.y+(r.ty-r.y)*e;cx.globalAlpha=1;cx.fillStyle='#ffe9a8';star(x,y,5);bits.push({x,y,vx:rnd(-.4,.4),vy:rnd(.2,1),l:.6,d:.03,c:'#ffb03a',s:2});if(r.t>=1)burst(r.tx,r.ty)}
+  rockets=rockets.filter(r=>r.t<1);
+  for(const p of bits){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.035*k;p.vx*=.965**k;p.vy*=.972**k;p.l-=p.d*k;cx.globalAlpha=Math.max(0,Math.min(1,p.l*1.5));cx.fillStyle=cx.strokeStyle=p.c;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*5,p.y-p.vy*5);cx.stroke();star(p.x,p.y,p.s*(.6+p.l))}
+  bits=bits.filter(p=>p.l>0);cx.globalAlpha=1;requestAnimationFrame(tick);
+};
+const layers=[...document.querySelectorAll('[data-d]')];
+if(!still)requestAnimationFrame(tick);
+scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();mx=(e.clientX-r.left)/W*2-1;my=(e.clientY-r.top)/H*2-1});
+scene.addEventListener('pointerdown',e=>{const r=scene.getBoundingClientRect();rocket(e.clientX-r.left,e.clientY-r.top)});
+
+/* ---- sound ---- */
+let ac,shoutBuf,src,timers=[];const raw=fetch('voice.wav').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+const tone=(type,fr,at,len,v,cut)=>{const g=ac.createGain(),l=ac.createBiquadFilter(),t=ac.currentTime+at;l.type='lowpass';l.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);for(const d of[-6,6]){const o=ac.createOscillator();o.type=type;o.frequency.value=fr;o.detune.value=d;o.connect(l);o.start(t);o.stop(t+len)}l.connect(g).connect(ac.destination)};
+const brass=(f,at,len)=>tone('sawtooth',f,at,len*1.5,.09,1700),bell=(f,at)=>[1,2.4,3.9].forEach((m,i)=>tone('sine',f*m,at,2.4/(i+1),.09/(i+1),9000));
+const sound=async()=>{try{
   ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume();
-  [[392,0,.13],[392,.14,.13],[523,.28,.3]].forEach(a=>note(...a));
-  [[392,2.5,.16],[523,2.68,.16],[659,2.86,.16],[784,3.04,.9],[523,3.04,.9],[659,3.04,.9]].forEach(a=>note(...a));
+  [[392,0,.13],[392,.14,.13],[523,.28,.35],[392,3.2,.16],[523,3.38,.16],[659,3.56,.16],[784,3.74,1.1],[523,3.74,1.1],[659,3.74,1.1]].forEach(a=>brass(...a));
+  [3.8,4.3,4.8,5.3,5.8].forEach((t,i)=>bell([523,440,392,349,523][i],t));
+  const t0=ac.currentTime;if(!shoutBuf){const a=await raw;if(a)shoutBuf=await ac.decodeAudioData(a)}
+  src?.stop();src=ac.createBufferSource();src.buffer=shoutBuf;src.connect(ac.destination);src.start(Math.max(ac.currentTime,t0+.5));
 }catch{}};
-const speak=()=>{try{const u=new SpeechSynthesisUtterance('Happy New Year!');u.lang='en-US';u.pitch=.6;speechSynthesis.speak(u)}catch{}};
-const sparks=()=>{
-  if(still.matches)return;
-  for(let i=0;i<36;i++){
-    const e=document.createElement('i'),a=i*.61,r=130+i*47%260;
-    e.className='spark';e.style.background=['#ffe38a','#fff','#ff6b6b'][i%3];scene.append(e);
-    e.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-60}px) scale(1.7) rotate(200deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+90}px) scale(.4)`,opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>e.remove();
+
+/* ---- the summoning ---- */
+$('call').addEventListener('click',()=>{
+  timers.forEach(clearTimeout);timers=[];scene.classList.remove('up');void scene.offsetWidth;scene.classList.add('up');
+  $('say').textContent='';$('call').textContent='Summon him again!';gust=5;sound();
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  at(400,()=>$('say').textContent='Happy New Year!');
+  if(!still){
+    for(const[id,turn]of[['ring',2],['moons',-3]])$(id).animate([{rotate:'0turn'},{rotate:turn+'turn'}],{duration:3800,easing:'cubic-bezier(.15,.7,.2,1)'});
+    at(420,()=>{for(let i=0;i<3;i++)burst(W/2+(i-1)*150*K,H-30-(330+i%2*60)*K,46)});
+    for(let i=0;i<14;i++)at(700+i*430,()=>rocket(W*rnd(.08,.92),H*rnd(.12,.42)));
   }
-};
-const pop=()=>{
-  clearTimeout(timer);
-  scene.classList.remove('up');$('say').textContent='';void scene.offsetWidth;
-  scene.classList.add('up');
-  $('say').textContent='Happy New Year!';$('call').textContent='Ещё раз!';
-  fanfare();sparks();
-  const v=$('voice');v.currentTime=0;v.play().catch(speak);
-  timer=setTimeout(()=>scene.classList.remove('up'),7000);
-};
-$('call').addEventListener('click',pop);
+  at(7800,()=>scene.classList.remove('up'));
+});
 }
 </script>
 </body>
