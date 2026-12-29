@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Medieval New Year</title>
-<meta name="claude:search" content="An animated New Year greeting card drawn like a page from a medieval book of hours: a turning astronomical clock, a snowy castle town, a knight on a snail and a trumpeting hare inside a border of painted vines. Switch between English, Kazakh, German, Spanish, French and Polish: each has its own costumed Santa (Ayaz Ata, Weihnachtsmann, Papá Noel, Père Noël, Święty Mikołaj) who bursts from the tower and shouts the greeting with fireworks. The sky, margins and landmarks change with the language. An envelope button sends a picture postcard in the chosen language through Telegram, WhatsApp or as an image file.">
+<meta name="claude:search" content="An animated New Year greeting card drawn like a page from a medieval book of hours: a turning astronomical clock, a snowy castle town, a knight on a snail and a trumpeting hare inside a border of painted vines. Switch between English, Kazakh, German, Spanish, French and Polish: each has its own costumed Santa (Ayaz Ata, Weihnachtsmann, Papá Noel, Père Noël, Święty Mikołaj) who bursts from the tower and shouts the greeting with fireworks. The sky, margins and landmarks change with the language. An envelope button sends a picture postcard in the chosen language as an image: through the share menu on phones, or copied for pasting into Telegram or WhatsApp on computers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Summon Santa Claus from a medieval castle. Happy New Year 2027!">
 <meta property="og:type" content="website">
@@ -112,6 +112,7 @@ dialog h2{margin:0 44px 12px;font-size:25px;line-height:1.15;font-weight:400;tex
 .ways>*{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 12px;font:inherit;font-size:20px;line-height:1.15;color:#fff;text-decoration:none;border:2px solid var(--ol);border-radius:6px;box-shadow:none;outline:0;animation:none}
 .ways svg{width:26px;height:26px;flex:none}
 .ways>:hover{filter:brightness(1.12)}.ways>:focus-visible,#shut:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#hint{margin:-4px 0 12px;font-size:17px;line-height:1.3;text-wrap:balance}.ways>[hidden]{display:none}#pic svg{color:#2a1c2c}#pic path[fill='#fff']{fill:#2a1c2c}#pic path[stroke]{stroke:#2a1c2c}
 #tg{background:#1b7fb5}#wa{background:#0f7a48}#pic{grid-column:1/-1;background:var(--gold);color:#2a1c2c}
 #shut{all:unset;box-sizing:border-box;position:absolute;right:10px;top:10px;width:44px;height:44px;font:28px/44px Georgia,serif;cursor:pointer}
 /* ?card: a frozen frame of the page, photographed for the postcards */
@@ -206,7 +207,7 @@ dialog h2{margin:0 44px 12px;font-size:25px;line-height:1.15;font-weight:400;tex
 </div>
 <div id="say" class="sr" role="status"></div>
 <dialog id="post" aria-labelledby="posth"><button id="shut" type="button">×</button><h2 id="posth"></h2><img id="card" width="1080" height="1800" alt="">
-<div class="ways"><a id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 11.500 21.500 3.600c.8-.3 1.300.2 1.100 1.100L19.300 20c-.2 1-.9 1.200-1.700.7l-5-3.700-2.500 2.400c-.4.4-.8.3-.9-.3L8.300 14 2.100 12.300c-.8-.2-.8-.6-.1-.8zm7 2.300.8 3.400.4-2.700 7.600-7.100z"/></svg>Telegram</a><a id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M3 21l1.400-4.700A9 9 0 1 1 7.800 19.700z"/><path fill="#fff" d="M8.700 7.200c.5-.3 1-.2 1.200.3l.7 1.600c.1.400 0 .7-.8 1.500.7 1.500 1.900 2.600 3.500 3.300.8-1 1.100-1.100 1.500-.9l1.600.8c.5.200.5.600.3 1.200-.4 1.100-1.700 1.700-2.900 1.500-3.400-.7-6-3.300-6.500-6.200-.1-1.200.5-2.500 1.400-3.100z"/></svg>WhatsApp</a><button id="pic" type="button"></button></div></dialog>
+<p id="hint" role="status"></p><div class="ways"><a id="tg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 11.500 21.500 3.600c.8-.3 1.300.2 1.100 1.100L19.300 20c-.2 1-.9 1.200-1.700.7l-5-3.700-2.500 2.400c-.4.4-.8.3-.9-.3L8.300 14 2.100 12.300c-.8-.2-.8-.6-.1-.8zm7 2.300.8 3.400.4-2.700 7.600-7.100z"/></svg>Telegram</a><a id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M3 21l1.400-4.700A9 9 0 1 1 7.800 19.700z"/><path fill="#fff" d="M8.700 7.200c.5-.3 1-.2 1.200.3l.7 1.600c.1.400 0 .7-.8 1.500.7 1.500 1.900 2.600 3.500 3.300.8-1 1.100-1.100 1.500-.9l1.600.8c.5.200.5.600.3 1.200-.4 1.100-1.700 1.700-2.900 1.500-3.400-.7-6-3.300-6.500-6.200-.1-1.200.5-2.500 1.400-3.100z"/></svg>WhatsApp</a><button id="pic" type="button"></button></div></dialog>
 <script>
 {
 let air='';const $=i=>document.getElementById(i),scene=$('scene'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -438,31 +439,43 @@ const summon=()=>{
 };
 $('call').addEventListener('click',summon);
 
-/* ---- postcards: chat links show the picture as their preview; phones can also send the image file itself ---- */
-const site='https://w1lg3lm-debug.github.io/happy-new-year/';
-const words={ // open the panel, send the file, save the file, close
-en:['Send a postcard','Send the picture','Save the picture','Close'],
-kk:['Ашықхат жіберу','Суретті жіберу','Суретті сақтау','Жабу'],
-de:['Postkarte senden','Bild senden','Bild speichern','Schließen'],
-es:['Enviar una postal','Enviar la imagen','Guardar la imagen','Cerrar'],
-fr:['Envoyer une carte','Envoyer l’image','Enregistrer l’image','Fermer'],
-pl:['Wyślij pocztówkę','Wyślij obrazek','Zapisz obrazek','Zamknij']};
-let photo=null;const phone=matchMedia('(pointer:coarse)').matches;
-const canSend=f=>{try{return phone&&!!f&&navigator.canShare?.({files:[f]})}catch{return false}};
+/* ---- postcards: the picture itself goes to the chat ----
+   send: phones hand the file to the system share menu; copy: computers put it on the clipboard and open the messenger;
+   link: browsers that can do neither (some in-app ones) send a link whose preview is the picture */
+const site='https://w1lg3lm-debug.github.io/happy-new-year/',paste=/Mac/.test(navigator.platform)?'⌘V':'Ctrl+V';
+const words={ // open the panel, send the file, save the file, close, how to paste, copied
+en:['Send a postcard','Send the picture','Save the picture','Close','Choose a messenger: the picture will be copied. Open a chat and press','Picture copied! Now press'],
+kk:['Ашықхат жіберу','Суретті жіберу','Суретті сақтау','Жабу','Мессенджерді таңдаңыз: сурет көшіріледі. Чатты ашып, басыңыз:','Сурет көшірілді! Енді басыңыз:'],
+de:['Postkarte senden','Bild senden','Bild speichern','Schließen','Messenger wählen: Das Bild wird kopiert. Chat öffnen und einfügen mit','Bild kopiert! Einfügen mit'],
+es:['Enviar una postal','Enviar la imagen','Guardar la imagen','Cerrar','Elige un mensajero: la imagen se copiará. Abre un chat y pulsa','¡Imagen copiada! Ahora pulsa'],
+fr:['Envoyer une carte','Envoyer l’image','Enregistrer l’image','Fermer','Choisissez une messagerie : l’image sera copiée. Ouvrez une discussion et faites','Image copiée ! Faites maintenant'],
+pl:['Wyślij pocztówkę','Wyślij obrazek','Zapisz obrazek','Zamknij','Wybierz komunikator: obrazek zostanie skopiowany. Otwórz czat i naciśnij','Obrazek skopiowany! Teraz naciśnij']};
+const phone=matchMedia('(pointer:coarse)').matches;
+const way=()=>{try{if(phone&&navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))return'send'}catch{}
+  return!phone&&window.ClipboardItem&&navigator.clipboard?.write?'copy':'link'};
+let photo=null,png=null,mode='link';
 const label=()=>{$('share').lastElementChild.textContent=words[lang][0]};
+const save=()=>{const a=document.createElement('a');a.href=`card-${lang}.jpg?v=1`;a.download=`happy-new-year-${lang}.jpg`;a.click()};
+const toPng=async b=>{const m=await createImageBitmap(b),c=document.createElement('canvas');c.width=m.width;c.height=m.height;c.getContext('2d').drawImage(m,0,0);return new Promise(f=>c.toBlob(f,'image/png'))};
 $('share').addEventListener('click',()=>{
-  const k=lang,l=langs[k],w=words[k],url=site+k+'/',src=`card-${k}.jpg?v=1`;
-  $('posth').textContent=w[0];$('shut').setAttribute('aria-label',w[3]);$('card').src=src;$('card').alt=l.wish;$('pic').textContent=w[2];
-  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(l.wish+' '+l.call);
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(l.wish+' '+l.call+': '+url);
-  photo=null;$('post').showModal();
-  // fetched ahead of the tap: browsers only allow sharing straight after one
-  fetch(src).then(r=>r.ok?r.blob():null).then(b=>{if(!b||k!==lang)return;photo=new File([b],`happy-new-year-${k}.jpg`,{type:'image/jpeg'});if(canSend(photo))$('pic').textContent=w[1]}).catch(()=>{});
+  const k=lang,l=langs[k],w=words[k],url=site+k+'/',src=`card-${k}.jpg?v=1`;mode=way();photo=png=null;
+  $('posth').textContent=w[0];$('shut').setAttribute('aria-label',w[3]);$('card').src=src;$('card').alt=l.wish;
+  $('tg').hidden=$('wa').hidden=mode==='send';$('hint').hidden=mode!=='copy';$('hint').textContent=w[4]+' '+paste;
+  $('pic').innerHTML=mode==='send'?$('tg').firstElementChild.outerHTML+$('wa').firstElementChild.outerHTML+w[1]:w[2];
+  $('tg').href=mode==='copy'?'https://web.telegram.org/':'https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(l.wish+' '+l.call);
+  $('wa').href=mode==='copy'?'https://web.whatsapp.com/':'https://wa.me/?text='+encodeURIComponent(l.wish+' '+l.call+': '+url);
+  $('post').showModal();
+  // prepared ahead of the tap: browsers only allow sharing and copying straight after one
+  if(mode!=='link')fetch(src).then(r=>r.ok?r.blob():null).then(async b=>{if(!b||k!==lang)return;photo=new File([b],`happy-new-year-${k}.jpg`,{type:'image/jpeg'});if(mode==='copy'){const q=await toPng(b);if(k===lang)png=q}}).catch(()=>{});
+});
+for(const id of['tg','wa'])$(id).addEventListener('click',async e=>{
+  if(mode!=='copy')return;e.preventDefault();const href=$(id).href;
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);$('hint').textContent='✓ '+words[lang][5]+' '+paste}catch{save()}
+  const t=open(href,'_blank');if(t)t.opener=null;
 });
 $('pic').addEventListener('click',async()=>{
-  const l=langs[lang];
-  if(canSend(photo)){try{await navigator.share({files:[photo],text:l.wish+' '+site+lang+'/'});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=`card-${lang}.jpg?v=1`;a.download=`happy-new-year-${lang}.jpg`;a.click();
+  if(mode==='send'&&photo){try{await navigator.share({files:[photo]});return}catch(e){if(e.name==='AbortError')return}}
+  save();
 });
 $('shut').addEventListener('click',()=>$('post').close());
 $('post').addEventListener('click',e=>{if(e.target===$('post'))$('post').close()});
